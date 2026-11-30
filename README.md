@@ -23,6 +23,7 @@ what each experiment actually showed. The notes are in Chinese; scripts and code
 | `src/main/java/lab/` | `LabProducer` (fixed-rate producer), `MetricsDumper` (client metrics → console + CSV), `SendAccounting` (thrown / failed / acked, send() block time), `PartitionLog` (which partition each record went to), `TopicSetup` (Admin API) |
 | `experiments/` | one script per experiment, `e<stage>-<n>-<name>.sh`; `lib.sh` holds the helpers |
 | `experiments/guided/` | the same experiments split into single runs, for working through them step by step; logs go to `target/guided/` |
+| `docs/` | lessons, deep-dive handouts, exams, glossary and summary (Chinese); start at [`docs/README.md`](docs/README.md) |
 | `notes/stage-<n>.md` | what each experiment showed, in the hypothesis / setup / observation / conclusion form |
 | `notes/data/` | raw output of the runs the notes quote |
 | `storm-replica/` | placeholder: Boot 2.7 + spring-kafka 2.9.13 + kafka-clients 3.6.2, for the rebalance-storm experiments |
