@@ -1,0 +1,102 @@
+##### small 15:56:21
+开始：small（--batch.size=262144），30 秒到 2 分钟
+
+客户端版本：4.2.1
+配置：enable.idempotence = true
+客户端告警次数：
+  无
+
+summary: sent=102001 acked=102001 failed=0 thrown=0 in 30.0 s; 191.8 MB uncompressed
+  send() call: max 243.7 ms, 4 call(s) blocked > 5 ms
+  send→ack latency: mean 27.2, p50 26.6, p99 122.9, max 396.7 ms
+  errors: none
+##### big-new 15:56:53
+开始：big-new（--batch.size=67108864 --enable.idempotence=false），30 秒到 2 分钟
+
+客户端版本：4.2.1
+配置：enable.idempotence = false
+客户端告警次数：
+     6 Error: MESSAGE_TOO_LARGE
+
+summary: sent=102001 acked=102001 failed=0 thrown=0 in 30.0 s; 191.8 MB uncompressed
+  send() call: max 197.3 ms, 11 call(s) blocked > 5 ms
+  send→ack latency: mean 36.4, p50 36.9, p99 180.2, max 358.5 ms
+  errors: none
+##### big-new-idem 15:57:23
+开始：big-new-idem（--batch.size=67108864），30 秒到 2 分钟
+
+客户端版本：4.2.1
+配置：enable.idempotence = true
+客户端告警次数：
+     2 Error: MESSAGE_TOO_LARGE
+
+summary: sent=102001 acked=102001 failed=0 thrown=0 in 30.0 s; 191.8 MB uncompressed
+  send() call: max 195.0 ms, 21 call(s) blocked > 5 ms
+  send→ack latency: mean 35.3, p50 36.9, p99 122.9, max 314.3 ms
+  errors: none
+##### big-old 15:57:54
+开始：big-old（--batch.size=67108864），30 秒到 2 分钟
+
+客户端版本：3.6.2
+配置：enable.idempotence = true
+客户端告警次数：
+  2075 Error: MESSAGE_TOO_LARGE
+     2 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+
+summary: sent=66119 acked=28915 failed=37204 thrown=0 in 129.6 s; 124.3 MB uncompressed
+  send() call: max 10048.3 ms, 17 call(s) blocked > 5 ms
+  send→ack latency: mean 49.0, p50 49.2, p99 147.5, max 186.7 ms
+  errors: {BufferExhaustedException=2, TimeoutException=37202}
+##### done 16:00:04
+
+[exited with code 0]
+##### round 1 big-new-idem 16:00:57
+    22 Error: MESSAGE_TOO_LARGE
+   123 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+summary: sent=101997 acked=65452 failed=36545 thrown=0 in 121.1 s; 191.8 MB uncompressed
+  send() call: max 449.4 ms, 201 call(s) blocked > 5 ms
+  errors: {TimeoutException=36545}
+  partition runs: 3 runs; records/run mean 21817.3 (complete runs 35692.0), median 29512, max 35692; ≈ 65534.6 KB/run (complete runs)
+  records per partition: {5=29512, 7=248, 9=35692}
+##### round 1 big-old 16:02:59
+  1735 Error: MESSAGE_TOO_LARGE
+summary: sent=102001 acked=101153 failed=848 thrown=0 in 120.3 s; 191.8 MB uncompressed
+  send() call: max 196.4 ms, 7 call(s) blocked > 5 ms
+  errors: {TimeoutException=848}
+  partition runs: 3 runs; records/run mean 33717.7 (complete runs 35523.0), median 34793, max 35523; ≈ 65224.3 KB/run (complete runs)
+  records per partition: {5=35523, 6=30837, 9=34793}
+##### round 2 big-new-idem 16:05:00
+     7 Error: MESSAGE_TOO_LARGE
+   125 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+summary: sent=102001 acked=65353 failed=36648 thrown=0 in 122.4 s; 191.8 MB uncompressed
+  send() call: max 288.4 ms, 242 call(s) blocked > 5 ms
+  errors: {TimeoutException=36648}
+  partition runs: 3 runs; records/run mean 21784.3 (complete runs 35637.0), median 29452, max 35637; ≈ 65433.6 KB/run (complete runs)
+  records per partition: {1=29452, 2=35637, 9=264}
+##### round 2 big-old 16:07:03
+  1095 Error: MESSAGE_TOO_LARGE
+     2 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+summary: sent=38427 acked=512 failed=37915 thrown=0 in 121.7 s; 72.2 MB uncompressed
+  send() call: max 10007.0 ms, 8 call(s) blocked > 5 ms
+  errors: {BufferExhaustedException=2, TimeoutException=37913}
+  partition runs: 1 runs; records/run mean 512.0 (complete runs 512.0), median 512, max 512; ≈ 940.1 KB/run (complete runs)
+  records per partition: {4=512}
+##### round 3 big-new-idem 16:09:06
+     3 Error: MESSAGE_TOO_LARGE
+   125 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+summary: sent=102001 acked=65293 failed=36708 thrown=0 in 122.0 s; 191.8 MB uncompressed
+  send() call: max 311.2 ms, 260 call(s) blocked > 5 ms
+  errors: {TimeoutException=36708}
+  partition runs: 3 runs; records/run mean 21764.3 (complete runs 35576.0), median 29453, max 35576; ≈ 65321.6 KB/run (complete runs)
+  records per partition: {0=29453, 8=35576, 9=264}
+##### round 3 big-old 16:11:09
+  1541 Error: MESSAGE_TOO_LARGE
+     2 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+summary: sent=44351 acked=6914 failed=37437 thrown=0 in 123.3 s; 83.4 MB uncompressed
+  send() call: max 10008.7 ms, 9 call(s) blocked > 5 ms
+  errors: {BufferExhaustedException=2, TimeoutException=37435}
+  partition runs: 1 runs; records/run mean 6914.0 (complete runs 6914.0), median 6914, max 6914; ≈ 12694.9 KB/run (complete runs)
+  records per partition: {7=6914}
+##### done 16:13:13
+
+[exited with code 0]

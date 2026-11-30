@@ -1,0 +1,69 @@
+
+=== produce 3500 x 1000 B (~3.5 MB) into lab-retention ===
+3500 records sent, 10670.731707 records/sec (10.18 MB/sec), 29.50 ms avg latency, 205.00 ms max latency, 30 ms 50th, 40 ms 95th, 40 ms 99th, 40 ms 99.9th.
+
+=== segment files right after producing (name = base offset of the segment) ===
+         504  00000000000000000000.index
+     1037120  00000000000000000000.log
+         396  00000000000000000000.timeindex
+         504  00000000000000001024.index
+     1037120  00000000000000001024.log
+          56  00000000000000001024.snapshot
+         336  00000000000000001024.timeindex
+         504  00000000000000002048.index
+     1037120  00000000000000002048.log
+          56  00000000000000002048.snapshot
+         288  00000000000000002048.timeindex
+    10485760  00000000000000003072.index
+      433499  00000000000000003072.log
+          56  00000000000000003072.snapshot
+    10485756  00000000000000003072.timeindex
+           8  leader-epoch-checkpoint
+          43  partition.metadata
+earliest lab-retention:0:0   latest lab-retention:0:3500
+
+=== waiting for retention: 60 s after the newest record of a segment + up to 30 s check interval ===
+log start offset moved after 82 s
+earliest lab-retention:0:3500   latest lab-retention:0:3500
+
+=== segment files now: deleted segments are renamed *.deleted first ===
+         504  00000000000000000000.index.deleted
+     1037120  00000000000000000000.log.deleted
+         396  00000000000000000000.timeindex.deleted
+         504  00000000000000001024.index.deleted
+     1037120  00000000000000001024.log.deleted
+          56  00000000000000001024.snapshot.deleted
+         336  00000000000000001024.timeindex.deleted
+         504  00000000000000002048.index.deleted
+     1037120  00000000000000002048.log.deleted
+          56  00000000000000002048.snapshot.deleted
+         288  00000000000000002048.timeindex.deleted
+         208  00000000000000003072.index.deleted
+      433499  00000000000000003072.log.deleted
+          56  00000000000000003072.snapshot.deleted
+         120  00000000000000003072.timeindex.deleted
+           0  00000000000000003500.log
+          56  00000000000000003500.snapshot
+          11  leader-epoch-checkpoint
+          43  partition.metadata
+
+=== waiting for file.delete.delay.ms (60 s) to remove the renamed files ===
+after 56 s:
+           0  00000000000000003500.log
+          56  00000000000000003500.snapshot
+    10485756  00000000000000003500.timeindex
+          11  leader-epoch-checkpoint
+          43  partition.metadata
+
+=== the active segment expires too ===
+  Once every record is past retention.ms, the active segment goes as well: the broker first
+  rolls an empty segment named after the log end offset, then deletes the old one, so the
+  partition ends up empty with log start offset = log end offset. Retention is per segment
+  (whole files, judged by their newest record), never per record.
+  Also visible above: the active segment's .index/.timeindex are preallocated at
+  segment.index.bytes (10 MB) and trimmed when the segment rolls.
+
+=== segment.bytes has a floor of 1 MB in Kafka 4.x ===
+Error while executing config command with args '--bootstrap-server kafka:19092 --alter --entity-type topics --entity-name lab-retention --add-config segment.bytes=524288'
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.InvalidConfigurationException: Invalid value 524288 for configuration segment.bytes: Value must be at least 1048576
+exit=0

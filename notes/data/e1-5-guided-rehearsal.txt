@@ -1,0 +1,309 @@
+# E1.5 guided rehearsal, 2026-11-20 10:59. experiments/guided/e1-5-acks.sh all, 3 rounds.
+LeaderId:               1
+
+########## round 1  10:59:23
+===== a-0
+开始：a-0（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=0 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 3.2, p50 3.3, p99 6.7, max 25.5 ms
+  errors: none
+  单请求回执 request-latency-avg 0.0 ms，在途 requests-in-flight 0，每请求条数 11.8，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-1
+开始：a-1（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 5.1, p50 4.6, p99 24.6, max 55.9 ms
+  errors: none
+  单请求回执 request-latency-avg 2.0 ms，在途 requests-in-flight 0，每请求条数 11.6，排队 record-queue-time-avg 5 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-all
+开始：a-all（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 6.1, p50 5.6, p99 24.6, max 137.1 ms
+  errors: none
+  单请求回执 request-latency-avg 2.4 ms，在途 requests-in-flight 0，每请求条数 11.6，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== b-1
+开始：b-1（kafka-3 慢 300ms，每秒 2000 条 × 60 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2
+  第 50 秒 Isr: 1,2
+  sent=120001 acked=120001 failed=0 thrown=0 in 60.0 s; 46.2 MB uncompressed
+  send→ack latency: mean 4.0, p50 4.1, p99 9.2, max 26.8 ms
+  errors: none
+  单请求回执 request-latency-avg 1.1 ms，在途 requests-in-flight 0，每请求条数 11.5，排队 record-queue-time-avg 5 ms
+  平均每秒确认 1993 条（共 120001 条，用时 60 秒）
+===== b-all
+开始：b-all（kafka-3 慢 300ms，每秒 2000 条 × 20 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2,3
+  第 50 秒 Isr: 1,2,3
+  第 60 秒 Isr: 1,2,3
+  第 70 秒 Isr: 1,2,3
+  第 80 秒 Isr: 1,2,3
+  第 90 秒 Isr: 1,2,3
+  第 100 秒 Isr: 1,2,3
+  第 110 秒 Isr: 1,2,3
+  sent=40001 acked=17306 failed=22695 thrown=0 in 141.3 s; 15.4 MB uncompressed
+  send→ack latency: mean 60576.5, p50 62914.6, p99 119965.9, max 119965.9 ms
+  errors: {TimeoutException=22695}
+  单请求回执 request-latency-avg 1512.3 ms，在途 requests-in-flight 5，每请求条数 41.0，排队 record-queue-time-avg 92450 ms
+  平均每秒确认 123 条（共 17306 条，用时 140 秒）
+===== b-all-256k
+开始：b-all-256k（kafka-3 慢 300ms，每秒 2000 条 × 20 秒；--acks=all --batch.size=262144）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 56.8 s; 15.4 MB uncompressed
+  send→ack latency: mean 19927.4, p50 20971.5, p99 36938.3, max 36938.3 ms
+  errors: none
+  单请求回执 request-latency-avg 4194.5 ms，在途 requests-in-flight 3，每请求条数 606.1，排队 record-queue-time-avg 14678 ms
+  平均每秒确认 702 条（共 40001 条，用时 57 秒）
+===== d-1
+开始：d-1（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  send→ack latency: mean 4.2, p50 4.1, p99 11.3, max 43.8 ms
+  errors: none
+  单请求回执 request-latency-avg 1.4 ms，在途 requests-in-flight 0，每请求条数 11.1，排队 record-queue-time-avg 5 ms
+  平均每秒确认 1980 条（共 40001 条，用时 20 秒）
+===== d-all
+开始：d-all（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 31.2 s; 15.4 MB uncompressed
+  send→ack latency: mean 5689.6, p50 5767.2, p99 11188.1, max 11188.1 ms
+  errors: none
+  单请求回执 request-latency-avg 158.7 ms，在途 requests-in-flight 5，每请求条数 40.9，排队 record-queue-time-avg 5308 ms
+  平均每秒确认 1274 条（共 40001 条，用时 31 秒）
+===== d-all-inf1
+开始：d-all-inf1（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all --max.in.flight.requests.per.connection=1）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 32.4 s; 15.4 MB uncompressed
+  send→ack latency: mean 6294.0, p50 6815.7, p99 12407.3, max 12407.3 ms
+  errors: none
+  单请求回执 request-latency-avg 33.0 ms，在途 requests-in-flight 1，每请求条数 41.0，排队 record-queue-time-avg 5789 ms
+  平均每秒确认 1227 条（共 40001 条，用时 33 秒）
+===== d-all-256k
+开始：d-all-256k（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all --batch.size=262144）
+  第 10 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.2 s; 15.4 MB uncompressed
+  send→ack latency: mean 174.9, p50 180.2, p99 229.4, max 244.9 ms
+  errors: none
+  单请求回执 request-latency-avg 158.7 ms，在途 requests-in-flight 5，每请求条数 63.3，排队 record-queue-time-avg 32 ms
+  平均每秒确认 1961 条（共 40001 条，用时 20 秒）
+
+########## round 2  11:07:15
+===== a-0
+开始：a-0（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=0 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 3.1, p50 3.3, p99 6.1, max 21.3 ms
+  errors: none
+  单请求回执 request-latency-avg 0.0 ms，在途 requests-in-flight 0，每请求条数 11.7，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-1
+开始：a-1（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 4.4, p50 4.6, p99 12.3, max 44.8 ms
+  errors: none
+  单请求回执 request-latency-avg 1.4 ms，在途 requests-in-flight 1，每请求条数 11.7，排队 record-queue-time-avg 5 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-all
+开始：a-all（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 7.2, p50 5.1, p99 73.7, max 214.1 ms
+  errors: none
+  单请求回执 request-latency-avg 2.9 ms，在途 requests-in-flight 1，每请求条数 11.2，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== b-1
+开始：b-1（kafka-3 慢 300ms，每秒 2000 条 × 60 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2
+  第 50 秒 Isr: 1,2
+  sent=120001 acked=120001 failed=0 thrown=0 in 60.0 s; 46.2 MB uncompressed
+  send→ack latency: mean 3.9, p50 3.8, p99 10.2, max 49.6 ms
+  errors: none
+  单请求回执 request-latency-avg 1.2 ms，在途 requests-in-flight 0，每请求条数 11.1，排队 record-queue-time-avg 5 ms
+  平均每秒确认 1993 条（共 120001 条，用时 60 秒）
+===== b-all
+开始：b-all（kafka-3 慢 300ms，每秒 2000 条 × 20 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2,3
+  第 50 秒 Isr: 1,2,3
+  第 60 秒 Isr: 1,2,3
+  第 70 秒 Isr: 1,2,3
+  第 80 秒 Isr: 1,2,3
+  第 90 秒 Isr: 1,2,3
+  第 100 秒 Isr: 1,2,3
+  第 110 秒 Isr: 1,2,3
+  sent=40001 acked=17306 failed=22695 thrown=0 in 141.3 s; 15.4 MB uncompressed
+  send→ack latency: mean 60741.4, p50 62914.6, p99 119991.7, max 119991.7 ms
+  errors: {TimeoutException=22695}
+  单请求回执 request-latency-avg 1509.0 ms，在途 requests-in-flight 5，每请求条数 41.0，排队 record-queue-time-avg 92561 ms
+  平均每秒确认 123 条（共 17306 条，用时 140 秒）
+===== b-all-256k
+开始：b-all-256k（kafka-3 慢 300ms，每秒 2000 条 × 20 秒；--acks=all --batch.size=262144）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 56.7 s; 15.4 MB uncompressed
+  send→ack latency: mean 19802.3, p50 20971.5, p99 36838.6, max 36838.6 ms
+  errors: none
+  单请求回执 request-latency-avg 4186.2 ms，在途 requests-in-flight 3，每请求条数 606.1，排队 record-queue-time-avg 14565 ms
+  平均每秒确认 703 条（共 40001 条，用时 57 秒）
+===== d-1
+开始：d-1（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  send→ack latency: mean 5.3, p50 4.6, p99 32.8, max 191.8 ms
+  errors: none
+  单请求回执 request-latency-avg 1.6 ms，在途 requests-in-flight 1，每请求条数 11.9，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1980 条（共 40001 条，用时 20 秒）
+===== d-all
+开始：d-all（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 31.0 s; 15.4 MB uncompressed
+  send→ack latency: mean 5586.1, p50 5767.2, p99 10973.8, max 10973.8 ms
+  errors: none
+  单请求回执 request-latency-avg 157.5 ms，在途 requests-in-flight 5，每请求条数 40.9，排队 record-queue-time-avg 5249 ms
+  平均每秒确认 1282 条（共 40001 条，用时 31 秒）
+===== d-all-inf1
+开始：d-all-inf1（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all --max.in.flight.requests.per.connection=1）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 32.4 s; 15.4 MB uncompressed
+  send→ack latency: mean 6243.3, p50 6291.5, p99 12435.4, max 12435.4 ms
+  errors: none
+  单请求回执 request-latency-avg 33.1 ms，在途 requests-in-flight 1，每请求条数 41.0，排队 record-queue-time-avg 5720 ms
+  平均每秒确认 1227 条（共 40001 条，用时 33 秒）
+===== d-all-256k
+开始：d-all-256k（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all --batch.size=262144）
+  第 10 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.2 s; 15.4 MB uncompressed
+  send→ack latency: mean 173.8, p50 180.2, p99 213.0, max 246.2 ms
+  errors: none
+  单请求回执 request-latency-avg 157.8 ms，在途 requests-in-flight 5，每请求条数 63.0，排队 record-queue-time-avg 31 ms
+  平均每秒确认 1970 条（共 40001 条，用时 20 秒）
+
+########## round 3  11:15:09
+===== a-0
+开始：a-0（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=0 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 3.3, p50 3.3, p99 7.7, max 19.6 ms
+  errors: none
+  单请求回执 request-latency-avg 0.0 ms，在途 requests-in-flight 0，每请求条数 12.3，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-1
+开始：a-1（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 4.3, p50 4.6, p99 11.3, max 44.9 ms
+  errors: none
+  单请求回执 request-latency-avg 1.3 ms，在途 requests-in-flight 1，每请求条数 11.8，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-all
+开始：a-all（kafka-3 慢 none，每秒 2000 条 × 15 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 5.2, p50 5.1, p99 20.5, max 53.4 ms
+  errors: none
+  单请求回执 request-latency-avg 2.3 ms，在途 requests-in-flight 1，每请求条数 11.4，排队 record-queue-time-avg 5 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== b-1
+开始：b-1（kafka-3 慢 300ms，每秒 2000 条 × 60 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2
+  第 50 秒 Isr: 1,2
+  sent=120001 acked=120001 failed=0 thrown=0 in 60.0 s; 46.2 MB uncompressed
+  send→ack latency: mean 4.2, p50 4.1, p99 11.3, max 143.7 ms
+  errors: none
+  单请求回执 request-latency-avg 1.2 ms，在途 requests-in-flight 0，每请求条数 11.6，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1993 条（共 120001 条，用时 60 秒）
+===== b-all
+开始：b-all（kafka-3 慢 300ms，每秒 2000 条 × 20 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2,3
+  第 50 秒 Isr: 1,2,3
+  第 60 秒 Isr: 1,2,3
+  第 70 秒 Isr: 1,2,3
+  第 80 秒 Isr: 1,2,3
+  第 90 秒 Isr: 1,2,3
+  第 100 秒 Isr: 1,2,3
+  第 110 秒 Isr: 1,2,3
+  sent=40001 acked=17315 failed=22686 thrown=0 in 141.2 s; 15.4 MB uncompressed
+  send→ack latency: mean 60678.9, p50 62914.6, p99 119918.6, max 119918.6 ms
+  errors: {TimeoutException=22686}
+  单请求回执 request-latency-avg 1507.9 ms，在途 requests-in-flight 5，每请求条数 41.0，排队 record-queue-time-avg 92525 ms
+  平均每秒确认 124 条（共 17315 条，用时 140 秒）
+===== b-all-256k
+开始：b-all-256k（kafka-3 慢 300ms，每秒 2000 条 × 20 秒；--acks=all --batch.size=262144）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  第 40 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 56.7 s; 15.4 MB uncompressed
+  send→ack latency: mean 19789.8, p50 20971.5, p99 36832.7, max 36832.7 ms
+  errors: none
+  单请求回执 request-latency-avg 4185.5 ms，在途 requests-in-flight 3，每请求条数 606.1，排队 record-queue-time-avg 14579 ms
+  平均每秒确认 703 条（共 40001 条，用时 57 秒）
+===== d-1
+开始：d-1（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=1 --enable.idempotence=false）
+  第 10 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  send→ack latency: mean 4.4, p50 4.6, p99 11.3, max 49.0 ms
+  errors: none
+  单请求回执 request-latency-avg 1.3 ms，在途 requests-in-flight 1，每请求条数 12.3，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1980 条（共 40001 条，用时 20 秒）
+===== d-all
+开始：d-all（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 31.0 s; 15.4 MB uncompressed
+  send→ack latency: mean 5579.1, p50 5767.2, p99 10963.0, max 10963.0 ms
+  errors: none
+  单请求回执 request-latency-avg 157.5 ms，在途 requests-in-flight 5，每请求条数 40.9，排队 record-queue-time-avg 5249 ms
+  平均每秒确认 1286 条（共 40001 条，用时 31 秒）
+===== d-all-inf1
+开始：d-all-inf1（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all --max.in.flight.requests.per.connection=1）
+  第 10 秒 Isr: 1,2,3
+  第 20 秒 Isr: 1,2,3
+  第 30 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 32.6 s; 15.4 MB uncompressed
+  send→ack latency: mean 6312.3, p50 6291.5, p99 12567.9, max 12567.9 ms
+  errors: none
+  单请求回执 request-latency-avg 33.2 ms，在途 requests-in-flight 1，每请求条数 41.0，排队 record-queue-time-avg 5766 ms
+  平均每秒确认 1223 条（共 40001 条，用时 33 秒）
+===== d-all-256k
+开始：d-all-256k（kafka-3 慢 30ms，每秒 2000 条 × 20 秒；--acks=all --batch.size=262144）
+  第 10 秒 Isr: 1,2,3
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.2 s; 15.4 MB uncompressed
+  send→ack latency: mean 175.3, p50 180.2, p99 229.4, max 250.7 ms
+  errors: none
+  单请求回执 request-latency-avg 159.0 ms，在途 requests-in-flight 5，每请求条数 63.5，排队 record-queue-time-avg 31 ms
+  平均每秒确认 1961 条（共 40001 条，用时 20 秒）
+deep-acks-* 已删
+# done 11:23:20

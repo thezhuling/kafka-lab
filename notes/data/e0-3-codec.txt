@@ -1,0 +1,31 @@
+none    summary: sent=400 acked=400 failed=0 thrown=0 in 0.2 s; 0.8 MB uncompressed
+gzip    summary: sent=400 acked=400 failed=0 thrown=0 in 0.2 s; 0.8 MB uncompressed
+snappy  summary: sent=400 acked=400 failed=0 thrown=0 in 0.4 s; 0.8 MB uncompressed
+lz4     summary: sent=400 acked=400 failed=0 thrown=0 in 0.4 s; 0.8 MB uncompressed
+zstd    summary: sent=400 acked=400 failed=0 thrown=0 in 0.4 s; 0.8 MB uncompressed
+
+=== first batches as kafka-dump-log prints them (shallow: one line per batch) ===
+baseOffset: 0 lastOffset: 7 count: 8 baseSequence: 0 lastSequence: 7 producerId: 10 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 0 CreateTime: 1791566825636 size: 15150 magic: 2 compresscodec: none crc: 2408892563 isvalid: true
+baseOffset: 8 lastOffset: 15 count: 8 baseSequence: 8 lastSequence: 15 producerId: 10 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 15150 CreateTime: 1791566825636 size: 15171 magic: 2 compresscodec: none crc: 1439463427 isvalid: true
+baseOffset: 16 lastOffset: 23 count: 8 baseSequence: 16 lastSequence: 23 producerId: 10 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 30321 CreateTime: 1791566825636 size: 15158 magic: 2 compresscodec: none crc: 3397811255 isvalid: true
+
+=== cold: per codec, from the batch headers on disk ===
+  codec    batches  records/batch    bytes/batch   bytes/record
+  gzip          50            8.0           2924            365
+  lz4           50            8.0           4929            616
+  none          50            8.0          15167           1896
+  snappy        50            8.0           4631            579
+  zstd          50            8.0           2854            357
+  (uncompressed record value ≈ 1860 B)
+  Every codec packs the same 8 records. A batch is full when its *estimated* compressed size
+  reaches batch.size, and the estimate starts at ratio 1.0 in a new JVM; it improves by only
+  0.005 per closed batch (CompressionRatioEstimator). These runs appended all 400 records
+  before the first batch closed, so the estimate never moved.
+
+=== warm: 15 s at 3400/s per codec, long enough for the estimator to converge ===
+gzip    summary: sent=51001 acked=51001 failed=0 thrown=0 in 15.0 s; 95.9 MB uncompressed
+zstd    summary: sent=51001 acked=51001 failed=0 thrown=0 in 15.0 s; 95.9 MB uncompressed
+  last 200 batches of each codec, from offset 2000 on:
+  codec    batches  records/batch    bytes/batch   bytes/record
+  gzip         200           41.9          12416            296
+  zstd         200           40.2          12348            307

@@ -1,0 +1,113 @@
+round 1 2026-11-29 02:46:20
+== 1. 新协议不收的三个配置
+  --session.timeout.ms=12000: ConfigException: session.timeout.ms cannot be set when group.protocol=CONSUMER
+  --heartbeat.interval.ms=1000: ConfigException: heartbeat.interval.ms cannot be set when group.protocol=CONSUMER
+  --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor: ConfigException: partition.assignment.strategy cannot be set when group.protocol=CONSUMER
+== 2. 按组把 session / heartbeat 调到 broker 下限以下
+  consumer.session.timeout.ms=12000: InvalidConfigurationException: consumer.session.timeout.ms must be greater than or equal to group.consumer.min.session.timeout.ms
+  consumer.heartbeat.interval.ms=1000: InvalidConfigurationException: consumer.heartbeat.interval.ms must be greater than or equal to group.consumer.min.heartbeat.interval.ms
+  consumer.session.timeout.ms=50000: Completed updating config for group deep-848-basics-cfg.
+  broker 端相关默认值：
+    	group.consumer.assignors = [uniform, range]
+    	group.consumer.heartbeat.interval.ms = 5000
+    	group.consumer.max.session.timeout.ms = 60000
+    	group.consumer.migration.policy = bidirectional
+    	group.consumer.min.heartbeat.interval.ms = 5000
+    	group.consumer.min.session.timeout.ms = 45000
+    	group.consumer.session.timeout.ms = 45000
+    	group.coordinator.rebalance.protocols = [classic, consumer, streams]
+== 3. 两个组：classic（range）和 consumer 协议，各 2 个成员
+  --describe --state deep-848-basics-classic：
+    
+    GROUP                   COORDINATOR (ID)          ASSIGNMENT-STRATEGY  STATE                #MEMBERS
+    deep-848-basics-classic kafka:19092  (1)          range                Stable               2
+  --members --verbose deep-848-basics-classic：
+    
+    GROUP                   CONSUMER-ID                              HOST            CLIENT-ID       #PARTITIONS     CURRENT-EPOCH   CURRENT-ASSIGNMENT    TARGET-EPOCH    TARGET-ASSIGNMENT   
+    deep-848-basics-classic c-1-788691f3-6d17-46af-b602-cc51d51c6f8b /172.22.0.1     c-1             3               -               deep-848-basics:0,1,2 -               -                   
+    deep-848-basics-classic c-2-f0651c29-a740-4998-8b80-992536f5e838 /172.22.0.1     c-2             3               -               deep-848-basics:3,4,5 -               -                   
+  --describe --state deep-848-basics-consumer：
+    
+    GROUP                    COORDINATOR (ID)          ASSIGNMENT-STRATEGY  STATE                #MEMBERS
+    deep-848-basics-consumer kafka:19092  (1)          uniform              Stable               2
+  --members --verbose deep-848-basics-consumer：
+    
+    GROUP                    CONSUMER-ID            HOST            CLIENT-ID       #PARTITIONS     CURRENT-EPOCH   CURRENT-ASSIGNMENT    TARGET-EPOCH    TARGET-ASSIGNMENT    
+    deep-848-basics-consumer VuK7q4AUSRyTRYlmQycTgA /172.22.0.1     k-2             3               3               deep-848-basics:0,1,2 3               deep-848-basics:0,1,2
+    deep-848-basics-consumer HH6XMoHIRCeKH8rLxUWcEQ /172.22.0.1     k-1             3               3               deep-848-basics:3,4,5 3               deep-848-basics:3,4,5
+== 4. 各加第 3 个成员（第 35 秒）
+== 客户端日志里每种协议写了什么（INFO 行按类型计数）
+  classic：
+       8 INFO ConsumerCoordinator: (Re-)joining group
+       3 N:N:N.N [main] INFO AppInfoParser - Kafka version: 4.2.1
+       3 N:N:N.N [main] INFO AppInfoParser - Kafka startTimeMs: N
+       3 N:N:N.N [main] INFO AppInfoParser - Kafka commitId: NfNcNfNdc
+       3 N:N:N.N [main] INFO AbstractConfig - ConsumerConfig values: 
+       3 INFO ConsumerCoordinator: Resetting generation and member id due to: consumer pro-actively leaving the group
+       3 INFO ConsumerCoordinator: Request joining group due to: consumer pro-actively leaving the group
+       3 INFO ConsumerCoordinator: Discovered group coordinator N.0.0.1:N (id: N rack: null isFenced: false)
+       3 	metrics.recording.level = INFO
+       2 INFO ConsumerCoordinator: Successfully synced group in generation Generation{generation N, memberId='<id>-bN-ccNdNc6f8b', protocol='range'}
+       2 INFO ConsumerCoordinator: Successfully synced group in generation Generation{generation N, memberId='<id>-8bN-Nf5eN', protocol='range'}
+       2 INFO ConsumerCoordinator: Successfully joined group with generation Generation{generation N, memberId='<id>-bN-ccNdNc6f8b', protocol='range'
+       2 INFO ConsumerCoordinator: Successfully joined group with generation Generation{generation N, memberId='<id>-8bN-Nf5eN', protocol='range'}
+       2 INFO ConsumerCoordinator: Request joining group due to: group is already rebalancing
+  consumer：
+       8 INFO <id>ger: Reconciling assignment with local epoch N
+       8 INFO <id>ger: Member <id> with epoch N transitioned from RECONCILING to ACKNOWLEDGING.
+       8 INFO <id>ger: Member <id> with epoch N transitioned from ACKNOWLEDGING to STABLE.
+       5 INFO <id>ger: Member <id> with epoch N transitioned from STABLE to RECONCILING.
+       3 N:N:N.N [main] INFO AppInfoParser - Kafka version: 4.2.1
+       3 N:N:N.N [main] INFO AppInfoParser - Kafka startTimeMs: N
+       3 N:N:N.N [main] INFO AppInfoParser - Kafka commitId: NfNcNfNdc
+       3 N:N:N.N [main] INFO AbstractConfig - ConsumerConfig values: 
+       3 INFO <id>ger: Member <id> with epoch N transitioned from UNSUBSCRIBED to JOINING.
+       3 INFO <id>ger: Member <id> with epoch N transitioned from STABLE to PREPARE_LEAVING.
+       3 INFO <id>ger: Member <id> with epoch N transitioned from PREPARE_LEAVING to LEAVING.
+       3 INFO <id>ger: Member <id> with epoch N transitioned from LEAVING to UNSUBSCRIBED.
+       3 INFO <id>ger: Member <id> with epoch N transitioned from JOINING to RECONCILING.
+       3 	metrics.recording.level = INFO
+== 加第 3 个成员前后：谁 revoked、谁 assigned（成员日志）
+  classic：
+    02:46:57.507 t=    0.8 c-1    assigned  [p0, p1, p2] (now [p0, p1, p2]) generation 1
+    02:46:57.507 t=    0.8 c-2    assigned  [p3, p4, p5] (now [p3, p4, p5]) generation 1
+    02:47:33.530 t=   36.9 c-2    revoked   [p3, p4, p5]
+    02:47:33.568 t=   36.9 c-1    revoked   [p0, p1, p2]
+    02:47:33.573 t=   36.9 c-1    assigned  [p0, p1] (now [p0, p1]) generation 2
+    02:47:33.573 t=   36.9 c-2    assigned  [p2, p3] (now [p2, p3]) generation 2
+    02:47:33.577 t=   36.9 c3-1   assigned  [p4, p5] (now [p4, p5]) generation 2
+    02:48:02.293 t=   65.6 c-1    revoked   [p0, p1]
+    02:48:02.301 t=   65.6 c3-1   revoked   [p4, p5]
+    02:48:02.357 t=   65.7 c-2    revoked   [p2, p3]
+  consumer：
+    02:46:57.485 t=    0.8 k-1    assigned  [] (now []) generation 2
+    02:46:57.507 t=    0.8 k-2    assigned  [p0, p1, p2, p3, p4, p5] (now [p0, p1, p2, p3, p4, p5]) generation 2
+    02:47:02.529 [consumer_background_thread] INFO ConsumerMembershipManager - [Consumer clientId=k-2, groupId=deep-848-basi
+    02:47:02.530 t=    5.9 k-2    revoked   [p3, p4, p5]
+    02:47:02.536 t=    5.9 k-2    assigned  [] (now [p0, p1, p2]) generation 2
+    02:47:07.538 t=   10.9 k-1    assigned  [p3, p4, p5] (now [p3, p4, p5]) generation 3
+    02:47:32.812 t=   36.1 k3-1   assigned  [] (now []) generation 4
+    02:47:37.558 [consumer_background_thread] INFO ConsumerMembershipManager - [Consumer clientId=k-1, groupId=deep-848-basi
+    02:47:37.559 t=   40.9 k-1    revoked   [p5]
+    02:47:37.567 t=   40.9 k-1    assigned  [] (now [p3, p4]) generation 3
+    02:47:37.626 [consumer_background_thread] INFO ConsumerMembershipManager - [Consumer clientId=k-2, groupId=deep-848-basi
+    02:47:37.626 t=   41.0 k-2    revoked   [p2]
+    02:47:37.658 t=   41.0 k-2    assigned  [] (now [p0, p1]) generation 3
+    02:47:37.915 t=   41.2 k3-1   assigned  [p2, p5] (now [p2, p5]) generation 4
+    02:48:02.293 t=   65.6 k-2    revoked   [p0, p1]
+    02:48:02.359 t=   65.7 k-1    revoked   [p3, p4]
+    02:48:02.365 t=   65.7 k3-1   revoked   [p2, p5]
+  classic 组（探针每 0.5 秒，只列变化；第 35 秒加第 3 个成员）：
+       0.7s  CompletingRebalance 2 人  []  type=Classic
+       1.2s  Stable       2 人  [p0:c-1,p1:c-1,p2:c-1,p3:c-2,p4:c-2,p5:c-2]  type=Classic
+      36.4s  PreparingRebalance 3 人  [p0:c-1,p1:c-1,p2:c-1,p3:c-2,p4:c-2,p5:c-2]  type=Classic
+      36.9s  Stable       3 人  [p0:c-1,p1:c-1,p2:c-2,p3:c-2,p4:c3-1,p5:c3-1]  type=Classic
+  consumer 组（探针每 0.5 秒，只列变化；第 35 秒加第 3 个成员）：
+       1.2s  Assigning    2 人  [p0:k-2,p1:k-2,p2:k-2,p3:k-2,p4:k-2,p5:k-2]  type=Consumer epoch=3 target=2
+       6.3s  Reconciling  2 人  [p0:k-2,p1:k-2,p2:k-2]  type=Consumer epoch=3 target=3
+      11.3s  Stable       2 人  [p0:k-2,p1:k-2,p2:k-2,p3:k-1,p4:k-1,p5:k-1]  type=Consumer epoch=3 target=3
+      36.4s  Reconciling  3 人  [p0:k-2,p1:k-2,p2:k-2,p3:k-1,p4:k-1,p5:k-1]  type=Consumer epoch=4 target=4
+      40.9s  Reconciling  3 人  [p0:k-2,p1:k-2,p2:k-2,p3:k-1,p4:k-1]  type=Consumer epoch=4 target=4
+      41.4s  Stable       3 人  [p0:k-2,p1:k-2,p2:k3-1,p3:k-1,p4:k-1,p5:k3-1]  type=Consumer epoch=4 target=4
+== 5. broker 日志里提到 classic 协议的（从 2026-11-28T18:46:21Z 起）
+  （没有输出 = 没打）

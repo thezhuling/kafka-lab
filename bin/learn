@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run one of the single-file Java programs in learn/ against the local broker.
+#
+#   bin/learn MyProducer 5
+#   bin/learn MyConsumer
+#
+# Java 25 runs a .java file directly, so there is no build step. kafka-clients comes from the
+# classpath bin/lab builds; client logging is cut to WARN so the program's own output stays readable.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [ ! -f "${ROOT}/target/classpath.txt" ]; then
+  (cd "${ROOT}" && mvn -q -DskipTests package) >&2
+fi
+
+NAME="${1:?usage: bin/learn <Program> [args...]}"
+shift
+exec java -Dorg.slf4j.simpleLogger.defaultLogLevel=warn \
+  -cp "$(cat "${ROOT}/target/classpath.txt")" "${ROOT}/learn/${NAME}.java" "$@"

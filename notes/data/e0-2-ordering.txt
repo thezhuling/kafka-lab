@@ -1,0 +1,29 @@
+
+=== keyed: 20 records, keys k0..k3 round-robin, value = send sequence ===
+
+=== read back (partition, offset, key, value) — grouped by partition, not in send order ===
+  Partition:1	Offset:0	k3	seq-3
+  Partition:1	Offset:1	k3	seq-7
+  Partition:1	Offset:2	k3	seq-11
+  Partition:1	Offset:3	k3	seq-15
+  Partition:1	Offset:4	k3	seq-19
+  Partition:2	Offset:0	k1	seq-1
+  Partition:2	Offset:1	k0	seq-4
+  Partition:2	Offset:2	k1	seq-5
+  Partition:2	Offset:3	k0	seq-8
+  Partition:2	Offset:4	k1	seq-9
+  Partition:2	Offset:5	k0	seq-12
+  Partition:2	Offset:6	k1	seq-13
+  Partition:2	Offset:7	k0	seq-16
+  Partition:2	Offset:8	k1	seq-17
+  Partition:2	Offset:9	k0	seq-20
+  Partition:0	Offset:0	k2	seq-2
+  Partition:0	Offset:1	k2	seq-6
+  Partition:0	Offset:2	k2	seq-10
+  Partition:0	Offset:3	k2	seq-14
+  Partition:0	Offset:4	k2	seq-18
+
+=== unkeyed: 300 small records; end offset per partition before and after ===
+  partition 0: +0
+  partition 1: +300
+  partition 2: +0

@@ -1,0 +1,299 @@
+### 第 1 轮
+开始：small（--batch.size=262144 --linger.ms=1000 --size=1800 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 215.4 ms
+从 send() 到确认：平均 514.6 ms，中位 524.3 ms，最长 1237.7 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     1 个箱子：每箱 11 条，20850~20850 字节
+     3 个箱子：每箱 20 条，37803~37842 字节
+     5 个箱子：每箱 21 条，39692~39774 字节
+     1 个箱子：每箱 25 条，47265~47265 字节
+
+### 第 1 轮
+开始：packed（--batch.size=262144 --linger.ms=1000 --size=95000 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 173.1 ms
+从 send() 到确认：平均 78.8 ms，中位 65.5 ms，最长 192.5 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     1 个箱子：每箱 1 条，95079~95079 字节
+   100 个箱子：每箱 2 条，190082~190100 字节
+
+### 第 1 轮
+开始：alone（--batch.size=16384 --linger.ms=1000 --size=95000 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 174.5 ms
+从 send() 到确认：平均 55.0 ms，中位 57.3 ms，最长 194.4 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+   201 个箱子：每箱 1 条，95069~95082 字节
+
+### 第 1 轮
+开始：alone-slow（--batch.size=16384 --linger.ms=1000 --size=95000 --rate=2 --duration=10）
+
+总条数 21，确认 21，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 171.5 ms
+从 send() 到确认：平均 484.7 ms，中位 524.3 ms，最长 609.6 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+    21 个箱子：每箱 1 条，95069~95081 字节
+
+### 第 1 轮
+开始：too-big（--size=2000000 --count=5）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.2 秒
+send() 调用本身：最长 164.8 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 32.8 ms，最长 163.9 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 1 轮
+开始：client-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.3 秒
+send() 调用本身：最长 190.8 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 103.5 ms，最长 239.6 ms
+  第一条 RecordTooLargeException 的内容：The request included a message larger than the max message size the server will accept.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 1 轮
+开始：both-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 5，回调里失败 0，send() 直接抛出 0，耗时 0.4 秒
+send() 调用本身：最长 190.7 ms
+从 send() 到确认：平均 137.5 ms，中位 114.7 ms，最长 252.8 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     5 个箱子：每箱 1 条，2000041~2000049 字节
+
+### 第 1 轮
+开始：zstd（--size=2000000 --count=5 --max.request.size=5242880 --compression.type=zstd）
+
+总条数 5，确认 5，回调里失败 0，send() 直接抛出 0，耗时 0.4 秒
+send() 调用本身：最长 343.4 ms
+从 send() 到确认：平均 111.5 ms，中位 45.1 ms，最长 380.9 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     5 个箱子：每箱 1 条，228753~229285 字节
+
+### 第 2 轮
+开始：small（--batch.size=262144 --linger.ms=1000 --size=1800 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 198.1 ms
+从 send() 到确认：平均 510.5 ms，中位 524.3 ms，最长 1221.0 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     1 个箱子：每箱 9 条，17066~17066 字节
+     1 个箱子：每箱 20 条，37854~37854 字节
+     7 个箱子：每箱 21 条，39691~39770 字节
+     1 个箱子：每箱 25 条，47265~47265 字节
+
+### 第 2 轮
+开始：packed（--batch.size=262144 --linger.ms=1000 --size=95000 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 191.0 ms
+从 send() 到确认：平均 82.0 ms，中位 90.1 ms，最长 217.4 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     1 个箱子：每箱 1 条，95079~95079 字节
+   100 个箱子：每箱 2 条，190082~190100 字节
+
+### 第 2 轮
+开始：alone（--batch.size=16384 --linger.ms=1000 --size=95000 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 176.5 ms
+从 send() 到确认：平均 55.1 ms，中位 57.3 ms，最长 198.3 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+   201 个箱子：每箱 1 条，95069~95082 字节
+
+### 第 2 轮
+开始：alone-slow（--batch.size=16384 --linger.ms=1000 --size=95000 --rate=2 --duration=10）
+
+总条数 21，确认 21，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 178.7 ms
+从 send() 到确认：平均 483.1 ms，中位 521.3 ms，最长 521.3 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+    21 个箱子：每箱 1 条，95069~95081 字节
+
+### 第 2 轮
+开始：too-big（--size=2000000 --count=5）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.2 秒
+send() 调用本身：最长 171.6 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 34.2 ms，最长 170.8 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 2 轮
+开始：client-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.3 秒
+send() 调用本身：最长 177.9 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 115.4 ms，最长 220.1 ms
+  第一条 RecordTooLargeException 的内容：The request included a message larger than the max message size the server will accept.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 2 轮
+开始：both-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 5，回调里失败 0，send() 直接抛出 0，耗时 0.4 秒
+send() 调用本身：最长 217.9 ms
+从 send() 到确认：平均 140.7 ms，中位 114.7 ms，最长 275.8 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     5 个箱子：每箱 1 条，2000041~2000049 字节
+
+### 第 2 轮
+开始：zstd（--size=2000000 --count=5 --max.request.size=5242880 --compression.type=zstd）
+
+总条数 5，确认 5，回调里失败 0，send() 直接抛出 0，耗时 0.9 秒
+send() 调用本身：最长 851.6 ms
+从 send() 到确认：平均 210.1 ms，中位 41.0 ms，最长 887.2 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     5 个箱子：每箱 1 条，228753~229285 字节
+
+### 第 3 轮
+开始：small（--batch.size=262144 --linger.ms=1000 --size=1800 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 169.1 ms
+从 send() 到确认：平均 532.1 ms，中位 524.3 ms，最长 1201.1 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     1 个箱子：每箱 11 条，20850~20850 字节
+     2 个箱子：每箱 20 条，37842~37856 字节
+     6 个箱子：每箱 21 条，39689~39774 字节
+     1 个箱子：每箱 24 条，45376~45376 字节
+
+### 第 3 轮
+开始：packed（--batch.size=262144 --linger.ms=1000 --size=95000 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 188.6 ms
+从 send() 到确认：平均 79.6 ms，中位 73.7 ms，最长 221.0 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     1 个箱子：每箱 1 条，95079~95079 字节
+   100 个箱子：每箱 2 条，190082~190100 字节
+
+### 第 3 轮
+开始：alone（--batch.size=16384 --linger.ms=1000 --size=95000 --rate=20 --duration=10）
+
+总条数 201，确认 201，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 213.4 ms
+从 send() 到确认：平均 55.6 ms，中位 57.3 ms，最长 235.5 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+   201 个箱子：每箱 1 条，95069~95082 字节
+
+### 第 3 轮
+开始：alone-slow（--batch.size=16384 --linger.ms=1000 --size=95000 --rate=2 --duration=10）
+
+总条数 21，确认 21，回调里失败 0，send() 直接抛出 0，耗时 10.0 秒
+send() 调用本身：最长 198.0 ms
+从 send() 到确认：平均 483.8 ms，中位 524.3 ms，最长 528.7 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+    21 个箱子：每箱 1 条，95069~95081 字节
+
+### 第 3 轮
+开始：too-big（--size=2000000 --count=5）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.2 秒
+send() 调用本身：最长 195.7 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 38.9 ms，最长 194.5 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 3 轮
+开始：client-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.4 秒
+send() 调用本身：最长 199.9 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 169.5 ms，最长 287.9 ms
+  第一条 RecordTooLargeException 的内容：The request included a message larger than the max message size the server will accept.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 3 轮
+开始：both-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 5，回调里失败 0，send() 直接抛出 0，耗时 0.3 秒
+send() 调用本身：最长 201.5 ms
+从 send() 到确认：平均 114.9 ms，中位 90.1 ms，最长 245.1 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     5 个箱子：每箱 1 条，2000041~2000049 字节
+
+### 第 3 轮
+开始：zstd（--size=2000000 --count=5 --max.request.size=5242880 --compression.type=zstd）
+
+总条数 5，确认 5，回调里失败 0，send() 直接抛出 0，耗时 1.0 秒
+send() 调用本身：最长 846.4 ms
+从 send() 到确认：平均 236.0 ms，中位 73.7 ms，最长 902.3 ms
+错误：none
+磁盘上的箱子（kafka-dump-log）：
+     5 个箱子：每箱 1 条，228753~229285 字节
+
+### 第 1 轮
+开始：zstd-default（--size=2000000 --count=5 --compression.type=zstd）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.3 秒
+send() 调用本身：最长 269.3 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 53.6 ms，最长 267.9 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 2 轮
+开始：zstd-default（--size=2000000 --count=5 --compression.type=zstd）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.2 秒
+send() 调用本身：最长 174.1 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 34.6 ms，最长 172.9 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+
+### 第 3 轮
+开始：zstd-default（--size=2000000 --count=5 --compression.type=zstd）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.2 秒
+send() 调用本身：最长 209.0 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 41.6 ms，最长 207.9 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+
+### kafka-clients 3.6.2（LAB_PROFILE=prod-fidelity）
+开始：too-big（--size=2000000 --count=5）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.2 秒
+send() 调用本身：最长 183.7 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 36.5 ms，最长 182.3 ms
+  第一条 RecordTooLargeException 的内容：The message is 2000062 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+磁盘上的箱子（kafka-dump-log）：
+开始：client-raised（--size=2000000 --count=5 --max.request.size=5242880）
+
+总条数 5，确认 0，回调里失败 5，send() 直接抛出 0，耗时 0.3 秒
+send() 调用本身：最长 159.0 ms
+错误：{RecordTooLargeException=5}
+从 send() 到失败回调：平均 100.7 ms，最长 196.2 ms
+  第一条 RecordTooLargeException 的内容：The request included a message larger than the max message size the server will accept.
+磁盘上的箱子（kafka-dump-log）：

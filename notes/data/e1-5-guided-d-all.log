@@ -1,0 +1,136 @@
+topic=deep-acks-d-all mode=async key=none rate=2000.0/s duration=20s payload≈385 B (pool 4096) overrides={acks=all}
+16:51:18.163 [main] INFO AbstractConfig - ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [127.0.0.1:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = lab-producer
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+
+16:51:18.307 [main] INFO AppInfoParser - Kafka version: 4.2.1
+16:51:18.307 [main] INFO AppInfoParser - Kafka commitId: 92f61c44867f39dc
+16:51:18.307 [main] INFO AppInfoParser - Kafka startTimeMs: 1795164678306
+16:51:23     5s sent=9693    (+9693) acked=6110     failed=0 thrown=0 | send() max 6.5 ms | ack p50 1048.6 p99 1808.1 ms | queue-time 852.6 ms, batch 15914 B, rec/req 40.2, compr 1.000 | pool wait 0.000, waiting 0.000, avail 30.6 MB
+16:51:28    10s sent=19685   (+9992) acked=12588    failed=0 thrown=0 | send() max 6.0 ms | ack p50 2883.6 p99 3568.7 ms | queue-time 1727.1 ms, batch 16068 B, rec/req 40.6, compr 1.000 | pool wait 0.000, waiting 0.000, avail 29.3 MB
+16:51:33    15s sent=29677   (+9992) acked=19107    failed=0 thrown=0 | send() max 4.2 ms | ack p50 4718.6 p99 5278.0 ms | queue-time 2602.2 ms, batch 16121 B, rec/req 40.7, compr 1.000 | pool wait 0.000, waiting 0.000, avail 28.0 MB
+16:51:38    20s sent=39673   (+9996) acked=25626    failed=0 thrown=0 | send() max 4.1 ms | ack p50 6291.5 p99 7021.2 ms | queue-time 3467.9 ms, batch 16146 B, rec/req 40.8, compr 1.000 | pool wait 0.000, waiting 0.000, avail 26.6 MB
+16:51:43    25s sent=40001   (+328) acked=32186    failed=0 thrown=0 | send() max 0.9 ms | ack p50 8388.6 p99 8736.7 ms | queue-time 4338.3 ms, batch 16162 B, rec/req 40.8, compr 1.000 | pool wait 0.000, waiting 0.000, avail 29.0 MB
+16:51:48    30s sent=40001   (+0) acked=38746    failed=0 thrown=0 | send() max 0.0 ms | ack p50 10468.4 p99 10468.4 ms | queue-time 5205.1 ms, batch 16172 B, rec/req 40.9, compr 1.000 | pool wait 0.000, waiting 0.000, avail 31.5 MB
+
+thread cpu: send() caller 767 ms, kafka-producer-network-thread 1399 ms
+16:51:49    31s sent=40001   (+0) acked=40001    failed=0 thrown=0 | send() max 0.0 ms | ack p50 10807.2 p99 10807.2 ms | queue-time 5346.0 ms, batch 16167 B, rec/req 40.9, compr 1.000 | pool wait 0.000, waiting 0.000, avail 32.0 MB
+16:51:49.288 [main] INFO AppInfoParser - App info kafka.producer for lab-producer unregistered
+
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 30.8 s; 15.4 MB uncompressed
+  send() call: max 6.5 ms, 2 call(s) blocked > 5 ms
+  send→ack latency: mean 5507.0, p50 5767.2, p99 10807.2, max 10807.2 ms
+  errors: none
+  partition runs: 1 runs; records/run mean 40001.0 (complete runs 40001.0), median 40001, max 40001; ≈ 15047.1 KB/run (complete runs)
+  records per partition: {0=40001}

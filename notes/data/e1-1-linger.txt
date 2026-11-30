@@ -1,0 +1,38 @@
+
+=== client defaults (from the ProducerConfig startup log) ===
+    acks = -1
+    batch.size = 16384
+    enable.idempotence = true
+    linger.ms = 5
+    max.in.flight.requests.per.connection = 5
+    partitioner.adaptive.partitioning.enable = true
+    kafka-clients 4.2.1
+    acks = -1
+    batch.size = 16384
+    enable.idempotence = true
+    linger.ms = 0
+    max.in.flight.requests.per.connection = 5
+    partitioner.adaptive.partitioning.enable = true
+    kafka-clients 3.6.2
+
+=== sync: send().get() per record ===
+  linger.ms=0     count=400  send→ack latency: mean 1.4, p50 0.9, p99 1.5, max 181.4 ms
+  linger.ms=5     count=400  send→ack latency: mean 9.0, p50 8.2, p99 18.4, max 189.1 ms
+  linger.ms=50    count=40   send→ack latency: mean 61.4, p50 61.4, p99 223.4, max 223.4 ms
+  linger.ms=2000  count=5    send→ack latency: mean 2044.5, p50 2097.2, p99 2185.6, max 2185.6 ms
+
+=== async, 3400/s, batch.size=16 KB (default): batches fill in ~2.5 ms — linger hardly matters ===
+  async-3400-16KB-linger0              queue-time 0.0 ms, batch 2003 B, rec/req 1.0, compr 1.000 
+  async-3400-16KB-linger5              queue-time 1.3 ms, batch 8969 B, rec/req 9.1, compr 1.000 
+  async-3400-16KB-linger50             queue-time 1.4 ms, batch 9038 B, rec/req 9.2, compr 1.000 
+  async-3400-16KB-linger2000           queue-time 1.4 ms, batch 8976 B, rec/req 9.1, compr 1.000 
+
+=== async, 3400/s, batch.size=1 MB: nothing fills within 50 ms — now linger is paid ===
+  async-3400-1MB-linger5               queue-time 5.4 ms, batch 37133 B, rec/req 19.6, compr 1.000 
+  async-3400-1MB-linger50              queue-time 49.1 ms, batch 323491 B, rec/req 177.1, compr 1.000 
+  async-3400-1MB-linger2000            queue-time 152.0 ms, batch 983992 B, rec/req 520.4, compr 1.000 
+
+=== async, 200/s, batch.size=16 KB: a batch needs ~40 ms to fill, so a linger beyond that is never paid ===
+  async-200-16KB-linger5               queue-time 6.4 ms, batch 3733 B, rec/req 1.9, compr 1.000 
+  async-200-16KB-linger50              queue-time 21.3 ms, batch 8947 B, rec/req 9.0, compr 1.000 
+  async-200-16KB-linger2000            queue-time 21.0 ms, batch 8850 B, rec/req 9.0, compr 1.000 

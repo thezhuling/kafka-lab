@@ -1,0 +1,111 @@
+round 2 2026-11-29 12:00:26
+===== k-s-sleep
+开始：k-s-sleep（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=sleep --group.protocol=consumer）
+  m1 已开始处理，再起 m2
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       2.8s  Assigning           3  [p0:m1-3,p1:m1-3]      [p0:-/301,p1:2/299]
+       3.8s  Assigning           6  [p0:m1-3,p1:m1-3]      [p0:-/301,p1:4/299]
+       7.8s  Reconciling         6  [p0:m1-3,p1:m1-3]      [p0:-/301,p1:14/299]
+      32.8s  Reconciling         6  [p0:m1-3]              [p0:-/301,p1:73/299]
+      37.8s  Stable              6  [p0:m1-3,p1:m1-1]      [p0:12/301,p1:75/299]
+      63.9s  Reconciling         5  [p0:m2-2,p1:m1-1]      [p0:75/301,p1:139/299]
+      64.9s  Assigning           6  [p0:m2-2,p1:m1-1]      [p0:77/301,p1:141/299]
+      66.9s  Reconciling         6  [p0:m2-2,p1:m1-1]      [p0:82/301,p1:146/299]
+      67.9s  Assigning           5  [p0:m2-2]              [p0:85/301,p1:147/299]
+      68.9s  Reconciling         6  [p0:m2-2]              [p0:87/301,p1:147/299]
+      69.9s  Reconciling         6  [p0:m2-2,p1:m1-3]      [p0:90/301,p1:149/299]
+      71.9s  Stable              6  [p0:m2-2,p1:m1-3]      [p0:95/301,p1:154/299]
+      94.0s  Assigning           5  [p1:m1-3]              [p0:148/301,p1:208/299]
+      95.0s  Assigning           6  [p1:m1-3]              [p0:148/301,p1:210/299]
+      97.0s  Reconciling         6  [p1:m1-3]              [p0:148/301,p1:215/299]
+      98.0s  Reconciling         6  [p0:m1-1,p1:m1-3]      [p0:148/301,p1:217/299]
+     100.0s  Assigning           6  [p0:m1-1,p1:m2-2]      [p0:152/301,p1:220/299]
+     102.0s  Reconciling         6  [p0:m1-1,p1:m2-2]      [p0:157/301,p1:225/299]
+     105.0s  Stable              6  [p0:m1-1,p1:m2-2]      [p0:165/301,p1:233/299]
+     128.1s  Assigning           5  [p1:m2-2]              [p0:221/301,p1:289/299]
+     129.1s  Reconciling         6  [p1:m2-2]              [p0:221/301,p1:292/299]
+     130.1s  Reconciling         5  [p0:m1-3]              [p0:221/301,p1:293/299]
+     131.1s  Assigning           6  [p0:m1-3]              [p0:223/301,p1:293/299]
+     132.1s  Reconciling         6  [p0:m1-3]              [p0:226/301,p1:293/299]
+     134.1s  Reconciling         6  [p0:m1-3,p1:m1-1]      [p0:231/301,p1:293/299]
+     136.1s  Stable              6  [p0:m1-3,p1:m1-1]      [p0:236/301,p1:298/299]
+     160.2s  Assigning           5  [p1:m1-1]              [p0:294/301,p1:299/299]
+     161.2s  Assigning           6  [p0:m2-2,p1:m1-1]      [p0:295/301,p1:299/299]
+     162.2s  Reconciling         6  [p0:m2-2,p1:m1-1]      [p0:298/301,p1:299/299]
+     166.2s  Stable              6  [p0:m2-2,p1:m1-1]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 0 次（不在 Stable 共 68 秒），generation -→-，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  848 组 epoch 4→23（涨了 15 次，探针看到的）；分区换主人（探针看到的）：{'p0': 1, 'p1': 1}；poll() 抛 IllegalStateException 0 次
+  第 164.2 秒全部提交（开始处理后 162.3 秒）
+===== k-s-none
+开始：k-s-none（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=none --group.protocol=consumer）
+  m1 已开始处理，再起 m2
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       2.0s  Assigning           3  [p0:m1-1,p1:m1-1]      [p0:-/301,p1:2/299]
+       3.0s  Assigning           6  [p0:m1-1,p1:m1-1]      [p0:-/301,p1:4/299]
+       7.0s  Reconciling         6  [p0:m1-1,p1:m1-1]      [p0:-/301,p1:14/299]
+      32.1s  Reconciling         6  [p0:m1-1]              [p0:-/301,p1:74/299]
+      33.1s  Reconciling         6  [p0:m1-1,p1:m2-3]      [p0:3/301,p1:76/299]
+      36.1s  Stable              6  [p0:m1-1,p1:m2-3]      [p0:10/301,p1:83/299]
+      62.2s  Reconciling         6  [p0:m1-1,p1:m2-3]      [p0:73/301,p1:147/299]
+      63.2s  Assigning           6  [p0:m1-1]              [p0:75/301,p1:147/299]
+      66.2s  Reconciling         6  [p0:m1-1]              [p0:83/301,p1:147/299]
+      68.2s  Stable              6  [p0:m1-1,p1:m2-3]      [p0:88/301,p1:148/299]
+      92.3s  Assigning           5  [p1:m2-3]              [p0:147/301,p1:207/299]
+      93.3s  Assigning           6  [p1:m2-3]              [p0:147/301,p1:210/299]
+      96.3s  Reconciling         6  [p0:m1-3,p1:m2-3]      [p0:147/301,p1:217/299]
+      98.3s  Assigning           6  [p0:m1-3,p1:m1-1]      [p0:151/301,p1:222/299]
+     101.3s  Reconciling         6  [p0:m1-3,p1:m1-1]      [p0:159/301,p1:229/299]
+     103.3s  Stable              6  [p0:m1-3,p1:m1-1]      [p0:164/301,p1:234/299]
+     127.4s  Reconciling         6  [p1:m1-1]              [p0:221/301,p1:293/299]
+     128.4s  Reconciling         6  [p0:m2-3,p1:m1-1]      [p0:221/301,p1:294/299]
+     132.4s  Stable              6  [p0:m2-3,p1:m1-1]      [p0:230/301,p1:299/299]
+     158.5s  Assigning           5  [p1:m1-1]              [p0:294/301,p1:299/299]
+     159.5s  Reconciling         6  [p0:m2-3,p1:m1-1]      [p0:296/301,p1:299/299]
+     163.5s  Stable              6  [p0:m2-3,p1:m1-1]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 0 次（不在 Stable 共 61 秒），generation -→-，poll 超时 8 次，lost 8 次，退避 0 次
+  提交失败：{'CommitFailedException': 8}
+  848 组 epoch 4→23（涨了 11 次，探针看到的）；分区换主人（探针看到的）：{'p1': 1}；poll() 抛 IllegalStateException 1 次
+  第 161.5 秒全部提交（开始处理后 160.4 秒）
+===== k-b-sleep5
+开始：k-b-sleep5（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=sleep --backoff-ms=5000 --group.protocol=consumer）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       2.2s  Assigning           6  [p0:m2-1,p1:m2-1]      [p0:-/301,p1:-/299]
+       7.2s  Reconciling         6  [p0:m2-1]              [p0:-/301,p1:-/299]
+      12.2s  Stable              6  [p0:m2-1,p1:m1-1]      [p0:8/301,p1:1/299]
+      39.3s  Assigning           5  [p1:m1-1]              [p0:74/301,p1:68/299]
+      42.3s  Assigning           4  [p0:m2-3]              [p0:76/301,p1:73/299]
+      44.3s  Reconciling         5  [p0:m2-3]              [p0:81/301,p1:73/299]
+      47.3s  Reconciling         6  [p0:m2-3,p1:m1-2]      [p0:88/301,p1:75/299]
+      52.3s  Stable              6  [p0:m2-3,p1:m1-2]      [p0:100/301,p1:87/299]
+      72.4s  Reconciling         5  [p0:m1-1,p1:m1-2]      [p0:148/301,p1:136/299]
+      76.4s  Stable              5  [p0:m1-1,p1:m1-2]      [p0:158/301,p1:146/299]
+      77.4s  Reconciling         5  [p0:m1-1,p1:m2-3]      [p0:160/301,p1:148/299]
+      81.4s  Stable              5  [p0:m1-1,p1:m2-3]      [p0:170/301,p1:158/299]
+      82.4s  Reconciling         6  [p0:m1-1,p1:m2-3]      [p0:173/301,p1:160/299]
+      87.4s  Stable              6  [p0:m1-1,p1:m2-3]      [p0:185/301,p1:173/299]
+     102.5s  Reconciling         5  [p0:m1-2,p1:m2-3]      [p0:221/301,p1:210/299]
+     107.5s  Assigning           5  [p0:m1-2]              [p0:234/301,p1:221/299]
+     109.5s  Reconciling         5  [p0:m1-2,p1:m2-1]      [p0:239/301,p1:221/299]
+     112.5s  Reconciling         6  [p0:m1-2,p1:m2-1]      [p0:246/301,p1:228/299]
+     117.5s  Stable              6  [p0:m1-2,p1:m2-1]      [p0:258/301,p1:240/299]
+     132.6s  Reconciling         5  [p0:m1-1,p1:m2-1]      [p0:295/301,p1:277/299]
+     136.6s  Stable              5  [p0:m1-1,p1:m2-1]      [p0:301/301,p1:287/299]
+     138.6s  Reconciling         6  [p0:m1-1,p1:m2-1]      [p0:301/301,p1:292/299]
+     139.6s  Assigning           5  [p0:m1-1]              [p0:301/301,p1:295/299]
+     141.6s  Reconciling         5  [p0:m1-1]              [p0:301/301,p1:295/299]
+     142.6s  Reconciling         5  [p0:m1-1,p1:m2-3]      [p0:301/301,p1:295/299]
+     143.6s  Stable              5  [p0:m1-1,p1:m2-3]      [p0:301/301,p1:297/299]
+     145.6s  Reconciling         6  [p0:m1-1,p1:m2-3]      [p0:301/301,p1:299/299]
+     148.6s  Stable              6  [p0:m1-1,p1:m2-3]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 0 次（不在 Stable 共 63 秒），generation -→-，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  848 组 epoch 7→23（涨了 14 次，探针看到的）；分区换主人（探针看到的）：{'p0': 3, 'p1': 1}；poll() 抛 IllegalStateException 0 次
+  第 144.6 秒全部提交（开始处理后 135.9 秒）

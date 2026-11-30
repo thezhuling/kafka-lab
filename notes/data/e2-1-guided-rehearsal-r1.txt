@@ -1,0 +1,325 @@
+# E2.1–E2.3 预演第 1 轮（11-20/21，kafka-clients 4.2.1，单节点，带起跑门；报告按 8b391b5 的 e2-1-report.py 重新生成）
+===== a-70
+开始：a-70（先写 140 条到 2 个分区，再起 2 台 × 3 个成员；）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       5.7s  Stable              3  [p0:m2-1,p1:m2-2]      [p0:-/72,p1:-/68]
+       6.7s  PreparingRebalance  6  [p0:m2-1,p1:m2-2]      [p0:-/72,p1:-/68]
+       8.7s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/72,p1:-/68]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      5.8s  3 人  [p0]→m2-1 [p1]→m2-2
+    gen 2      8.8s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 140 次，不同的记录 140 条，重复处理 0 次
+  rebalance 2 次（不在 Stable 共 2 秒），generation 1→2，poll 超时 0 次，lost 0 次，退避 0 次
+  提交失败：无
+  第 40.8 秒全部提交（开始处理后 29.6 秒）
+===== a-80
+开始：a-80（先写 160 条到 2 个分区，再起 2 台 × 3 个成员；）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       6.0s  PreparingRebalance  6  [p0:m2-1,p1:m2-2]      [p0:-/85,p1:-/75]
+       9.0s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/85,p1:-/75]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      5.1s  3 人  [p0]→m2-1 [p1]→m2-2
+    gen 2      8.2s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 3     41.2s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 162 次，不同的记录 160 条，重复处理 2 次
+  rebalance 3 次（不在 Stable 共 3 秒），generation 1→3，poll 超时 2 次，lost 2 次，退避 2 次
+  提交失败：{'CommitFailedException': 2}
+  第 46.1 秒全部提交（开始处理后 35.7 秒）
+===== b-sleep
+开始：b-sleep（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=sleep）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       6.2s  PreparingRebalance  6  [p0:m2-1,p1:m2-2]      [p0:-/301,p1:-/299]
+       9.2s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      41.3s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:74/301,p1:74/299]
+      71.4s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:147/301,p1:147/299]
+      72.4s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:149/301,p1:149/299]
+     101.5s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:221/301,p1:221/299]
+     102.5s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:223/301,p1:223/299]
+     131.6s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:295/301,p1:295/299]
+     132.6s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:297/301,p1:297/299]
+     134.6s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      5.3s  1 人  
+    gen 2      5.3s  3 人  [p0]→m2-1 [p1]→m2-2
+    gen 3      8.4s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 4     41.4s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 5     71.4s  4 人  [p0]→m1-1 [p1]→m1-2
+    gen 6    101.5s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 7    131.6s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 8    134.6s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 8 次（不在 Stable 共 93 秒），generation 1→8，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  第 134.6 秒全部提交（开始处理后 124.1 秒）
+===== b-pause
+开始：b-pause（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=pause）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       7.2s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      42.3s  PreparingRebalance  6  []                     [p0:73/301,p1:73/299]
+      43.3s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:74/301,p1:74/299]
+      73.4s  PreparingRebalance  6  []                     [p0:146/301,p1:146/299]
+      76.4s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:147/301,p1:147/299]
+     106.5s  PreparingRebalance  6  []                     [p0:219/301,p1:219/299]
+     109.5s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:220/301,p1:220/299]
+     139.6s  PreparingRebalance  6  []                     [p0:293/301,p1:293/299]
+     142.6s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:295/301,p1:295/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      6.7s  1 人  
+    gen 2      6.7s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 3     42.7s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 4     75.8s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 5    108.8s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 6    141.8s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 6 次（不在 Stable 共 10 秒），generation 1→6，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  第 145.6 秒全部提交（开始处理后 133.8 秒）
+===== b-none
+开始：b-none（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=none）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       7.4s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      41.5s  PreparingRebalance  6  []                     [p0:73/301,p1:73/299]
+      43.5s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:74/301,p1:74/299]
+      73.6s  PreparingRebalance  6  []                     [p0:146/301,p1:146/299]
+      76.6s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:148/301,p1:148/299]
+     106.7s  PreparingRebalance  6  []                     [p0:219/301,p1:219/299]
+     109.7s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:221/301,p1:221/299]
+     139.8s  PreparingRebalance  6  []                     [p0:292/301,p1:293/299]
+     142.8s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:294/301,p1:295/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      6.8s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 2     42.8s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 3     75.9s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 4    108.9s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 5    141.9s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 5 次（不在 Stable 共 11 秒），generation 1→5，poll 超时 8 次，lost 8 次，退避 0 次
+  提交失败：{'CommitFailedException': 8}
+  第 145.8 秒全部提交（开始处理后 134.4 秒）
+===== b-sleep5
+开始：b-sleep5（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=sleep --backoff-ms=5000）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       6.3s  Stable              3  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       7.3s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       9.3s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      41.4s  PreparingRebalance  4  []                     [p0:73/301,p1:73/299]
+      42.4s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:73/301,p1:73/299]
+      46.4s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:83/301,p1:83/299]
+      72.5s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:147/301,p1:147/299]
+      78.5s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:162/301,p1:162/299]
+     102.6s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:221/301,p1:220/299]
+     107.6s  PreparingRebalance  5  [p0:m1-3,p1:m2-1]      [p0:233/301,p1:232/299]
+     108.6s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:235/301,p1:234/299]
+     132.7s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:295/301,p1:294/299]
+     138.7s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      6.4s  3 人  [p0]→m1-1 [p1]→m1-2
+    gen 2      9.4s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 3     42.4s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 4     72.5s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 5    102.6s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 6    132.7s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 7    138.7s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 7 次（不在 Stable 共 78 秒），generation 1→7，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  第 135.7 秒全部提交（开始处理后 124.3 秒）
+===== b-pause5
+开始：b-pause5（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=pause --backoff-ms=5000）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       5.6s  Stable              3  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       6.6s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       9.6s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      71.8s  PreparingRebalance  5  []                     [p0:146/301,p1:147/299]
+      72.8s  PreparingRebalance  6  []                     [p0:146/301,p1:147/299]
+      74.8s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:146/301,p1:147/299]
+     104.9s  PreparingRebalance  5  []                     [p0:219/301,p1:221/299]
+     105.9s  PreparingRebalance  6  []                     [p0:219/301,p1:221/299]
+     107.9s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:219/301,p1:221/299]
+     138.0s  PreparingRebalance  5  []                     [p0:293/301,p1:294/299]
+     139.0s  PreparingRebalance  6  []                     [p0:293/301,p1:294/299]
+     141.0s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:293/301,p1:294/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      5.7s  3 人  [p0]→m1-1 [p1]→m1-2
+    gen 2      8.7s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 3     41.7s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 4     74.7s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 5    107.8s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 6    140.8s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 6 次（不在 Stable 共 12 秒），generation 1→6，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  第 144.0 秒全部提交（开始处理后 133.0 秒）
+===== c-fix
+开始：c-fix（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--max.poll.records=50）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       5.5s  CompletingRebalance 3  []                     [p0:-/301,p1:-/299]
+       6.5s  PreparingRebalance  6  [p0:m2-1,p1:m2-2]      [p0:-/301,p1:-/299]
+       8.5s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      5.6s  3 人  [p0]→m2-1 [p1]→m2-2
+    gen 2      8.6s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 600 次，不同的记录 600 条，重复处理 0 次
+  rebalance 2 次（不在 Stable 共 3 秒），generation 1→2，poll 超时 0 次，lost 0 次，退避 0 次
+  提交失败：无
+  第 133.9 秒全部提交（开始处理后 122.9 秒）
+===== s-sleep
+开始：s-sleep（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=sleep）
+  m1 已开始处理，再起 m2
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       6.3s  Stable              3  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       9.3s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:7/301,p1:7/299]
+      36.4s  PreparingRebalance  5  [p1:m1-2]              [p0:73/301,p1:73/299]
+      37.4s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:75/301,p1:75/299]
+      66.5s  PreparingRebalance  5  [p1:m2-1]              [p0:146/301,p1:146/299]
+      67.5s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:148/301,p1:148/299]
+      96.6s  CompletingRebalance 4  []                     [p0:219/301,p1:219/299]
+      97.6s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:221/301,p1:221/299]
+     127.6s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:294/301,p1:295/299]
+     130.7s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      6.4s  3 人  [p0]→m1-1 [p1]→m1-2
+    gen 2     36.5s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 3     66.6s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 4     96.7s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 5    126.8s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 6    130.5s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 6 次（不在 Stable 共 121 秒），generation 1→6，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  第 130.7 秒全部提交（开始处理后 124.3 秒）
+===== s-pause
+开始：s-pause（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=pause）
+  m1 已开始处理，再起 m2
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       5.6s  Stable              3  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       8.6s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:7/301,p1:7/299]
+      35.7s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:73/301,p1:73/299]
+      36.7s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:75/301,p1:75/299]
+      65.8s  PreparingRebalance  5  [p0:m1-1,p1:m1-2]      [p0:146/301,p1:146/299]
+      66.8s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:148/301,p1:148/299]
+      95.9s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:219/301,p1:219/299]
+     126.0s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:292/301,p1:292/299]
+     130.0s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:301/301,p1:299/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      5.7s  3 人  [p0]→m1-1 [p1]→m1-2
+    gen 2     35.7s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 3     65.8s  4 人  [p0]→m1-1 [p1]→m1-2
+    gen 4     95.9s  4 人  [p0]→m1-3 [p1]→m2-1
+    gen 5    125.9s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3
+    gen 6    129.6s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 6 次（不在 Stable 共 120 秒），generation 1→6，poll 超时 8 次，lost 8 次，退避 8 次
+  提交失败：{'CommitFailedException': 8}
+  第 130.0 秒全部提交（开始处理后 124.2 秒）
+===== s-none
+开始：s-none（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--backoff=none）
+  m1 已开始处理，再起 m2
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       7.7s  Stable              3  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      10.7s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:7/301,p1:7/299]
+      37.8s  CompletingRebalance 4  []                     [p0:73/301,p1:73/299]
+      38.8s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:75/301,p1:75/299]
+      68.9s  PreparingRebalance  6  []                     [p0:146/301,p1:146/299]
+      70.9s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:146/301,p1:146/299]
+     101.0s  PreparingRebalance  4  []                     [p0:220/301,p1:220/299]
+     102.0s  PreparingRebalance  6  []                     [p0:220/301,p1:220/299]
+     104.0s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:220/301,p1:220/299]
+     134.1s  PreparingRebalance  5  []                     [p0:294/301,p1:293/299]
+     135.1s  PreparingRebalance  6  []                     [p0:294/301,p1:293/299]
+     137.1s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:294/301,p1:293/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      7.8s  3 人  [p0]→m1-1 [p1]→m1-2
+    gen 2     37.9s  4 人    ★ 没赶上：m1-1 m1-2
+    gen 3     37.9s  5 人  
+    gen 4     37.9s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 5     71.0s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 6    104.0s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 7    137.1s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 608 次，不同的记录 600 条，重复处理 8 次
+  rebalance 7 次（不在 Stable 共 36 秒），generation 1→7，poll 超时 8 次，lost 8 次，退避 0 次
+  提交失败：{'CommitFailedException': 8}
+  第 140.2 秒全部提交（开始处理后 132.4 秒）
+===== s-fix
+开始：s-fix（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；--max.poll.records=50）
+  m1 已开始处理，再起 m2
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       6.6s  Stable              3  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+       8.6s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:5/301,p1:5/299]
+      26.7s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:50/301,p1:50/299]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      6.3s  3 人  [p0]→m1-1 [p1]→m1-2
+    gen 2     26.7s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 600 次，不同的记录 600 条，重复处理 0 次
+  rebalance 2 次（不在 Stable 共 18 秒），generation 1→2，poll 超时 0 次，lost 0 次，退避 0 次
+  提交失败：无
+  第 129.0 秒全部提交（开始处理后 122.6 秒）
+===== d-inflow
+开始：d-inflow（先写 600 条到 2 个分区，再起 2 台 × 3 个成员；）
+  2 台同时开跑（起跑门 8 秒，门开前只入组不取数）
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       7.7s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:-/301,p1:-/299]
+      43.9s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:73/358,p1:73/358]
+      44.9s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:75/360,p1:75/360]
+      74.1s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:146/427,p1:146/410]
+      75.1s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:148/429,p1:148/412]
+     104.3s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:219/486,p1:219/471]
+     105.3s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:222/489,p1:222/472]
+     134.5s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:292/542,p1:292/536]
+     135.5s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:295/543,p1:295/539]
+     164.6s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:366/601,p1:366/598]
+     165.6s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:368/604,p1:368/599]
+     194.8s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:439/671,p1:439/648]
+     195.8s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:441/672,p1:441/649]
+     225.0s  Stable              4  [p0:m1-3,p1:m2-1]      [p0:512/672,p1:512/649]
+     226.0s  PreparingRebalance  6  [p0:m1-3,p1:m2-1]      [p0:514/672,p1:514/649]
+     255.1s  Stable              4  [p0:m1-1,p1:m1-2]      [p0:585/672,p1:585/649]
+     256.1s  PreparingRebalance  6  [p0:m1-1,p1:m1-2]      [p0:587/672,p1:587/649]
+     285.3s  Stable              5  [p0:m1-2,p1:m1-3]      [p0:658/672,p1:649/649]
+     286.3s  PreparingRebalance  6  [p0:m1-2,p1:m1-3]      [p0:661/672,p1:649/649]
+     291.3s  Stable              6  [p0:m1-1,p1:m1-2]      [p0:672/672,p1:649/649]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      7.8s  3 人  
+    gen 2      7.8s  6 人  [p0]→m1-1 [p1]→m1-2
+    gen 3     43.9s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 4     74.0s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 5    104.1s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 6    134.2s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 7    164.3s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 8    194.4s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 9    224.5s  4 人  [p0]→m1-3 [p1]→m2-1  ★ 没赶上：m1-1 m1-2
+    gen 10   254.6s  4 人  [p0]→m1-1 [p1]→m1-2  ★ 没赶上：m1-3 m2-1
+    gen 11   284.7s  5 人  [p0]→m1-2 [p1]→m1-3  ★ 没赶上：m1-1
+    gen 12   290.8s  6 人  [p0]→m1-1 [p1]→m1-2
+  处理 1338 次，不同的记录 1321 条，重复处理 17 次
+  rebalance 12 次（不在 Stable 共 238 秒），generation 1→12，poll 超时 17 次，lost 17 次，退避 17 次
+  提交失败：{'CommitFailedException': 17}
+  第 291.3 秒全部提交（开始处理后 277.9 秒）
+===== e-stop
+开始：e-stop（3 台 × 1 个成员，每秒 4 条，处理 100 ms/条）
+  第 22 秒 kill -STOP s1（p0 的主人，pid 43380）
+  第 92 秒 kill -CONT s1
+  组的时间线（状态 / 成员数 / 主人 / 已提交/末尾）：
+       3.7s  Stable              1  [p0:s1-1,p1:s1-1]      [p0:-/0,p1:-/0]
+       4.7s  PreparingRebalance  3  [p0:s1-1,p1:s1-1]      [p0:-/0,p1:-/0]
+       6.7s  Stable              3  [p0:s1-1,p1:s2-1]      [p0:-/0,p1:-/0]
+      67.9s  PreparingRebalance  2  [p1:s2-1]              [p0:28/126,p1:110/110]
+      69.9s  Stable              2  [p0:s2-1,p1:s3-1]      [p0:28/130,p1:114/114]
+      93.0s  PreparingRebalance  3  [p0:s2-1,p1:s3-1]      [p0:175/176,p1:161/161]
+      95.0s  Stable              3  [p0:s1-1,p1:s2-1]      [p0:178/178,p1:166/167]
+  每个 generation（完成时刻 / 成员 / 拿到分区的成员；★ = 这一代之前刚 poll 超时的成员不在其中）：
+    gen 1      3.7s  1 人  [p0, p1]→s1-1
+    gen 2      6.7s  3 人  [p0]→s1-1 [p1]→s2-1
+    gen 3     69.9s  2 人  [p0]→s2-1 [p1]→s3-1
+    gen 4     94.2s  3 人  [p0]→s1-1 [p1]→s2-1
+  处理 602 次，不同的记录 601 条，重复处理 1 次
+  rebalance 4 次（不在 Stable 共 6 秒），generation 1→4，poll 超时 0 次，lost 1 次，退避 1 次
+  提交失败：{'CommitFailedException': 1}

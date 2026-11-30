@@ -1,0 +1,704 @@
+round 1 2026-11-24 10:53:13
+===== d-range
+开始：d-range（steady，动态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=8.9 STARTED a b
+EVENT t=24.0 TERM a
+EVENT t=24.3 EXITED a
+EVENT t=27.3 START a2
+EVENT t=31.4 SETTLED a2
+EVENT t=46.5 TERM b
+EVENT t=46.9 EXITED b
+EVENT t=50.0 START b2
+EVENT t=54.1 SETTLED b2
+EVENT t=69.2 END
+  事件：8.9s STARTED a b；24.0s TERM a；24.3s EXITED a；27.3s START a2；31.4s SETTLED a2；46.5s TERM b；46.9s EXITED b；50.0s START b2；54.1s SETTLED b2；69.2s END
+  组（探针每秒一次，只列变化）：
+       6.7s  Stable              2 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+       7.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      24.8s  Stable              2 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+      30.8s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      46.9s  Stable              2 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      52.9s  PreparingRebalance  4 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      53.9s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 1 秒；组里成员数 2–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @6.8s，gen 3 @7.4s，gen 4 @24.3s，gen 5 @30.4s，gen 6 @46.9s，gen 7 @53.2s
+  开跑之后 rebalance 4 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       6.8s  b:b-2    [p3, p4, p5]   gen 2
+       6.9s  b:b-1    [p0, p1, p2]   gen 2
+       7.4s  a:a-1    [p0, p1]       gen 3
+       7.4s  a:a-2    [p2, p3]       gen 3
+       7.4s  b:b-1    [p4]           gen 3
+       7.4s  b:b-2    [p5]           gen 3
+      24.3s  b:b-1    [p0, p1, p2]   gen 4
+      24.3s  b:b-2    [p3, p4, p5]   gen 4
+      30.4s  a2:a-1   [p0, p1]       gen 5
+      30.4s  a2:a-2   [p2, p3]       gen 5
+      30.4s  b:b-1    [p4]           gen 5
+      30.4s  b:b-2    [p5]           gen 5
+      46.9s  a2:a-1   [p0, p1, p2]   gen 6
+      46.9s  a2:a-2   [p3, p4, p5]   gen 6
+      53.2s  a2:a-1   [p0, p1]       gen 7
+      53.2s  a2:a-2   [p2, p3]       gen 7
+      53.2s  b2:b-1   [p4]           gen 7
+      53.2s  b2:b-2   [p5]           gen 7
+  revoked：24.1s a:a-2 [p2, p3]；24.1s a:a-1 [p0, p1]；46.9s a2:a-1 [p0, p1]；46.9s a2:a-2 [p2, p3]；53.0s a2:a-1 [p0, p1, p2]；53.2s a2:a-2 [p3, p4, p5]；69.3s a2:a-2 [p2, p3]；69.3s a2:a-1 [p0, p1]；7.3s b:b-2 [p3, p4, p5]；7.4s b:b-1 [p0, p1, p2]；24.2s b:b-2 [p5]；24.3s b:b-1 [p4]；30.2s b:b-1 [p0, p1, p2]；30.4s b:b-2 [p3, p4, p5]；46.6s b:b-2 [p5]；46.6s b:b-1 [p4]；69.3s b2:b-2 [p5]；69.4s b2:b-1 [p4]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 0.3s  p1 0.2s  p2 0.3s  p3 0.3s  p4 0.2s  p5 0.2s
+  重启 a（24.0–46.5s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     0.8 s    1.6 s@40.0     2 次
+    p1  a-1     1.2 s    2.1 s@36.1     2 次
+    p2  a-2     0.9 s    1.8 s@37.8     2 次
+    p3  a-2     0.4 s    1.2 s@31.5     2 次
+    p4  b-1     0.3 s    2.1 s@33.1     2 次
+    p5  b-2     0.4 s    1.6 s@36.2     0 次
+  重启 b（46.5–69.2s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     0.3 s    1.6 s@64.6     0 次
+    p1  a-1     0.4 s    2.0 s@50.7     0 次
+    p2  a-2     0.3 s    1.8 s@54.6     2 次
+    p3  a-2     0.4 s    1.3 s@64.6     0 次
+    p4  b-1     0.4 s    1.1 s@63.2     2 次
+    p5  b-2     0.4 s    2.0 s@64.7     2 次
+  处理 943 次，不同的记录 943 条，重复 0 次
+  已提交/末尾：开头 [p0:-/1,p1:-/1,p2:-/2,p3:-/3,p4:-/2,p5:-/2]  →  结尾 [p0:162/162,p1:143/143,p2:150/150,p3:171/172,p4:164/165,p5:147/148]
+===== d-coop
+开始：d-coop（steady，动态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.CooperativeStickyAssignor）
+EVENT t=6.1 STARTED a b
+EVENT t=21.2 TERM a
+EVENT t=21.5 EXITED a
+EVENT t=24.5 START a2
+EVENT t=28.6 SETTLED a2
+EVENT t=43.7 TERM b
+EVENT t=44.2 EXITED b
+EVENT t=47.2 START b2
+EVENT t=52.4 SETTLED b2
+EVENT t=67.4 END
+  事件：6.1s STARTED a b；21.2s TERM a；21.5s EXITED a；24.5s START a2；28.6s SETTLED a2；43.7s TERM b；44.2s EXITED b；47.2s START b2；52.4s SETTLED b2；67.4s END
+  组（探针每秒一次，只列变化）：
+       3.0s  PreparingRebalance  4 人  []
+       4.0s  Stable              4 人  [p0:a-1,p1:a-2,p2:b-1,p3:b-2,p4:a-1,p5:a-2]
+      22.1s  Stable              2 人  [p0:b-1,p1:b-2,p2:b-1,p3:b-2,p4:b-1,p5:b-2]
+      27.1s  PreparingRebalance  4 人  [p0:b-1,p1:b-2,p2:b-1,p3:b-2,p5:a-2]
+      28.1s  Stable              4 人  [p0:b-1,p1:b-2,p2:b-1,p3:b-2,p4:a-1,p5:a-2]
+      44.2s  Stable              2 人  [p0:a-1,p1:a-2,p2:a-1,p3:a-2,p4:a-1,p5:a-2]
+      50.2s  PreparingRebalance  4 人  [p0:a-1,p1:a-2,p2:a-1,p3:a-2]
+      51.2s  Stable              4 人  [p0:a-1,p1:a-2,p2:a-1,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 3 秒；组里成员数 2–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @3.1s，gen 3 @21.5s，gen 4 @26.9s，gen 5 @27.0s，gen 6 @27.4s，gen 7 @43.9s，gen 8 @50.2s，gen 9 @50.4s
+  开跑之后 rebalance 7 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       3.1s  a:a-1    [p0, p4]       gen 2
+       3.1s  a:a-2    [p1, p5]       gen 2
+       3.2s  b:b-1    [p2]           gen 2
+       3.2s  b:b-2    [p3]           gen 2
+      21.5s  b:b-1    [p0, p4]       gen 3
+      21.5s  b:b-2    [p1, p5]       gen 3
+      26.9s  b:b-2    []             gen 4
+      27.0s  a2:a-1   []             gen 5
+      27.0s  a2:a-2   [p5]           gen 5
+      27.0s  b:b-2    []             gen 5
+      27.1s  b:b-1    []             gen 5
+      27.4s  a2:a-1   [p4]           gen 6
+      27.4s  a2:a-2   []             gen 6
+      27.4s  b:b-2    []             gen 6
+      27.5s  b:b-1    []             gen 6
+      43.9s  a2:a-1   [p0, p2]       gen 7
+      43.9s  a2:a-2   [p1, p3]       gen 7
+      50.2s  b2:b-1   []             gen 8
+      50.2s  b2:b-2   []             gen 8
+      50.3s  a2:a-1   []             gen 8
+      50.3s  a2:a-2   []             gen 8
+      50.4s  a2:a-1   []             gen 9
+      50.4s  b2:b-1   [p4]           gen 9
+      50.4s  b2:b-2   [p5]           gen 9
+      50.5s  a2:a-2   []             gen 9
+  revoked：21.3s a:a-1 [p0, p4]；21.3s a:a-2 [p1, p5]；50.3s a2:a-1 [p4]；50.3s a2:a-2 [p5]；67.5s a2:a-1 [p0, p2]；67.5s a2:a-2 [p1, p3]；26.9s b:b-2 [p5]；27.1s b:b-1 [p4]；43.7s b:b-2 [p1, p3]；43.8s b:b-1 [p0, p2]；67.5s b2:b-1 [p4]；67.5s b2:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 2.2s  p1 0.8s  p2 0.2s  p3 0.2s  p4 3.0s  p5 1.5s
+  重启 a（21.2–43.7s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     0.7 s    1.6 s@36.4     1 次
+    p1  a-2     0.7 s    2.0 s@32.6     1 次
+    p2  b-1     0.5 s    2.0 s@34.1     0 次
+    p3  b-2     0.4 s    1.2 s@27.9     0 次
+    p4  a-1     0.8 s    2.1 s@29.5     2 次
+    p5  a-2     0.3 s    1.6 s@32.6     2 次
+  重启 b（43.7–67.4s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  b-1     0.3 s    1.6 s@61.1     1 次
+    p1  b-2     0.4 s    2.0 s@47.3     1 次
+    p2  b-1     0.5 s    1.7 s@51.2     1 次
+    p3  b-2     0.7 s    1.3 s@61.0     1 次
+    p4  a-1     0.9 s    1.1 s@59.7     1 次
+    p5  a-2     0.3 s    2.0 s@61.2     1 次
+  处理 971 次，不同的记录 968 条，重复 3 次
+  已提交/末尾：开头 [p0:-/0,p1:-/0,p2:-/2,p3:-/1,p4:-/0,p5:-/1]  →  结尾 [p0:167/168,p1:151/151,p2:152/153,p3:176/176,p4:167/167,p5:152/152]
+===== s-range
+开始：s-range（steady，静态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=6.1 STARTED a b
+EVENT t=21.2 TERM a
+EVENT t=21.5 EXITED a
+EVENT t=24.5 START a2
+EVENT t=27.6 SETTLED a2
+EVENT t=42.7 TERM b
+EVENT t=42.9 EXITED b
+EVENT t=45.9 START b2
+EVENT t=49.0 SETTLED b2
+EVENT t=64.0 END
+  事件：6.1s STARTED a b；21.2s TERM a；21.5s EXITED a；24.5s START a2；27.6s SETTLED a2；42.7s TERM b；42.9s EXITED b；45.9s START b2；49.0s SETTLED b2；64.0s END
+  组（探针每秒一次，只列变化）：
+       3.7s  PreparingRebalance  4 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+       4.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 1 秒；组里成员数 4–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @3.8s，gen 2 @4.1s
+  开跑之后 rebalance 0 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       3.8s  a:a-1    [p0, p1, p2]   gen 1
+       3.8s  a:a-2    [p3, p4, p5]   gen 1
+       4.1s  a:a-1    [p0, p1]       gen 2
+       4.1s  a:a-2    [p2, p3]       gen 2
+       4.1s  b:b-1    [p4]           gen 2
+       4.1s  b:b-2    [p5]           gen 2
+      26.8s  a2:a-1   [p0, p1]       gen 2
+      26.8s  a2:a-2   [p2, p3]       gen 2
+      48.3s  b2:b-1   [p4]           gen 2
+      48.3s  b2:b-2   [p5]           gen 2
+  revoked：4.1s a:a-2 [p3, p4, p5]；4.1s a:a-1 [p0, p1, p2]；21.3s a:a-1 [p0, p1]；21.3s a:a-2 [p2, p3]；64.1s a2:a-2 [p2, p3]；64.2s a2:a-1 [p0, p1]；42.7s b:b-1 [p4]；42.7s b:b-2 [p5]；64.1s b2:b-1 [p4]；64.2s b2:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 1.8s  p1 1.2s  p2 0.3s  p3 0.3s  p4 0.2s  p5 0.2s
+  重启 a（21.2–42.7s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     7.2 s    7.6 s@20.9     0 次
+    p1  a-1     5.4 s    6.3 s@20.6     0 次
+    p2  a-2     6.0 s    7.4 s@21.2     0 次
+    p3  a-2     5.5 s    5.8 s@21.1     0 次
+    p4  b-1     0.2 s    2.2 s@30.2     0 次
+    p5  b-2     0.2 s    1.6 s@33.3     0 次
+  重启 b（42.7–64.0s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     0.3 s    1.6 s@61.8     0 次
+    p1  a-1     0.3 s    2.0 s@47.9     0 次
+    p2  a-2     0.3 s    1.7 s@51.8     0 次
+    p3  a-2     0.3 s    1.3 s@61.8     0 次
+    p4  b-1     5.6 s    5.7 s@42.7     0 次
+    p5  b-2     5.7 s    5.7 s@42.7     0 次
+  处理 907 次，不同的记录 907 条，重复 0 次
+  已提交/末尾：开头 [p0:-/0,p1:-/0,p2:-/0,p3:-/0,p4:-/0,p5:-/0]  →  结尾 [p0:157/157,p1:141/141,p2:143/143,p3:168/168,p4:159/159,p5:137/138]
+===== d-range-busy
+开始：d-range-busy（busy，动态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=2.4 BACKLOG written: 12000 records
+EVENT t=8.7 STARTED a b
+EVENT t=23.8 TERM a
+EVENT t=23.9 EXITED a
+EVENT t=26.9 START a2
+EVENT t=31.0 SETTLED a2
+EVENT t=46.1 TERM b
+EVENT t=46.2 EXITED b
+EVENT t=49.3 START b2
+EVENT t=73.6 SETTLED b2
+EVENT t=88.7 END
+  事件：2.4s BACKLOG written: 12000 records；8.7s STARTED a b；23.8s TERM a；23.9s EXITED a；26.9s START a2；31.0s SETTLED a2；46.1s TERM b；46.2s EXITED b；49.3s START b2；73.6s SETTLED b2；88.7s END
+  组（探针每秒一次，只列变化）：
+       6.4s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      24.5s  PreparingRebalance  2 人  [p4:b-1,p5:b-2]
+      29.5s  PreparingRebalance  4 人  [p4:b-1,p5:b-2]
+      30.5s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      46.5s  PreparingRebalance  2 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2]
+      51.6s  Stable              2 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      52.6s  PreparingRebalance  4 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      72.6s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 31 秒；组里成员数 2–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @6.5s，gen 2 @29.7s，gen 3 @50.9s，gen 4 @72.1s
+  开跑之后 rebalance 3 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       6.5s  a:a-1    [p0, p1]       gen 1
+       6.5s  a:a-2    [p2, p3]       gen 1
+       6.5s  b:b-1    [p4]           gen 1
+       6.5s  b:b-2    [p5]           gen 1
+      29.7s  a2:a-1   [p0, p1]       gen 2
+      29.7s  a2:a-2   [p2, p3]       gen 2
+      29.7s  b:b-1    [p4]           gen 2
+      29.7s  b:b-2    [p5]           gen 2
+      50.9s  a2:a-1   [p0, p1, p2]   gen 3
+      50.9s  a2:a-2   [p3, p4, p5]   gen 3
+      72.1s  a2:a-1   [p0, p1]       gen 4
+      72.1s  a2:a-2   [p2, p3]       gen 4
+      72.1s  b2:b-1   [p4]           gen 4
+      72.1s  b2:b-2   [p5]           gen 4
+  revoked：23.8s a:a-2 [p2, p3]；23.8s a:a-1 [p0, p1]；50.9s a2:a-1 [p0, p1]；50.9s a2:a-2 [p2, p3]；72.1s a2:a-1 [p0, p1, p2]；72.1s a2:a-2 [p3, p4, p5]；88.8s a2:a-1 [p0, p1]；88.8s a2:a-2 [p2, p3]；29.7s b:b-2 [p5]；29.7s b:b-1 [p4]；46.2s b:b-1 [p4]；46.2s b:b-2 [p5]；88.8s b2:b-2 [p5]；88.8s b2:b-1 [p4]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 21.6s  p2 21.6s  p4 21.6s  p5 21.6s
+  重启 a（23.8–46.1s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    43.8 s    6.1 s@23.8     0 次
+    p2  a-2    43.8 s    6.1 s@23.8     0 次
+    p4  b-1    43.8 s    0.2 s@44.9     0 次
+    p5  b-2    43.8 s    0.2 s@44.9     0 次
+  重启 b（46.1–88.7s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    86.4 s    0.2 s@88.5     0 次
+    p2  a-2    86.4 s   21.3 s@50.9     0 次
+    p4  b-1    86.4 s    4.9 s@46.2     2 次
+    p5  b-2    86.4 s   26.0 s@46.2     0 次
+  处理 2427 次，不同的记录 2427 条，重复 0 次
+  已提交/末尾：开头 [p0:-/2027,p1:-/1949,p2:-/1983,p3:-/2059,p4:-/2057,p5:-/1932]  →  结尾 [p0:691/2243,p1:-/2133,p2:492/2173,p3:-/2274,p4:702/2274,p5:502/2127]
+===== d-coop-busy
+开始：d-coop-busy（busy，动态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.CooperativeStickyAssignor）
+EVENT t=2.0 BACKLOG written: 12000 records
+EVENT t=8.3 STARTED a b
+EVENT t=23.3 TERM a
+EVENT t=23.4 EXITED a
+EVENT t=26.5 START a2
+EVENT t=30.6 SETTLED a2
+EVENT t=45.7 TERM b
+EVENT t=45.9 EXITED b
+EVENT t=48.9 START b2
+EVENT t=94.2 SETTLED b2
+EVENT t=109.3 END
+  事件：2.0s BACKLOG written: 12000 records；8.3s STARTED a b；23.3s TERM a；23.4s EXITED a；26.5s START a2；30.6s SETTLED a2；45.7s TERM b；45.9s EXITED b；48.9s START b2；94.2s SETTLED b2；109.3s END
+  组（探针每秒一次，只列变化）：
+       5.7s  Stable              4 人  [p0:a-1,p1:a-2,p2:b-1,p3:b-2,p4:a-1,p5:a-2]
+      23.7s  PreparingRebalance  2 人  [p2:b-1,p3:b-2]
+      29.7s  Stable              4 人  [p0:a-1,p1:a-2,p2:b-1,p3:b-2,p4:b-1,p5:b-2]
+      45.8s  PreparingRebalance  2 人  [p0:a-1,p1:a-2]
+      51.8s  PreparingRebalance  4 人  [p0:a-1,p1:a-2,p2:a-1,p3:a-2,p4:a-1,p5:a-2]
+      72.9s  Stable              4 人  [p0:a-1,p1:a-2,p2:a-1,p3:a-2]
+      94.0s  Stable              4 人  [p0:a-1,p1:a-2,p2:a-1,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 33 秒；组里成员数 2–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @5.7s，gen 3 @29.8s，gen 4 @72.5s，gen 5 @72.5s，gen 6 @94.0s
+  开跑之后 rebalance 4 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       5.7s  a:a-1    [p0, p4]       gen 2
+       5.7s  a:a-2    [p1, p5]       gen 2
+       5.7s  b:b-1    [p2]           gen 2
+       5.7s  b:b-2    [p3]           gen 2
+      29.8s  a2:a-1   [p0]           gen 3
+      29.8s  a2:a-2   [p1]           gen 3
+      72.5s  a2:a-1   [p2, p4]       gen 4
+      72.5s  a2:a-2   [p3, p5]       gen 4
+      72.5s  b2:b-1   []             gen 5
+      72.5s  b2:b-2   []             gen 5
+      93.9s  a2:a-2   []             gen 5
+      94.0s  a2:a-1   []             gen 5
+      94.0s  b2:b-1   [p4]           gen 6
+      94.0s  b2:b-2   [p5]           gen 6
+  revoked：23.4s a:a-2 [p1, p5]；23.4s a:a-1 [p0, p4]；93.9s a2:a-2 [p5]；94.0s a2:a-1 [p4]；109.4s a2:a-1 [p0, p2]；109.4s a2:a-2 [p1, p3]；45.8s b:b-1 [p2]；45.8s b:b-2 [p3]；109.4s b2:b-1 [p4]；109.4s b2:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 21.4s  p1 21.4s  p2 21.4s  p3 21.4s  p4 0.0s  p5 0.0s
+  重启 a（23.3–45.7s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    43.8 s    6.6 s@23.4     0 次
+    p1  a-2    43.7 s    6.6 s@23.4     0 次
+    p2  b-1    43.8 s    0.2 s@38.9     0 次
+    p3  b-2    43.8 s    0.2 s@42.5     0 次
+    p4  -       0.0 s    0.0 s          0 次
+    p5  -       0.0 s    0.0 s          0 次
+  重启 b（45.7–109.3s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1   107.4 s    0.2 s@108.2    0 次
+    p1  a-2   107.4 s    0.2 s@107.6    0 次
+    p2  b-1    43.9 s    0.1 s@45.6     0 次
+    p3  b-2    43.9 s    0.1 s@45.6     0 次
+    p4  -     107.4 s    0.2 s@108.2    0 次
+    p5  -     107.4 s    0.2 s@108.3    0 次
+  处理 2758 次，不同的记录 2758 条，重复 0 次
+  已提交/末尾：开头 [p0:-/2026,p1:-/1948,p2:-/1983,p3:-/2059,p4:-/2056,p5:-/1932]  →  结尾 [p0:881/2299,p1:883/2189,p2:352/2228,p3:352/2322,p4:139/2329,p5:139/2188]
+===== s-range-busy
+开始：s-range-busy（busy，静态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=2.2 BACKLOG written: 12000 records
+EVENT t=8.4 STARTED a b
+EVENT t=23.5 TERM a
+EVENT t=23.6 EXITED a
+EVENT t=26.7 START a2
+EVENT t=29.8 SETTLED a2
+EVENT t=44.9 TERM b
+EVENT t=45.0 EXITED b
+EVENT t=48.1 START b2
+EVENT t=51.2 SETTLED b2
+EVENT t=66.2 END
+  事件：2.2s BACKLOG written: 12000 records；8.4s STARTED a b；23.5s TERM a；23.6s EXITED a；26.7s START a2；29.8s SETTLED a2；44.9s TERM b；45.0s EXITED b；48.1s START b2；51.2s SETTLED b2；66.2s END
+  组（探针每秒一次，只列变化）：
+       5.4s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 0 秒；组里成员数 4–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @5.4s
+  开跑之后 rebalance 0 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       5.4s  a:a-1    [p0, p1]       gen 2
+       5.4s  a:a-2    [p2, p3]       gen 2
+       5.4s  b:b-1    [p4]           gen 2
+       5.4s  b:b-2    [p5]           gen 2
+      29.6s  a2:a-1   [p0, p1]       gen 2
+      29.6s  a2:a-2   [p2, p3]       gen 2
+      50.3s  b2:b-1   [p4]           gen 2
+      50.3s  b2:b-2   [p5]           gen 2
+  revoked：23.5s a:a-1 [p0, p1]；23.6s a:a-2 [p2, p3]；66.3s a2:a-2 [p2, p3]；66.4s a2:a-1 [p0, p1]；45.0s b:b-2 [p5]；45.0s b:b-1 [p4]；66.4s b2:b-1 [p4]；66.4s b2:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 21.5s  p2 21.5s  p4 21.5s  p5 21.4s
+  重启 a（23.5–44.9s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    42.8 s    6.2 s@23.5     0 次
+    p2  a-2    42.9 s    6.1 s@23.6     0 次
+    p4  b-1    42.9 s    0.2 s@44.4     0 次
+    p5  b-2    42.9 s    0.2 s@44.5     0 次
+  重启 b（44.9–66.2s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    64.2 s    0.2 s@65.0     0 次
+    p2  a-2    64.2 s    0.2 s@65.1     0 次
+    p4  b-1    64.2 s    5.5 s@45.0     0 次
+    p5  b-2    64.2 s    5.5 s@45.0     0 次
+  处理 1935 次，不同的记录 1935 条，重复 0 次
+  已提交/末尾：开头 [p0:-/2026,p1:-/1948,p2:-/1983,p3:-/2059,p4:-/2056,p5:-/1932]  →  结尾 [p0:474/2183,p1:-/2089,p2:475/2124,p3:-/2227,p4:481/2215,p5:481/2070]
+===== s-long
+开始：s-long（steady，静态成员，停机 20 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=6.1 STARTED a b
+EVENT t=21.2 TERM a
+EVENT t=21.5 EXITED a
+EVENT t=41.5 START a2
+EVENT t=51.8 SETTLED a2
+EVENT t=66.9 TERM b
+EVENT t=67.5 EXITED b
+EVENT t=87.6 START b2
+EVENT t=93.8 SETTLED b2
+EVENT t=108.9 END
+  事件：6.1s STARTED a b；21.2s TERM a；21.5s EXITED a；41.5s START a2；51.8s SETTLED a2；66.9s TERM b；67.5s EXITED b；87.6s START b2；93.8s SETTLED b2；108.9s END
+  组（探针每秒一次，只列变化）：
+       3.3s  PreparingRebalance  4 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+       4.3s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      33.4s  Stable              2 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+      44.5s  PreparingRebalance  4 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+      51.5s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      78.6s  PreparingRebalance  3 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p5:b-2]
+      79.6s  Stable              2 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      90.7s  PreparingRebalance  4 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      92.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 11 秒；组里成员数 2–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @3.4s，gen 2 @3.6s，gen 3 @33.3s，gen 4 @51.6s，gen 5 @79.1s，gen 6 @91.9s
+  开跑之后 rebalance 4 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       3.4s  b:b-1    [p0, p1, p2]   gen 1
+       3.4s  b:b-2    [p3, p4, p5]   gen 1
+       3.6s  b:b-1    [p4]           gen 2
+       3.6s  b:b-2    [p5]           gen 2
+       3.7s  a:a-1    [p0, p1]       gen 2
+       3.7s  a:a-2    [p2, p3]       gen 2
+      33.3s  b:b-1    [p0, p1, p2]   gen 3
+      33.4s  b:b-2    [p3, p4, p5]   gen 3
+      51.6s  a2:a-1   [p0, p1]       gen 4
+      51.6s  a2:a-2   [p2, p3]       gen 4
+      51.6s  b:b-1    [p4]           gen 4
+      51.6s  b:b-2    [p5]           gen 4
+      79.1s  a2:a-1   [p0, p1, p2]   gen 5
+      79.1s  a2:a-2   [p3, p4, p5]   gen 5
+      91.9s  a2:a-1   [p0, p1]       gen 6
+      91.9s  a2:a-2   [p2, p3]       gen 6
+      91.9s  b2:b-1   [p4]           gen 6
+      91.9s  b2:b-2   [p5]           gen 6
+  revoked：21.3s a:a-1 [p0, p1]；21.3s a:a-2 [p2, p3]；78.8s a2:a-2 [p2, p3]；79.1s a2:a-1 [p0, p1]；90.5s a2:a-1 [p0, p1, p2]；91.9s a2:a-2 [p3, p4, p5]；109.0s a2:a-2 [p2, p3]；109.0s a2:a-1 [p0, p1]；3.6s b:b-2 [p3, p4, p5]；3.6s b:b-1 [p0, p1, p2]；33.1s b:b-1 [p4]；33.2s b:b-2 [p5]；44.5s b:b-2 [p3, p4, p5]；51.6s b:b-1 [p0, p1, p2]；67.0s b:b-1 [p4]；67.0s b:b-2 [p5]；109.0s b2:b-2 [p5]；109.0s b2:b-1 [p4]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 2.4s  p1 2.0s  p2 0.3s  p3 0.4s  p4 0.2s  p5 0.2s
+  重启 a（21.2–66.9s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    18.5 s   18.5 s@21.2     2 次
+    p1  a-1    12.1 s   12.3 s@21.3     2 次
+    p2  a-2    14.8 s   16.1 s@20.7     2 次
+    p3  a-2    12.1 s   12.5 s@21.0     2 次
+    p4  b-1     8.7 s    7.2 s@44.5     2 次
+    p5  b-2     9.1 s    8.6 s@43.1     0 次
+  重启 b（66.9–108.9s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     1.9 s    1.9 s@90.5     0 次
+    p1  a-1     1.3 s    1.9 s@90.2     0 次
+    p2  a-2     2.9 s    3.0 s@90.4     2 次
+    p3  a-2     8.3 s    6.0 s@82.1     0 次
+    p4  b-1    14.0 s   15.6 s@66.6     2 次
+    p5  b-2    12.0 s   12.3 s@66.9     2 次
+  处理 1587 次，不同的记录 1587 条，重复 0 次
+  已提交/末尾：开头 [p0:-/0,p1:-/1,p2:-/2,p3:-/1,p4:-/0,p5:-/1]  →  结尾 [p0:278/279,p1:247/247,p2:251/251,p3:268/269,p4:278/278,p5:263/263]
+===== s-newid
+开始：s-newid（静态成员，a 重起后改名 a9-1/a9-2，只重启 a）
+EVENT t=6.3 STARTED a b
+EVENT t=21.5 TERM a
+EVENT t=21.7 EXITED a
+EVENT t=24.7 START a2
+EVENT t=34.0 SETTLED a2
+EVENT t=49.0 END
+  事件：6.3s STARTED a b；21.5s TERM a；21.7s EXITED a；24.7s START a2；34.0s SETTLED a2；49.0s END
+  组（探针每秒一次，只列变化）：
+       3.5s  Stable              2 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+       4.5s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      27.6s  PreparingRebalance  6 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      33.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 6 秒；组里成员数 2–6
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @3.6s，gen 2 @3.9s，gen 3 @33.6s
+  开跑之后 rebalance 1 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       3.6s  a:a-1    [p0, p1, p2]   gen 1
+       3.6s  a:a-2    [p3, p4, p5]   gen 1
+       3.9s  a:a-1    [p0, p1]       gen 2
+       3.9s  a:a-2    [p2, p3]       gen 2
+       3.9s  b:b-1    [p4]           gen 2
+       3.9s  b:b-2    [p5]           gen 2
+      33.6s  a2:a-1   [p0, p1]       gen 3
+      33.6s  a2:a-2   [p2, p3]       gen 3
+      33.6s  b:b-1    [p4]           gen 3
+      33.6s  b:b-2    [p5]           gen 3
+  revoked：3.9s a:a-1 [p0, p1, p2]；3.9s a:a-2 [p3, p4, p5]；21.6s a:a-2 [p2, p3]；21.6s a:a-1 [p0, p1]；49.1s a2:a-2 [p2, p3]；49.1s a2:a-1 [p0, p1]；27.1s b:b-2 [p5]；27.1s b:b-1 [p4]；49.1s b:b-1 [p4]；49.1s b:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 1.8s  p1 2.7s  p2 0.3s  p3 0.3s  p4 0.2s  p5 0.2s
+  重启 a（21.5–49.0s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    12.2 s   12.3 s@21.5     0 次
+    p1  a-1    16.0 s   16.2 s@21.6     0 次
+    p2  a-2    11.4 s   12.7 s@21.1     0 次
+    p3  a-2    15.1 s   15.3 s@21.4     0 次
+    p4  b-1     6.5 s    6.7 s@27.1     0 次
+    p5  b-2     6.1 s    7.0 s@26.8     0 次
+  处理 684 次，不同的记录 684 条，重复 0 次
+  已提交/末尾：开头 [p0:-/0,p1:-/0,p2:-/0,p3:-/0,p4:-/0,p5:-/0]  →  结尾 [p0:124/124,p1:100/100,p2:113/114,p3:128/131,p4:109/111,p5:101/101]
+===== s-clash
+开始：s-clash（静态成员，a 跑着时再起 JVM c，用 a 的名字 a-1/a-2）
+EVENT t=6.4 STARTED a b
+EVENT t=21.5 START c (instance ids a-1 a-2)
+EVENT t=51.5 END
+  事件：6.4s STARTED a b；21.5s START c (instance ids a-1 a-2)；51.5s END
+  组（探针每秒一次，只列变化）：
+       3.5s  PreparingRebalance  4 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+       4.5s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 1 秒；组里成员数 4–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @3.6s，gen 3 @3.9s
+  开跑之后 rebalance 0 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       3.6s  b:b-1    [p0, p1, p2]   gen 2
+       3.6s  b:b-2    [p3, p4, p5]   gen 2
+       3.9s  a:a-1    [p0, p1]       gen 3
+       3.9s  a:a-2    [p2, p3]       gen 3
+       3.9s  b:b-1    [p4]           gen 3
+       3.9s  b:b-2    [p5]           gen 3
+      23.9s  c:c-1    [p0, p1]       gen 3
+      23.9s  c:c-2    [p2, p3]       gen 3
+  revoked：3.9s b:b-2 [p3, p4, p5]；3.9s b:b-1 [p0, p1, p2]；51.7s b:b-2 [p5]；51.7s b:b-1 [p4]；51.6s c:c-2 [p2, p3]；51.6s c:c-1 [p0, p1]
+  lost：24.0s a:a-1 [p0, p1]；24.5s a:a-2 [p2, p3]
+  fenced：24.0s a:a-1；24.5s a:a-2
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 1.7s  p1 2.6s  p2 0.5s  p3 0.6s  p4 0.2s  p5 0.3s
+  起 c（撞名）（21.5–51.5s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     0.4 s    1.6 s@37.0     1 次
+    p1  a-1     0.5 s    2.1 s@33.1     1 次
+    p2  a-2     0.3 s    1.8 s@34.8     1 次
+    p3  a-2     0.3 s    1.3 s@45.7     1 次
+    p4  b-1     0.2 s    2.1 s@30.1     0 次
+    p5  b-2     0.2 s    1.7 s@46.6     0 次
+  处理 723 次，不同的记录 722 条，重复 1 次
+  已提交/末尾：开头 [p0:-/0,p1:-/0,p2:-/0,p3:-/0,p4:-/0,p5:-/0]  →  结尾 [p0:130/130,p1:104/104,p2:118/118,p3:135/136,p4:117/117,p5:106/107]
+===== d-overrun
+开始：d-overrun（积压，每条 350 ms，一批 200 条 = 70 秒 > interval 60 秒，批量提交、失败不重试；3 分钟）
+EVENT t=2.3 BACKLOG written: 12000 records
+EVENT t=8.9 STARTED a b
+EVENT t=189.0 END
+  事件：2.3s BACKLOG written: 12000 records；8.9s STARTED a b；189.0s END
+  组（探针每秒一次，只列变化）：
+       6.3s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      68.6s  Empty               0 人  []
+      79.6s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+     139.9s  Empty               0 人  []
+     150.9s  PreparingRebalance  4 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-1,p4:b-1,p5:b-1]
+  不在 Stable 共 59 秒；组里成员数 0–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @6.4s，gen 4 @79.6s，gen 6 @150.6s
+  开跑之后 rebalance 2 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       6.4s  a:a-1    [p0, p1]       gen 2
+       6.4s  a:a-2    [p2, p3]       gen 2
+       6.4s  b:b-1    [p4]           gen 2
+       6.4s  b:b-2    [p5]           gen 2
+      79.6s  a:a-1    [p0, p1]       gen 4
+      79.6s  a:a-2    [p2, p3]       gen 4
+      79.6s  b:b-1    [p4]           gen 4
+      79.6s  b:b-2    [p5]           gen 4
+     150.6s  b:b-1    [p0, p1, p2, p3, p4, p5] gen 6
+  revoked：189.1s b:b-1 [p0, p1, p2, p3, p4, p5]
+  lost：79.6s a:a-1 [p0, p1]；79.6s a:a-2 [p2, p3]；150.7s a:a-1 [p0, p1]；150.7s a:a-2 [p2, p3]；79.6s b:b-2 [p5]；79.6s b:b-1 [p4]；150.6s b:b-1 [p4]；150.7s b:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 148.5s  p2 148.5s  p4 186.5s  p5 148.5s
+  处理 1708 次，不同的记录 800 条，重复 908 次
+  poll 超时 WARN 16 次：Counter({'a:a-1': 4, 'a:a-2': 4, 'b:b-2': 4, 'b:b-1': 4})
+  批量提交失败 8 次：Counter({'FAIL CommitFailedException': 8})
+  已提交/末尾：开头 [p0:-/2026,p1:-/1949,p2:-/1983,p3:-/2059,p4:-/2056,p5:-/1932]  →  结尾 [p0:-/2501,p1:-/2365,p2:-/2452,p3:-/2521,p4:-/2510,p5:-/2382]
+===== s-overrun
+开始：s-overrun（积压，每条 350 ms，一批 200 条 = 70 秒 > interval 60 秒，批量提交、失败不重试；3 分钟）
+EVENT t=2.4 BACKLOG written: 12000 records
+EVENT t=9.0 STARTED a b
+EVENT t=189.1 END
+  事件：2.4s BACKLOG written: 12000 records；9.0s STARTED a b；189.1s END
+  组（探针每秒一次，只列变化）：
+       6.7s  PreparingRebalance  4 人  [p0:a-2,p1:a-2,p2:a-2,p3:b-1,p4:b-1,p5:b-1]
+       7.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 1 秒；组里成员数 4–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 2 @6.6s，gen 3 @6.9s
+  开跑之后 rebalance 0 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       6.6s  b:b-1    [p3, p4, p5]   gen 2
+       6.9s  a:a-1    [p0, p1]       gen 3
+       6.9s  a:a-2    [p2, p3]       gen 3
+       6.9s  b:b-1    [p4]           gen 3
+       6.9s  b:b-2    [p5]           gen 3
+      79.7s  a:a-1    [p0, p1]       gen 3
+      79.7s  a:a-2    [p2, p3]       gen 3
+      79.7s  b:b-1    [p4]           gen 3
+      79.7s  b:b-2    [p5]           gen 3
+     150.7s  a:a-2    [p2, p3]       gen 3
+     150.7s  b:b-2    [p5]           gen 3
+     150.8s  a:a-1    [p0, p1]       gen 3
+     150.8s  b:b-1    [p4]           gen 3
+  revoked：189.4s a:a-2 [p2, p3]；189.4s a:a-1 [p0, p1]；6.9s b:b-1 [p3, p4, p5]；189.1s b:b-1 [p4]；189.4s b:b-2 [p5]
+  lost：79.7s a:a-2 [p2, p3]；79.7s a:a-1 [p0, p1]；150.7s a:a-2 [p2, p3]；150.8s a:a-1 [p0, p1]；79.7s b:b-2 [p5]；79.7s b:b-1 [p4]；150.7s b:b-2 [p5]；150.8s b:b-1 [p4]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 186.8s  p2 186.8s  p4 186.9s  p5 186.8s
+  处理 2035 次，不同的记录 800 条，重复 1235 次
+  poll 超时 WARN 8 次：Counter({'a:a-1': 2, 'a:a-2': 2, 'b:b-2': 2, 'b:b-1': 2})
+  批量提交失败 8 次：Counter({'FAIL CommitFailedException': 8})
+  已提交/末尾：开头 [p0:-/2027,p1:-/1949,p2:-/1983,p3:-/2059,p4:-/2056,p5:-/1932]  →  结尾 [p0:-/2501,p1:-/2366,p2:-/2452,p3:-/2522,p4:-/2510,p5:-/2382]
+# Guided version of E2.4: assignor and static membership during a rolling restart, at 1/10 time scale.
+# Logs go to target/guided/.
+#
+#   single node only:
+#   experiments/guided/e2-4-rolling-restart.sh d-range | d-coop | s-range
+#                                              d-range-busy | d-coop-busy | s-range-busy
+#                                              s-long | s-newid | s-clash
+#                                              d-overrun | s-overrun
+#                                              s-range-362 | s-long-362 | s-overrun-362   (kafka-clients 3.6.2)
+#                                              all | all-362 | clean
+#
+# Typical service -> lab (times ÷ 10; heartbeat and session scaled too, unlike E2.1):
+#   2 instances x concurrency 2, 6 partitions       -> JVMs a and b, 2 members each (a-1 a-2 b-1 b-2)
+#   max.poll.records 200, max.poll.interval 600 s   -> 200, 60 s
+#   session.timeout 120 s, heartbeat 3 s            -> 12 s, 300 ms
+#   group.instance.id <group>-<host>-<ip>-n         -> --instance-id=a|b (a-1, a-2, b-1, b-2)
+#   assignor not set (range)                        -> RangeAssignor (CooperativeStickyAssignor in d-coop*)
+#   one record ~1 s (unknown, must be < 3 s)        -> 100 ms
+# Restart runs commit after every record; the overrun runs commit once per batch and skip a failed
+# commit (batch listener + MANUAL_IMMEDIATE, CommitFailedException not retryable: rely on redelivery).
+#
+#   steady load: 15 records/s over 6 partitions all along; busy: 2000 per partition written first
+#   (every poll returns a full 200-record batch = 20 s), then the same 15/s.
+#   rolling restart: baseline 15 s; SIGTERM a, down DOWN s, start a again; wait until the group is
+#   Stable with 4 members and a owns partitions again, 15 s more; the same for b; 15 s more.
+#
+#   s-long   static, a down 20 s (> session 12 s)
+#   s-newid  static, a comes back under another instance id (new host name or IP); only a restarts
+#   s-clash  static, a third JVM c starts with a's instance ids while a is running; no restart
+#   *-overrun backlog, 350 ms per record: a batch is 70 s > interval 60 s; 3 minutes, no restart
+. "$(dirname "$0")/../lib.sh"
+round 1 done 2026-11-24 11:12:03
+round 1 3.6.2 2026-11-24 11:57:27
+===== s-range-362
+开始：s-range-362（steady，静态成员，停机 3 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=6.7 STARTED a b
+EVENT t=21.8 TERM a
+EVENT t=22.2 EXITED a
+EVENT t=25.2 START a2
+EVENT t=29.4 SETTLED a2
+EVENT t=44.5 TERM b
+EVENT t=45.0 EXITED b
+EVENT t=48.1 START b2
+EVENT t=52.3 SETTLED b2
+EVENT t=67.3 END
+  事件：6.7s STARTED a b；21.8s TERM a；22.2s EXITED a；25.2s START a2；29.4s SETTLED a2；44.5s TERM b；45.0s EXITED b；48.1s START b2；52.3s SETTLED b2；67.3s END
+  组（探针每秒一次，只列变化）：
+       6.5s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 0 秒；组里成员数 4–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @6.5s
+  开跑之后 rebalance 0 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       6.5s  a:a-1    [p0, p1]       gen 1
+       6.5s  a:a-2    [p2, p3]       gen 1
+       6.5s  b:b-1    [p4]           gen 1
+       6.5s  b:b-2    [p5]           gen 1
+      28.4s  a2:a-1   [p0, p1]       gen 1
+      28.4s  a2:a-2   [p2, p3]       gen 1
+      52.0s  b2:b-1   [p4]           gen 1
+      52.0s  b2:b-2   [p5]           gen 1
+  revoked：21.8s a:a-1 [p0, p1]；21.9s a:a-2 [p2, p3]；67.4s a2:a-2 [p2, p3]；67.5s a2:a-1 [p0, p1]；44.6s b:b-1 [p4]；44.6s b:b-2 [p5]；67.4s b2:b-2 [p5]；67.5s b2:b-1 [p4]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 0.3s  p1 0.2s  p2 0.3s  p3 0.3s  p4 0.2s  p5 0.2s
+  重启 a（21.8–44.5s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     8.2 s    9.2 s@21.4     0 次
+    p1  a-1     6.2 s    6.9 s@21.7     0 次
+    p2  a-2     8.4 s    8.4 s@21.9     0 次
+    p3  a-2     6.6 s    7.1 s@21.5     0 次
+    p4  b-1     0.2 s    2.1 s@32.8     0 次
+    p5  b-2     0.2 s    1.6 s@35.9     0 次
+  重启 b（44.5–67.3s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     0.3 s    1.6 s@64.3     0 次
+    p1  a-1     0.4 s    2.0 s@50.5     0 次
+    p2  a-2     0.3 s    1.8 s@54.3     0 次
+    p3  a-2     0.3 s    1.3 s@48.4     0 次
+    p4  b-1     7.2 s    7.7 s@44.5     0 次
+    p5  b-2     7.0 s    7.9 s@44.3     0 次
+  处理 919 次，不同的记录 919 条，重复 0 次
+  已提交/末尾：开头 [p0:-/1,p1:-/1,p2:-/2,p3:-/1,p4:-/1,p5:-/1]  →  结尾 [p0:157/157,p1:141/142,p2:143/143,p3:169/169,p4:159/159,p5:139/139]
+===== s-long-362
+开始：s-long-362（steady，静态成员，停机 20 秒；--process-ms=100 --partition.assignment.strategy=org.apache.kafka.clients.consumer.RangeAssignor）
+EVENT t=6.2 STARTED a b
+EVENT t=21.3 TERM a
+EVENT t=21.6 EXITED a
+EVENT t=41.6 START a2
+EVENT t=53.3 SETTLED a2
+EVENT t=68.4 TERM b
+EVENT t=68.9 EXITED b
+EVENT t=88.9 START b2
+EVENT t=95.1 SETTLED b2
+EVENT t=110.2 END
+  事件：6.2s STARTED a b；21.3s TERM a；21.6s EXITED a；41.6s START a2；53.3s SETTLED a2；68.4s TERM b；68.9s EXITED b；88.9s START b2；95.1s SETTLED b2；110.2s END
+  组（探针每秒一次，只列变化）：
+       5.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      33.8s  Stable              2 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+      44.8s  PreparingRebalance  4 人  [p0:b-1,p1:b-1,p2:b-1,p3:b-2,p4:b-2,p5:b-2]
+      52.9s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+      81.0s  Stable              2 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      92.0s  PreparingRebalance  4 人  [p0:a-1,p1:a-1,p2:a-1,p3:a-2,p4:a-2,p5:a-2]
+      94.0s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 10 秒；组里成员数 2–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @4.9s，gen 2 @33.4s，gen 3 @52.2s，gen 4 @80.5s，gen 5 @94.1s
+  开跑之后 rebalance 4 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+       4.9s  a:a-1    [p0, p1]       gen 1
+       4.9s  a:a-2    [p2, p3]       gen 1
+       4.9s  b:b-1    [p4]           gen 1
+       4.9s  b:b-2    [p5]           gen 1
+      33.4s  b:b-1    [p0, p1, p2]   gen 2
+      33.4s  b:b-2    [p3, p4, p5]   gen 2
+      52.2s  a2:a-1   [p0, p1]       gen 3
+      52.2s  a2:a-2   [p2, p3]       gen 3
+      52.2s  b:b-1    [p4]           gen 3
+      52.2s  b:b-2    [p5]           gen 3
+      80.5s  a2:a-1   [p0, p1, p2]   gen 4
+      80.5s  a2:a-2   [p3, p4, p5]   gen 4
+      94.1s  a2:a-1   [p0, p1]       gen 5
+      94.1s  a2:a-2   [p2, p3]       gen 5
+      94.1s  b2:b-1   [p4]           gen 5
+      94.1s  b2:b-2   [p5]           gen 5
+  revoked：21.4s a:a-1 [p0, p1]；21.5s a:a-2 [p2, p3]；80.5s a2:a-1 [p0, p1]；80.5s a2:a-2 [p2, p3]；91.8s a2:a-1 [p0, p1, p2]；94.0s a2:a-2 [p3, p4, p5]；110.3s a2:a-2 [p2, p3]；110.3s a2:a-1 [p0, p1]；33.3s b:b-1 [p4]；33.4s b:b-2 [p5]；45.6s b:b-2 [p3, p4, p5]；52.2s b:b-1 [p0, p1, p2]；68.5s b:b-1 [p4]；68.5s b:b-2 [p5]；110.3s b2:b-2 [p5]；110.3s b2:b-1 [p4]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 0.6s  p1 0.9s  p2 0.3s  p3 0.3s  p4 0.3s  p5 0.2s
+  重启 a（21.3–68.4s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1    12.1 s   12.5 s@21.3     2 次
+    p1  a-1    16.4 s   16.4 s@21.4     2 次
+    p2  a-2    19.3 s   20.1 s@20.9     2 次
+    p3  a-2    12.2 s   13.0 s@20.7     2 次
+    p4  b-1     7.9 s    7.1 s@45.2     2 次
+    p5  b-2     7.0 s    6.7 s@45.6     0 次
+  重启 b（68.4–110.2s）每个分区：原主人 / 最大延迟（写入到处理完）/ 最长处理间隔（从几秒起）/ 换主人次数
+    p0  a-1     2.3 s    2.4 s@91.8     0 次
+    p1  a-1     2.7 s    3.3 s@91.6     0 次
+    p2  a-2     3.7 s    3.9 s@91.7     2 次
+    p3  a-2     6.6 s    7.5 s@80.3     0 次
+    p4  b-1    11.4 s   13.0 s@68.0     2 次
+    p5  b-2    16.0 s   16.3 s@68.3     2 次
+  处理 1586 次，不同的记录 1586 条，重复 0 次
+  已提交/末尾：开头 [p0:-/4,p1:-/4,p2:-/2,p3:-/3,p4:-/4,p5:-/3]  →  结尾 [p0:278/278,p1:247/247,p2:251/251,p3:268/268,p4:278/278,p5:262/263]
+===== s-overrun-362
+开始：s-overrun-362（积压，每条 350 ms，一批 200 条 = 70 秒 > interval 60 秒，批量提交、失败不重试；3 分钟）
+EVENT t=4.0 BACKLOG written: 12000 records
+EVENT t=15.8 STARTED a b
+EVENT t=195.9 END
+  事件：4.0s BACKLOG written: 12000 records；15.8s STARTED a b；195.9s END
+  组（探针每秒一次，只列变化）：
+      14.7s  Stable              4 人  [p0:a-1,p1:a-1,p2:a-2,p3:a-2,p4:b-1,p5:b-2]
+  不在 Stable 共 0 秒；组里成员数 4–4
+  generation（成员 assigned 日志里第一次出现的时刻）：gen 1 @14.3s
+  开跑之后 rebalance 0 次（generation 涨了几次）
+  assigned（含静态成员同名回来、generation 不变的那种）：
+      14.3s  a:a-1    [p0, p1]       gen 1
+      14.3s  a:a-2    [p2, p3]       gen 1
+      14.3s  b:b-1    [p4]           gen 1
+      14.3s  b:b-2    [p5]           gen 1
+      85.3s  b:b-1    [p4]           gen 1
+      85.3s  b:b-2    [p5]           gen 1
+      85.6s  a:a-1    [p0, p1]       gen 1
+      85.7s  a:a-2    [p2, p3]       gen 1
+     156.2s  b:b-1    [p4]           gen 1
+     156.2s  b:b-2    [p5]           gen 1
+     156.5s  a:a-1    [p0, p1]       gen 1
+     156.5s  a:a-2    [p2, p3]       gen 1
+  revoked：196.1s a:a-1 [p0, p1]；196.1s a:a-2 [p2, p3]；196.2s b:b-1 [p4]；196.2s b:b-2 [p5]
+  lost：85.6s a:a-1 [p0, p1]；85.6s a:a-2 [p2, p3]；156.4s a:a-1 [p0, p1]；156.5s a:a-2 [p2, p3]；85.3s b:b-2 [p5]；85.3s b:b-1 [p4]；156.2s b:b-1 [p4]；156.2s b:b-2 [p5]
+  基线（开跑后到第一次操作）每个分区最大延迟：p0 192.0s  p2 192.0s  p4 192.1s  p5 192.1s
+  处理 2050 次，不同的记录 800 条，重复 1250 次
+  poll 超时 WARN 8 次：Counter({'a:a-2': 2, 'a:a-1': 2, 'b:b-2': 2, 'b:b-1': 2})
+  批量提交失败 8 次：Counter({'FAIL CommitFailedException': 8})
+  已提交/末尾：开头 [p0:-/2028,p1:-/1951,p2:-/1983,p3:-/2061,p4:-/2059,p5:-/1933]  →  结尾 [p0:-/2498,p1:-/2364,p2:-/2451,p3:-/2520,p4:-/2509,p5:-/2382]
+round 1 3.6.2 done 2026-11-24 12:04:06

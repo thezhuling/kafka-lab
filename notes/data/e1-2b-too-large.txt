@@ -1,0 +1,61 @@
+
+=== 64MB-4.2.1-idempotent ===
+  kafka-clients 4.2.1
+  enable.idempotence = true
+  producer warnings (counts):
+       2 Error: MESSAGE_TOO_LARGE
+     125 Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+     125 retrying
+       2 splitting and retrying
+  summary: sent=102002 acked=65711 failed=36291 thrown=0 in 121.2 s; 191.8 MB uncompressed
+    send() call: max 187.5 ms, 198 call(s) blocked > 5 ms
+    send→ack latency: mean 34.1, p50 36.9, p99 65.5, max 112.2 ms
+    errors: {TimeoutException=36291}
+    partition runs: 3 runs; records/run mean 21903.7 (complete runs 35527.0), median 29922, max 35527; ≈ 65231.7 KB/run (complete runs)
+
+=== 64MB-4.2.1-not-idempotent ===
+  kafka-clients 4.2.1
+  enable.idempotence = false
+  producer warnings (counts):
+       2 Error: MESSAGE_TOO_LARGE
+       2 splitting and retrying
+  summary: sent=102001 acked=102001 failed=0 thrown=0 in 30.0 s; 191.8 MB uncompressed
+    send() call: max 233.5 ms, 3 call(s) blocked > 5 ms
+    send→ack latency: mean 31.5, p50 32.8, p99 73.7, max 374.1 ms
+    errors: none
+    partition runs: 3 runs; records/run mean 34000.3 (complete runs 35586.0), median 35537, max 35586; ≈ 65340.0 KB/run (complete runs)
+
+=== 64MB-3.6.2-idempotent ===
+  kafka-clients 3.6.2
+  enable.idempotence = true
+  producer warnings (counts):
+    2164 Error: MESSAGE_TOO_LARGE
+    2164 splitting and retrying
+  summary: sent=102001 acked=101286 failed=715 thrown=0 in 120.2 s; 191.8 MB uncompressed
+    send() call: max 153.5 ms, 2 call(s) blocked > 5 ms
+    send→ack latency: mean 31.6, p50 30.7, p99 81.9, max 124.5 ms
+    errors: {TimeoutException=715}
+    partition runs: 2 runs; records/run mean 50643.0 (complete runs 50643.0), median 66483, max 66483; ≈ 92986.4 KB/run (complete runs)
+
+=== 64MB-3.6.2-not-idempotent ===
+  kafka-clients 3.6.2
+  enable.idempotence = false
+  producer warnings (counts):
+    2159 Error: MESSAGE_TOO_LARGE
+    2159 splitting and retrying
+  summary: sent=102001 acked=101284 failed=717 thrown=0 in 120.2 s; 191.8 MB uncompressed
+    send() call: max 156.5 ms, 2 call(s) blocked > 5 ms
+    send→ack latency: mean 31.7, p50 30.7, p99 81.9, max 96.1 ms
+    errors: {TimeoutException=717}
+    partition runs: 3 runs; records/run mean 33761.3 (complete runs 35547.0), median 34981, max 35547; ≈ 65268.4 KB/run (complete runs)
+
+=== 256KB-4.2.1-idempotent ===
+  kafka-clients 4.2.1
+  enable.idempotence = true
+  producer warnings (counts):
+    none
+  summary: sent=102001 acked=102001 failed=0 thrown=0 in 30.0 s; 191.8 MB uncompressed
+    send() call: max 185.2 ms, 4 call(s) blocked > 5 ms
+    send→ack latency: mean 25.6, p50 26.6, p99 53.2, max 211.1 ms
+    errors: none
+    partition runs: 671 runs; records/run mean 152.0 (complete runs 152.0), median 140, max 700; ≈ 279.1 KB/run (complete runs)

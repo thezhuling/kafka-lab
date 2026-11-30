@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run a lab command against the local broker.
+#
+#   bin/lab topics                                   # create the lab-* topics (idempotent)
+#   bin/lab producer --linger.ms=2000 --mode=sync --count=5
+#   LAB_PROFILE=prod-fidelity bin/lab producer ...   # same code on kafka-clients 3.6.2
+#
+# Any --key=value whose key is a ProducerConfig name goes straight to the client; the rest are
+# lab options (bin/lab producer --help). Rebuilds automatically when src/ or pom.xml changed.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PROFILE="${LAB_PROFILE:-}"
+TARGET="${ROOT}/target${PROFILE:+-${PROFILE}}"
+
+if [ ! -f "${TARGET}/classpath.txt" ] ||
+   [ -n "$(find "${ROOT}/src" "${ROOT}/pom.xml" -newer "${TARGET}/classpath.txt" -print -quit)" ]; then
+  (cd "${ROOT}" && mvn -q ${PROFILE:+-P"${PROFILE}"} -DskipTests package) >&2
+  # package leaves classpath.txt alone when the dependencies did not change; without this touch every
+  # later call rebuilds, and two JVMs started together load half-written classes (ClassFormatError)
+  touch "${TARGET}/classpath.txt"
+fi
+
+exec java ${LAB_JAVA_OPTS:--Xms1g -Xmx1g} \
+  -cp "${TARGET}/classes:$(cat "${TARGET}/classpath.txt")" lab.Lab "$@"

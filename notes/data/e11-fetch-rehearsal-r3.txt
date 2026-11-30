@@ -1,0 +1,54 @@
+round 3 2026-11-29 12:40:07
+===== s-500
+开始：s-500（先写 60000 条 × 1 KB，max.poll.records=500，处理不耗时）
+  一共：fetch 请求 25 次，读到 60000 条 / 57.5 MB，poll() 162 次（其中拿到记录的折算每次 370.4 条）
+  每次 fetch 平均 2302 KB、2400 条；每次 fetch 对应 poll() 6.5 次
+  读完 60000 条用了约 1 秒（按 1 秒一行的 metrics 估，误差 ±1 s）
+  客户端窗口均值（最后一行，近 30 s）：fetch-size-avg 3028556 B，records-per-request-avg 3157.9，fetch-latency-avg 135.1 ms
+===== s-50
+开始：s-50（先写 60000 条 × 1 KB，max.poll.records=50，处理不耗时）
+  一共：fetch 请求 25 次，读到 60000 条 / 57.5 MB，poll() 1239 次（其中拿到记录的折算每次 48.4 条）
+  每次 fetch 平均 2302 KB、2400 条；每次 fetch 对应 poll() 49.6 次
+  读完 60000 条用了约 1 秒（按 1 秒一行的 metrics 估，误差 ±1 s）
+  客户端窗口均值（最后一行，近 30 s）：fetch-size-avg 3028556 B，records-per-request-avg 3157.9，fetch-latency-avg 136.6 ms
+===== s-5
+开始：s-5（先写 60000 条 × 1 KB，max.poll.records=5，处理不耗时）
+  一共：fetch 请求 24 次，读到 60000 条 / 57.5 MB，poll() 12038 次（其中拿到记录的折算每次 5.0 条）
+  每次 fetch 平均 2398 KB、2500 条；每次 fetch 对应 poll() 501.6 次
+  读完 60000 条用了约 1 秒（按 1 秒一行的 metrics 估，误差 ±1 s）
+  客户端窗口均值（最后一行，近 30 s）：fetch-size-avg 3028556 B，records-per-request-avg 3157.9，fetch-latency-avg 122.2 ms
+===== l-default
+开始：l-default（每秒 10 条 × 1 KB，70 秒，前 10 秒热身；）
+  一共：fetch 请求 715 次，读到 701 条 / 0.7 MB，poll() 960 次（其中拿到记录的折算每次 0.7 条）
+  每次 fetch 平均 1 KB、1 条；每次 fetch 对应 poll() 1.3 次
+  稳态（热身后约 58 秒）：fetch 10.0 次/秒，poll() 13 次/秒，每次 fetch 1.0 条
+  客户端窗口均值（最后一行）：fetch-latency-avg 108.2 ms，fetch-size-avg 956 B，records-per-request-avg 1.0
+  端到端延迟（写入时刻到处理完，热身后）：平均 9.1 ms，p50 8.2，p99 18.4，最大 26.0
+===== l-min64k
+开始：l-min64k（每秒 10 条 × 1 KB，70 秒，前 10 秒热身；--fetch.min.bytes=65536）
+  一共：fetch 请求 154 次，读到 701 条 / 0.7 MB，poll() 775 次（其中拿到记录的折算每次 0.9 条）
+  每次 fetch 平均 4 KB、5 条；每次 fetch 对应 poll() 5.0 次
+  稳态（热身后约 58 秒）：fetch 2.0 次/秒，poll() 10 次/秒，每次 fetch 5.0 条
+  客户端窗口均值（最后一行）：fetch-latency-avg 502.7 ms，fetch-size-avg 4754 B，records-per-request-avg 5.0
+  端到端延迟（写入时刻到处理完，热身后）：平均 261.5 ms，p50 262.1，p99 519.0，最大 519.0
+===== l-min64k-w100
+开始：l-min64k-w100（每秒 10 条 × 1 KB，70 秒，前 10 秒热身；--fetch.min.bytes=65536 --fetch.max.wait.ms=100）
+  一共：fetch 请求 754 次，读到 701 条 / 0.7 MB，poll() 1217 次（其中拿到记录的折算每次 0.6 条）
+  每次 fetch 平均 1 KB、1 条；每次 fetch 对应 poll() 1.6 次
+  稳态（热身后约 58 秒）：fetch 9.6 次/秒，poll() 16 次/秒，每次 fetch 1.0 条
+  客户端窗口均值（最后一行）：fetch-latency-avg 102.7 ms，fetch-size-avg 989 B，records-per-request-avg 1.0
+  端到端延迟（写入时刻到处理完，热身后）：平均 62.5 ms，p50 65.5，p99 122.9，最大 128.0
+===== h-default
+开始：h-default（每秒 5000 条 × 1 KB，70 秒，前 10 秒热身；）
+  一共：fetch 请求 12570 次，读到 350001 条 / 336.0 MB，poll() 12637 次（其中拿到记录的折算每次 27.7 条）
+  每次 fetch 平均 27 KB、28 条；每次 fetch 对应 poll() 1.0 次
+  稳态（热身后约 58 秒）：fetch 179.9 次/秒，poll() 180 次/秒，每次 fetch 27.8 条
+  客户端窗口均值（最后一行）：fetch-latency-avg 6.1 ms，fetch-size-avg 26760 B，records-per-request-avg 27.9
+  端到端延迟（写入时刻到处理完，热身后）：平均 4.4 ms，p50 4.1，p99 11.3，最大 68.0
+===== h-min64k
+开始：h-min64k（每秒 5000 条 × 1 KB，70 秒，前 10 秒热身；--fetch.min.bytes=65536）
+  一共：fetch 请求 4259 次，读到 350001 条 / 336.0 MB，poll() 4327 次（其中拿到记录的折算每次 80.9 条）
+  每次 fetch 平均 79 KB、82 条；每次 fetch 对应 poll() 1.0 次
+  稳态（热身后约 58 秒）：fetch 60.8 次/秒，poll() 61 次/秒，每次 fetch 82.2 条
+  客户端窗口均值（最后一行）：fetch-latency-avg 18.1 ms，fetch-size-avg 79127 B，records-per-request-avg 82.4
+  端到端延迟（写入时刻到处理完，热身后）：平均 9.8 ms，p50 10.2，p99 20.5，最大 506.0

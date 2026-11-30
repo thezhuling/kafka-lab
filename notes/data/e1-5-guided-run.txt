@@ -1,0 +1,66 @@
+# E1.5 acks 正式运行 2026-11-20 16:44–16:53（用户跑 all）。由日志和 csv 重新生成的摘要；终端里的每 10 秒 ISR 没存档，ISR 变化取自 kafka-1 broker 日志。
+===== a-0
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 3.6, p50 3.3, p99 13.3, max 51.8 ms
+  errors: none
+  单请求回执 request-latency-avg 0.0 ms，在途 requests-in-flight 0，每请求条数 12.4，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1961 条（共 30001 条，用时 15 秒）
+===== a-1
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 4.7, p50 4.6, p99 15.4, max 38.5 ms
+  errors: none
+  单请求回执 request-latency-avg 1.6 ms，在途 requests-in-flight 0，每请求条数 12.5，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== a-all
+  sent=30001 acked=30001 failed=0 thrown=0 in 15.0 s; 11.6 MB uncompressed
+  send→ack latency: mean 10.2, p50 6.1, p99 122.9, max 148.6 ms
+  errors: none
+  单请求回执 request-latency-avg 4.4 ms，在途 requests-in-flight 2，每请求条数 12.8，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1974 条（共 30001 条，用时 15 秒）
+===== b-1
+  sent=120001 acked=120001 failed=0 thrown=0 in 60.0 s; 46.2 MB uncompressed
+  send→ack latency: mean 4.5, p50 4.6, p99 15.4, max 96.7 ms
+  errors: none
+  单请求回执 request-latency-avg 1.6 ms，在途 requests-in-flight 0，每请求条数 11.9，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1993 条（共 120001 条，用时 60 秒）
+===== b-all
+  sent=40001 acked=17266 failed=22735 thrown=0 in 141.5 s; 15.4 MB uncompressed
+  send→ack latency: mean 60602.3, p50 62914.6, p99 119848.4, max 119848.4 ms
+  errors: {TimeoutException=22735}
+  单请求回执 request-latency-avg 1511.8 ms，在途 requests-in-flight 5，每请求条数 41.0，排队 record-queue-time-avg 92481 ms
+  平均每秒确认 123 条（共 17266 条，用时 140 秒）
+===== b-all-256k
+  sent=40001 acked=40001 failed=0 thrown=0 in 78.7 s; 15.4 MB uncompressed
+  send→ack latency: mean 31529.0, p50 33554.4, p99 58720.3, max 58740.9 ms
+  errors: none
+  单请求回执 request-latency-avg 5803.6 ms，在途 requests-in-flight 4，每请求条数 606.1，排队 record-queue-time-avg 23933 ms
+  平均每秒确认 507 条（共 40001 条，用时 79 秒）
+===== d-1
+  sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  send→ack latency: mean 4.5, p50 4.6, p99 14.3, max 40.6 ms
+  errors: none
+  单请求回执 request-latency-avg 1.5 ms，在途 requests-in-flight 0，每请求条数 12.3，排队 record-queue-time-avg 6 ms
+  平均每秒确认 1980 条（共 40001 条，用时 20 秒）
+===== d-all
+  sent=40001 acked=40001 failed=0 thrown=0 in 30.8 s; 15.4 MB uncompressed
+  send→ack latency: mean 5507.0, p50 5767.2, p99 10807.2, max 10807.2 ms
+  errors: none
+  单请求回执 request-latency-avg 156.4 ms，在途 requests-in-flight 5，每请求条数 40.9，排队 record-queue-time-avg 5205 ms
+  平均每秒确认 1290 条（共 40001 条，用时 31 秒）
+===== d-all-inf1
+  sent=40001 acked=40001 failed=0 thrown=0 in 32.8 s; 15.4 MB uncompressed
+  send→ack latency: mean 6476.7, p50 6815.7, p99 12813.8, max 12813.8 ms
+  errors: none
+  单请求回执 request-latency-avg 33.3 ms，在途 requests-in-flight 1，每请求条数 41.0，排队 record-queue-time-avg 5881 ms
+  平均每秒确认 1212 条（共 40001 条，用时 33 秒）
+===== d-all-256k
+  sent=40000 acked=40000 failed=0 thrown=0 in 20.2 s; 15.4 MB uncompressed
+  send→ack latency: mean 173.5, p50 180.2, p99 213.0, max 263.0 ms
+  errors: none
+  单请求回执 request-latency-avg 157.1 ms，在途 requests-in-flight 5，每请求条数 62.8，排队 record-queue-time-avg 31 ms
+  平均每秒确认 1961 条（共 40000 条，用时 20 秒）
+===== ISR（kafka-1 日志，本次运行时段内只有 b-1 有变化）
+b-1 生产者 16:45:49 开始发送（csv 第一行 16:45:54 = 第 5 秒）
+[2026-11-20 16:46:31,103] INFO [Partition deep-acks-b-1-0 broker=1] Shrinking ISR from 3,2,1 to 1,2. Leader: (highWatermark: 16884, endOffset: 82584). Out of sync replicas: (brokerId: 3, endOffset: 16884, lastCaughtUpTimeMs: 1795164350372). (kafka.cluster.Partition)
+[2026-11-20 16:46:50,667] INFO [Partition deep-acks-b-1-0 broker=1] ISR updated to 3,2,1  and version updated to 2 (kafka.cluster.Partition)
+lastCaughtUpTimeMs 1795164350372 = 16:45:50.372（开始后约 1 秒）

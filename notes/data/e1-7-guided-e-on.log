@@ -1,0 +1,9 @@
+开始：e-on（--enable.idempotence=true --max.in.flight.requests.per.connection=5）
+  Leader: 1	Replicas: 1,2,3	Isr: 1,2
+  min.insync.replicas 在 3 和 2 之间切了 76 次
+发送 40001 条，确认 40001，回调里失败 0，耗时 20.0 秒
+重试 WARN（WARN Sender … Error: XXX），按错误码数：
+    50 NOT_ENOUGH_REPLICAS
+    41 REQUEST_TIMED_OUT
+读回来核对（bin/lab check）：
+  磁盘上 40001 条，不同编号 40001 个；重复 0，乱序 0，缺 0（应有 40001）

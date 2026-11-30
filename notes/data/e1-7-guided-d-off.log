@@ -1,0 +1,10 @@
+开始：d-off（--enable.idempotence=false --delivery.timeout.ms=1000）
+  23:10:25.256 开始：broker 回包加 400 ms
+  23:10:28.583 结束：恢复正常
+发送 12001 条，确认 11679，回调里失败 322，耗时 12.0 秒
+回调里的错误：{TimeoutException=322}
+  第一条 TimeoutException 的内容：Expiring 5 record(s) for deep-idem-d-off-0:1001 ms has passed since batch creation
+重试 WARN（WARN Sender … Error: XXX），按错误码数：
+     5 REQUEST_TIMED_OUT
+读回来核对（bin/lab check）：
+  磁盘上 11706 条，不同编号 11706 个；重复 0，乱序 0，缺 295（应有 12001）

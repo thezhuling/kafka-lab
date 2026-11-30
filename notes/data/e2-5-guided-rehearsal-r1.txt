@@ -1,0 +1,107 @@
+round 1 2026-11-25 00:22:50
+===== a-batch
+开始：a-batch（6 分区，1 个 JVM × 1 成员，提交 batch）
+EVENT epoch=1795537380929 t=1.7 OWNED
+EVENT epoch=1795537381028 t=1.8 PRODUCE 1000/s for 110 s
+EVENT epoch=1795537401077 t=21.8 MEASURE
+EVENT epoch=1795537491782 t=112.5 END
+--- a-batch
+  window 180 samples over 91 s, 6 partitions, members ['1'], states ['Stable']
+  tool LAG: max 227 min 0 mean 9 median 5; peaks before drops []; largest single-partition LAG 85
+  true lag (end - position): max 464 median 226 -> VALID
+  committed moved 180 times in window; gap mean 503 ms (min 500 max 511, probe resolution ~500 ms)
+  produced 998/s in the window
+===== a-auto
+开始：a-auto（6 分区，1 个 JVM × 1 成员，提交 auto）
+EVENT epoch=1795537501115 t=1.1 OWNED
+EVENT epoch=1795537501243 t=1.2 PRODUCE 1000/s for 110 s
+EVENT epoch=1795537521294 t=21.2 MEASURE
+EVENT epoch=1795537611980 t=111.9 END
+--- a-auto
+  window 180 samples over 91 s, 6 partitions, members ['1'], states ['Stable']
+  tool LAG: max 4968 min 11 mean 2474 median 2470; peaks before drops [4685 4763 4731 4756 4788 4850 4844 4875 4921 4968 4968 4492 4531 4551 4593 4612 4624 4678]; largest single-partition LAG 1014
+  true lag (end - position): max 319 median 212 -> VALID
+  committed moved 18 times in window; gap mean 5000 ms (min 4522 max 5048, probe resolution ~500 ms)
+  produced 1000/s in the window
+===== a-tick
+开始：a-tick（6 分区，1 个 JVM × 1 成员，提交 tick:18000）
+EVENT epoch=1795537620854 t=1.1 OWNED
+EVENT epoch=1795537620895 t=1.1 PRODUCE 1000/s for 110 s
+EVENT epoch=1795537640955 t=21.2 MEASURE
+EVENT epoch=1795537731591 t=111.8 END
+--- a-tick
+  window 180 samples over 91 s, 6 partitions, members ['1'], states ['Stable']
+  tool LAG: max 17879 min 20 mean 8928 median 8916; peaks before drops [17797 17879 17532 17620 17712]; largest single-partition LAG 3333
+  true lag (end - position): max 354 median 214 -> VALID
+  tick commits in window: 5 (members x ticks), distinct seconds 5, late median 2 ms max 4 ms, took median 3 ms max 4 ms
+  committed moved 5 times in window; gap mean 17978 ms (min 17618 max 18106, probe resolution ~500 ms)
+  produced 1000/s in the window
+===== b-12p
+开始：b-12p（12 分区，1 个 JVM × 1 成员，提交 tick:18000）
+EVENT epoch=1795537739947 t=1.1 OWNED
+EVENT epoch=1795537740018 t=1.1 PRODUCE 1000/s for 110 s
+EVENT epoch=1795537760089 t=21.2 MEASURE
+EVENT epoch=1795537850774 t=111.9 END
+--- b-12p
+  window 181 samples over 91 s, 12 partitions, members ['1'], states ['Stable']
+  tool LAG: max 17952 min 58 mean 9074 median 9126; peaks before drops [17759 17867 17952 17564 17671]; largest single-partition LAG 1914
+  true lag (end - position): max 484 median 222 -> VALID
+  tick commits in window: 5 (members x ticks), distinct seconds 5, late median 0 ms max 5 ms, took median 4 ms max 28 ms
+  committed moved 5 times in window; gap mean 17977 ms (min 17602 max 18113, probe resolution ~500 ms)
+  produced 999/s in the window
+===== b-4m
+开始：b-4m（6 分区，2 个 JVM × 2 成员，提交 tick:18000）
+EVENT epoch=1795537860480 t=1.7 OWNED
+EVENT epoch=1795537860609 t=1.8 PRODUCE 1000/s for 110 s
+EVENT epoch=1795537880655 t=21.9 MEASURE
+EVENT epoch=1795537971200 t=112.4 END
+--- b-4m
+  window 180 samples over 91 s, 6 partitions, members ['4'], states ['Stable']
+  tool LAG: max 17974 min 146 mean 9046 median 9000; peaks before drops [17898 17974 17548 17648 17784]; largest single-partition LAG 3398
+  true lag (end - position): max 412 median 240 -> VALID
+  tick commits in window: 20 (members x ticks), distinct seconds 5, late median 49 ms max 94 ms, took median 3 ms max 31 ms
+  committed moved 6 times in window; gap mean 14378 ms (min 504 max 18113, probe resolution ~500 ms)
+  produced 1000/s in the window
+===== c-tick
+开始：c-tick（6 分区，1 成员，提交 tick:18000，session 6 s；kill -9 后 6 s 重起）
+EVENT epoch=1795537979016 t=1.0 OWNED
+EVENT epoch=1795537979106 t=1.1 PRODUCE 1000/s for 130 s
+EVENT epoch=1795537999182 t=21.2 MEASURE
+EVENT epoch=1795538033056 t=55.1 KILL c1
+~/kafka-lab/experiments/guided/e2-5-commit-sawtooth.sh: line 69: 51793 Killed: 9               LAB_JAVA_OPTS="-Xms128m -Xmx256m" "${LAB}/bin/lab" consumer --name="${log}" --members="${members}" "${COMMON[@]}" "$@" > "${OUT}/${LABEL}-${log}.log" 2>&1
+EVENT epoch=1795538039135 t=61.2 START c2
+EVENT epoch=1795538109628 t=131.7 END
+--- c-tick
+  window 68 samples over 34 s, 6 partitions, members ['1'], states ['Stable']
+  tool LAG: max 17889 min 386 mean 9151 median 9152; peaks before drops [17889]; largest single-partition LAG 3226
+  true lag (end - position): max 382 median 216 -> VALID
+  tick commits in window: 1 (members x ticks), distinct seconds 1, late median 5 ms max 5 ms, took median 3 ms max 3 ms
+  produced 1000/s in the window
+  crash: kill at t=55.1 s, tick phase 17056 ms; last pos line of c1 111 ms before kill
+  replay (c1 last position - c2 start position): 16939 per partition [2776 3111 2482 3072 2804 2694]; c2 starts at committed? sum 36510 vs probe committed 36510
+  c2 owns partitions 6.9 s after kill (0.8 s after START c2)
+  committed last moved 16.8 s before kill, next moved 18.9 s after kill
+  after kill: tool LAG max 35594 at 18.4 s after kill; states ['Empty', 'Stable']
+  true lag back under 1000 at 8.4 s after kill
+===== c-auto
+开始：c-auto（6 分区，1 成员，提交 auto，session 6 s；kill -9 后 6 s 重起）
+EVENT epoch=1795538117560 t=1.0 OWNED
+EVENT epoch=1795538117599 t=1.1 PRODUCE 1000/s for 130 s
+EVENT epoch=1795538137664 t=21.1 MEASURE
+EVENT epoch=1795538162685 t=46.2 KILL c1
+~/kafka-lab/experiments/guided/e2-5-commit-sawtooth.sh: line 69: 52885 Killed: 9               LAB_JAVA_OPTS="-Xms128m -Xmx256m" "${LAB}/bin/lab" consumer --name="${log}" --members="${members}" "${COMMON[@]}" "$@" > "${OUT}/${LABEL}-${log}.log" 2>&1
+EVENT epoch=1795538168753 t=52.2 START c2
+EVENT epoch=1795538248145 t=131.6 END
+--- c-auto
+  window 50 samples over 25 s, 6 partitions, members ['1'], states ['Stable']
+  tool LAG: max 4808 min 206 mean 2497 median 2500; peaks before drops [4712 4725 4770 4779 4808]; largest single-partition LAG 989
+  true lag (end - position): max 324 median 206 -> VALID
+  committed moved 5 times in window; gap mean 5024 ms (min 5012 max 5034, probe resolution ~500 ms)
+  produced 1001/s in the window
+  crash: kill at t=46.2 s, tick phase 2685 ms; last pos line of c1 118 ms before kill
+  replay (c1 last position - c2 start position): 332 per partition [6 79 66 35 110 36]; c2 starts at committed? sum 44188 vs probe committed 44188
+  c2 owns partitions 6.7 s after kill (0.6 s after START c2)
+  committed last moved 0.3 s before kill, next moved 11.8 s after kill
+  after kill: tool LAG max 11886 at 11.3 s after kill; states ['Empty', 'Stable']
+  true lag back under 1000 at 7.3 s after kill
+round 1 done 2026-11-25 00:37:28

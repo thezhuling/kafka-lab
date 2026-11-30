@@ -1,0 +1,335 @@
+topic=lab-producer mode=async key=none rate=3400.0/s duration=40s payload≈1880 B (pool 4096) overrides={max.block.ms=10000, batch.size=67108864, buffer.memory=134217728, linger.ms=50}
+01:38:30.524 [main] INFO AbstractConfig - ProducerConfig values: 
+	acks = -1
+	batch.size = 67108864
+	bootstrap.servers = [127.0.0.1:9092]
+	buffer.memory = 134217728
+	client.dns.lookup = use_all_dns_ips
+	client.id = lab-producer
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+	linger.ms = 50
+	max.block.ms = 10000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+
+01:38:30.676 [main] INFO AppInfoParser - Kafka version: 4.2.1
+01:38:30.676 [main] INFO AppInfoParser - Kafka commitId: 92f61c44867f39dc
+01:38:30.676 [main] INFO AppInfoParser - Kafka startTimeMs: 1791567510675
+01:38:30.992 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 5 on topic-partition lab-producer-2, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:31.019 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 7 on topic-partition lab-producer-2, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:31.037 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 8 on topic-partition lab-producer-2, retrying (2147483646 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:31.132 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 9 on topic-partition lab-producer-2, retrying (2147483645 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:31.322 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 10 on topic-partition lab-producer-2, retrying (2147483644 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:31.686 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 11 on topic-partition lab-producer-2, retrying (2147483643 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:32.383 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 12 on topic-partition lab-producer-2, retrying (2147483642 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:32     2s sent=6809    (+6809) acked=203      failed=0 thrown=0 | send() max 188.0 ms | ack p50 53.2 p99 73.7 ms | queue-time 424.3 ms, batch 932100 B, rec/req 3.5, compr 1.000 | pool wait 0.001, waiting 0.000, avail 64.0 MB
+01:38:33.253 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 13 on topic-partition lab-producer-2, retrying (2147483641 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:34.110 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 14 on topic-partition lab-producer-2, retrying (2147483640 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:34     4s sent=13620   (+6811) acked=203      failed=0 thrown=0 | send() max 3.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 898.9 ms, batch 902859 B, rec/req 2.3, compr 1.000 | pool wait 0.001, waiting 0.000, avail 64.0 MB
+01:38:34.982 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 15 on topic-partition lab-producer-2, retrying (2147483639 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:35.814 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 16 on topic-partition lab-producer-2, retrying (2147483638 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:36.671 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 17 on topic-partition lab-producer-2, retrying (2147483637 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:36     6s sent=20405   (+6785) acked=203      failed=0 thrown=0 | send() max 2.9 ms | ack p50 0.0 p99 0.0 ms | queue-time 1831.8 ms, batch 875867 B, rec/req 1.9, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:38:37.554 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 18 on topic-partition lab-producer-2, retrying (2147483636 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:38.432 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 19 on topic-partition lab-producer-2, retrying (2147483635 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:38     8s sent=27216   (+6811) acked=203      failed=0 thrown=0 | send() max 7.5 ms | ack p50 0.0 p99 0.0 ms | queue-time 2534.6 ms, batch 863871 B, rec/req 1.7, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:38:39.264 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 20 on topic-partition lab-producer-2, retrying (2147483634 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:40.130 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 21 on topic-partition lab-producer-2, retrying (2147483633 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:40    10s sent=34004   (+6788) acked=203      failed=0 thrown=0 | send() max 3.9 ms | ack p50 0.0 p99 0.0 ms | queue-time 3273.4 ms, batch 854697 B, rec/req 1.7, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:38:42    12s sent=40834   (+6830) acked=203      failed=0 thrown=0 | send() max 1.3 ms | ack p50 0.0 p99 0.0 ms | queue-time 3651.2 ms, batch 850875 B, rec/req 0.1, compr 1.000 | pool wait 0.000, waiting 0.000, avail 0.0 MB
+01:38:43.277 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 22 on topic-partition lab-producer-2, retrying (2147483632 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:43.381 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 23 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.493 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 24 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.503 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 25 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.556 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 26 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.580 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 27 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.594 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 28 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.623 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 32 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.664 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 37 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.677 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 38 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.708 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 41 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.765 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 45 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.789 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 46 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.800 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 47 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.830 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 51 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.870 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 56 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.884 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 57 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.910 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 60 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.935 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 66 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:43.955 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 67 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:44.005 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 70 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:44.017 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 71 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:44.042 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response in correlation id 75 on topic-partition lab-producer-3, splitting and retrying (2147483647 attempts left). Error: MESSAGE_TOO_LARGE
+01:38:44.244 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 85 on topic-partition lab-producer-2, retrying (2147483631 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:44    14s sent=47604   (+6770) acked=11154    failed=0 thrown=0 | send() max 117.9 ms | ack p50 917.5 p99 2184.3 ms | queue-time 2068.7 ms, batch 1211671 B, rec/req 0.3, compr 1.000 | pool wait 0.007, waiting 0.000, avail 0.0 MB
+01:38:45.173 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 102 on topic-partition lab-producer-2, retrying (2147483630 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:46.149 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 121 on topic-partition lab-producer-2, retrying (2147483629 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:46    16s sent=54402   (+6798) acked=18034    failed=0 thrown=0 | send() max 17.4 ms | ack p50 36.9 p99 65.5 ms | queue-time 1683.3 ms, batch 956364 B, rec/req 0.3, compr 1.000 | pool wait 0.011, waiting 0.000, avail 0.0 MB
+01:38:47.134 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 140 on topic-partition lab-producer-2, retrying (2147483628 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:48.070 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 158 on topic-partition lab-producer-2, retrying (2147483627 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:48    18s sent=61233   (+6831) acked=24798    failed=0 thrown=0 | send() max 10.5 ms | ack p50 36.9 p99 61.4 ms | queue-time 1509.9 ms, batch 823929 B, rec/req 0.4, compr 1.000 | pool wait 0.016, waiting 0.000, avail 0.0 MB
+01:38:48.957 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 174 on topic-partition lab-producer-2, retrying (2147483626 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:49.820 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 190 on topic-partition lab-producer-2, retrying (2147483625 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:50    20s sent=68013   (+6780) acked=31634    failed=0 thrown=0 | send() max 10.6 ms | ack p50 36.9 p99 65.5 ms | queue-time 1425.8 ms, batch 745147 B, rec/req 0.4, compr 1.000 | pool wait 0.019, waiting 0.000, avail 0.0 MB
+01:38:50.787 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 208 on topic-partition lab-producer-2, retrying (2147483624 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:51.788 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 227 on topic-partition lab-producer-2, retrying (2147483623 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:52    22s sent=74813   (+6800) acked=38348    failed=0 thrown=0 | send() max 10.4 ms | ack p50 36.9 p99 65.5 ms | queue-time 1377.6 ms, batch 686834 B, rec/req 0.5, compr 1.000 | pool wait 0.023, waiting 0.000, avail 0.0 MB
+01:38:52.731 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 247 on topic-partition lab-producer-2, retrying (2147483622 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:53.659 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 266 on topic-partition lab-producer-2, retrying (2147483621 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:54.525 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 281 on topic-partition lab-producer-2, retrying (2147483620 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:54    24s sent=81631   (+6818) acked=45195    failed=0 thrown=0 | send() max 20.6 ms | ack p50 32.8 p99 65.5 ms | queue-time 1415.6 ms, batch 636717 B, rec/req 0.5, compr 1.000 | pool wait 0.026, waiting 0.000, avail 0.0 MB
+01:38:55.482 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 299 on topic-partition lab-producer-2, retrying (2147483619 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:56.333 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 314 on topic-partition lab-producer-2, retrying (2147483618 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:56    26s sent=88416   (+6785) acked=52088    failed=0 thrown=0 | send() max 10.8 ms | ack p50 36.9 p99 65.5 ms | queue-time 1409.6 ms, batch 606920 B, rec/req 0.5, compr 1.000 | pool wait 0.029, waiting 0.000, avail 0.0 MB
+01:38:57.292 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 333 on topic-partition lab-producer-2, retrying (2147483617 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:58.306 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 353 on topic-partition lab-producer-2, retrying (2147483616 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:38:58    28s sent=95218   (+6802) acked=58784    failed=0 thrown=0 | send() max 15.1 ms | ack p50 36.9 p99 61.4 ms | queue-time 1407.2 ms, batch 579161 B, rec/req 0.6, compr 1.000 | pool wait 0.032, waiting 0.000, avail 0.0 MB
+01:38:59.180 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 369 on topic-partition lab-producer-2, retrying (2147483615 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:00.122 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 386 on topic-partition lab-producer-2, retrying (2147483614 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:00    30s sent=102018  (+6800) acked=65545    failed=0 thrown=0 | send() max 19.0 ms | ack p50 36.9 p99 73.7 ms | queue-time 1428.9 ms, batch 562835 B, rec/req 0.6, compr 1.000 | pool wait 0.035, waiting 0.000, avail 0.0 MB
+01:39:01.106 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 407 on topic-partition lab-producer-2, retrying (2147483613 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:01.991 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 423 on topic-partition lab-producer-2, retrying (2147483612 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:02    32s sent=108801  (+6783) acked=72503    failed=0 thrown=0 | send() max 14.2 ms | ack p50 36.9 p99 65.5 ms | queue-time 1442.5 ms, batch 545049 B, rec/req 0.7, compr 1.000 | pool wait 0.073, waiting 1.000, avail 0.0 MB
+01:39:02.985 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 442 on topic-partition lab-producer-2, retrying (2147483611 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:03.946 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 459 on topic-partition lab-producer-2, retrying (2147483610 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:04    34s sent=115628  (+6827) acked=79135    failed=0 thrown=0 | send() max 10.9 ms | ack p50 36.9 p99 61.4 ms | queue-time 1471.2 ms, batch 533068 B, rec/req 0.7, compr 1.000 | pool wait 0.074, waiting 0.000, avail 0.0 MB
+01:39:04.871 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 476 on topic-partition lab-producer-2, retrying (2147483609 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:05.839 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 496 on topic-partition lab-producer-2, retrying (2147483608 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:06    36s sent=122383  (+6755) acked=86085    failed=0 thrown=0 | send() max 10.6 ms | ack p50 36.9 p99 65.5 ms | queue-time 1497.2 ms, batch 520521 B, rec/req 0.7, compr 1.000 | pool wait 0.075, waiting 1.000, avail 64.0 MB
+01:39:06.775 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 518 on topic-partition lab-producer-2, retrying (2147483607 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:07.702 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 535 on topic-partition lab-producer-2, retrying (2147483606 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:08 01:39:08.696 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 552 on topic-partition lab-producer-2, retrying (2147483605 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+   38s sent=129221  (+6838) acked=92723    failed=0 thrown=0 | send() max 17.1 ms | ack p50 36.9 p99 65.5 ms | queue-time 1588.9 ms, batch 509604 B, rec/req 0.8, compr 1.000 | pool wait 0.078, waiting 1.000, avail 0.0 MB
+01:39:09.671 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 570 on topic-partition lab-producer-2, retrying (2147483604 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:10.659 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 590 on topic-partition lab-producer-2, retrying (2147483603 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:10    40s sent=136001  (+6780) acked=99597    failed=0 thrown=0 | send() max 12.5 ms | ack p50 36.9 p99 65.5 ms | queue-time 1619.8 ms, batch 500366 B, rec/req 0.8, compr 1.000 | pool wait 0.079, waiting 0.000, avail 0.0 MB
+01:39:11.674 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 592 on topic-partition lab-producer-2, retrying (2147483602 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:12.688 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 593 on topic-partition lab-producer-2, retrying (2147483601 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:12    42s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 26.6 p99 36.9 ms | queue-time 1752.9 ms, batch 501324 B, rec/req 0.8, compr 1.000 | pool wait 0.076, waiting 0.000, avail 64.0 MB
+01:39:13.704 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 594 on topic-partition lab-producer-2, retrying (2147483600 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:14    44s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 1821.7 ms, batch 501801 B, rec/req 0.8, compr 1.000 | pool wait 0.072, waiting 0.000, avail 64.0 MB
+01:39:14.722 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 595 on topic-partition lab-producer-2, retrying (2147483599 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:15.733 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 596 on topic-partition lab-producer-2, retrying (2147483598 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:16    46s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 1963.7 ms, batch 502749 B, rec/req 0.8, compr 1.000 | pool wait 0.069, waiting 0.000, avail 64.0 MB
+01:39:16.743 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 597 on topic-partition lab-producer-2, retrying (2147483597 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:17.759 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 598 on topic-partition lab-producer-2, retrying (2147483596 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:18    48s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 2111.5 ms, batch 503692 B, rec/req 0.8, compr 1.000 | pool wait 0.066, waiting 0.000, avail 64.0 MB
+01:39:18.769 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 599 on topic-partition lab-producer-2, retrying (2147483595 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:19.766 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 600 on topic-partition lab-producer-2, retrying (2147483594 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:20    50s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 2265.0 ms, batch 504628 B, rec/req 0.8, compr 1.000 | pool wait 0.063, waiting 0.000, avail 64.0 MB
+01:39:20.775 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 601 on topic-partition lab-producer-2, retrying (2147483593 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:21.792 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 602 on topic-partition lab-producer-2, retrying (2147483592 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:22    52s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 2424.1 ms, batch 505557 B, rec/req 0.8, compr 1.000 | pool wait 0.061, waiting 0.000, avail 64.0 MB
+01:39:22.810 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 603 on topic-partition lab-producer-2, retrying (2147483591 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:23.830 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 604 on topic-partition lab-producer-2, retrying (2147483590 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:24    54s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 2588.9 ms, batch 506481 B, rec/req 0.8, compr 1.000 | pool wait 0.059, waiting 0.000, avail 64.0 MB
+01:39:24.843 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 605 on topic-partition lab-producer-2, retrying (2147483589 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:25.854 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 606 on topic-partition lab-producer-2, retrying (2147483588 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:26    56s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 2759.3 ms, batch 507399 B, rec/req 0.8, compr 1.000 | pool wait 0.057, waiting 0.000, avail 64.0 MB
+01:39:26.884 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 607 on topic-partition lab-producer-2, retrying (2147483587 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:27.894 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 608 on topic-partition lab-producer-2, retrying (2147483586 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:28    58s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 2935.2 ms, batch 508310 B, rec/req 0.8, compr 1.000 | pool wait 0.055, waiting 0.000, avail 64.0 MB
+01:39:28.906 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 609 on topic-partition lab-producer-2, retrying (2147483585 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:29.922 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 610 on topic-partition lab-producer-2, retrying (2147483584 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:30    60s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 3116.6 ms, batch 509216 B, rec/req 0.8, compr 1.000 | pool wait 0.053, waiting 0.000, avail 64.0 MB
+01:39:30.926 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 611 on topic-partition lab-producer-2, retrying (2147483583 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:31.946 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 612 on topic-partition lab-producer-2, retrying (2147483582 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:32    62s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 3303.3 ms, batch 510116 B, rec/req 0.8, compr 1.000 | pool wait 0.051, waiting 0.000, avail 64.0 MB
+01:39:32.961 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 613 on topic-partition lab-producer-2, retrying (2147483581 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:33.981 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 614 on topic-partition lab-producer-2, retrying (2147483580 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:34    64s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 3495.5 ms, batch 511010 B, rec/req 0.8, compr 1.000 | pool wait 0.049, waiting 0.000, avail 64.0 MB
+01:39:34.998 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 615 on topic-partition lab-producer-2, retrying (2147483579 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:36.011 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 616 on topic-partition lab-producer-2, retrying (2147483578 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:36    66s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 3693.0 ms, batch 511898 B, rec/req 0.8, compr 1.000 | pool wait 0.048, waiting 0.000, avail 64.0 MB
+01:39:37.025 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 617 on topic-partition lab-producer-2, retrying (2147483577 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:38.041 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 618 on topic-partition lab-producer-2, retrying (2147483576 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:38    68s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 3895.7 ms, batch 512780 B, rec/req 0.8, compr 1.000 | pool wait 0.047, waiting 0.000, avail 64.0 MB
+01:39:39.051 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 619 on topic-partition lab-producer-2, retrying (2147483575 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:40.034 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 620 on topic-partition lab-producer-2, retrying (2147483574 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:40    70s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 4103.6 ms, batch 513657 B, rec/req 0.8, compr 1.000 | pool wait 0.045, waiting 0.000, avail 64.0 MB
+01:39:41.046 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 621 on topic-partition lab-producer-2, retrying (2147483573 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:42.057 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 622 on topic-partition lab-producer-2, retrying (2147483572 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:42    72s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 4316.7 ms, batch 514528 B, rec/req 0.8, compr 1.000 | pool wait 0.044, waiting 0.000, avail 64.0 MB
+01:39:43.075 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 623 on topic-partition lab-producer-2, retrying (2147483571 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:44.084 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 624 on topic-partition lab-producer-2, retrying (2147483570 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:44    74s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 4534.8 ms, batch 515394 B, rec/req 0.8, compr 1.000 | pool wait 0.043, waiting 0.000, avail 64.0 MB
+01:39:45.102 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 625 on topic-partition lab-producer-2, retrying (2147483569 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:46.113 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 626 on topic-partition lab-producer-2, retrying (2147483568 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:46    76s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 4758.0 ms, batch 516254 B, rec/req 0.8, compr 1.000 | pool wait 0.042, waiting 0.000, avail 64.0 MB
+01:39:47.124 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 627 on topic-partition lab-producer-2, retrying (2147483567 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:48.141 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 628 on topic-partition lab-producer-2, retrying (2147483566 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:48    78s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 4986.1 ms, batch 517109 B, rec/req 0.9, compr 1.000 | pool wait 0.041, waiting 0.000, avail 64.0 MB
+01:39:49.154 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 629 on topic-partition lab-producer-2, retrying (2147483565 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:50.149 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 630 on topic-partition lab-producer-2, retrying (2147483564 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:50    80s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 5219.3 ms, batch 517958 B, rec/req 0.9, compr 1.000 | pool wait 0.040, waiting 0.000, avail 64.0 MB
+01:39:51.159 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 631 on topic-partition lab-producer-2, retrying (2147483563 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:52.171 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 632 on topic-partition lab-producer-2, retrying (2147483562 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:52    82s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 5457.3 ms, batch 518802 B, rec/req 0.9, compr 1.000 | pool wait 0.039, waiting 0.000, avail 64.0 MB
+01:39:53.188 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 633 on topic-partition lab-producer-2, retrying (2147483561 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:54.206 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 634 on topic-partition lab-producer-2, retrying (2147483560 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:54    84s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 5700.1 ms, batch 519640 B, rec/req 0.9, compr 1.000 | pool wait 0.038, waiting 0.000, avail 64.0 MB
+01:39:55.227 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 635 on topic-partition lab-producer-2, retrying (2147483559 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:56.240 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 636 on topic-partition lab-producer-2, retrying (2147483558 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:56    86s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 5947.9 ms, batch 520474 B, rec/req 0.9, compr 1.000 | pool wait 0.037, waiting 0.000, avail 64.0 MB
+01:39:57.254 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 637 on topic-partition lab-producer-2, retrying (2147483557 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:58.273 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 638 on topic-partition lab-producer-2, retrying (2147483556 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:39:58    88s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 6200.4 ms, batch 521302 B, rec/req 0.9, compr 1.000 | pool wait 0.036, waiting 0.000, avail 64.0 MB
+01:39:59.292 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 639 on topic-partition lab-producer-2, retrying (2147483555 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:00.315 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 640 on topic-partition lab-producer-2, retrying (2147483554 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:00    90s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 6457.7 ms, batch 522125 B, rec/req 0.9, compr 1.000 | pool wait 0.035, waiting 0.000, avail 64.0 MB
+01:40:01.328 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 641 on topic-partition lab-producer-2, retrying (2147483553 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:02.342 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 642 on topic-partition lab-producer-2, retrying (2147483552 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:02    92s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 15558.8 ms, batch 460627 B, rec/req 3.6, compr 1.000 | pool wait 0.017, waiting 0.000, avail 64.0 MB
+01:40:03.363 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 643 on topic-partition lab-producer-2, retrying (2147483551 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:04.378 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 644 on topic-partition lab-producer-2, retrying (2147483550 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:04    94s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 16193.4 ms, batch 463293 B, rec/req 3.4, compr 1.000 | pool wait 0.016, waiting 0.000, avail 64.0 MB
+01:40:05.403 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 645 on topic-partition lab-producer-2, retrying (2147483549 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:06.429 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 646 on topic-partition lab-producer-2, retrying (2147483548 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:06    96s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 16834.3 ms, batch 465916 B, rec/req 3.2, compr 1.000 | pool wait 0.016, waiting 0.000, avail 64.0 MB
+01:40:07.444 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 647 on topic-partition lab-producer-2, retrying (2147483547 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:08.460 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 648 on topic-partition lab-producer-2, retrying (2147483546 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:08    98s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 17481.4 ms, batch 468496 B, rec/req 3.1, compr 1.000 | pool wait 0.015, waiting 0.000, avail 64.0 MB
+01:40:09.477 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 649 on topic-partition lab-producer-2, retrying (2147483545 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:10.499 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 650 on topic-partition lab-producer-2, retrying (2147483544 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:10   100s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 18134.3 ms, batch 471035 B, rec/req 3.0, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:11.519 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 651 on topic-partition lab-producer-2, retrying (2147483543 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:12.528 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 652 on topic-partition lab-producer-2, retrying (2147483542 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:12   102s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 18793.1 ms, batch 473534 B, rec/req 3.0, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:13.552 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 653 on topic-partition lab-producer-2, retrying (2147483541 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:14.571 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 654 on topic-partition lab-producer-2, retrying (2147483540 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:14   104s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 19457.5 ms, batch 475994 B, rec/req 2.8, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:15.595 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 655 on topic-partition lab-producer-2, retrying (2147483539 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:16.579 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 656 on topic-partition lab-producer-2, retrying (2147483538 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:16   106s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 20127.3 ms, batch 478415 B, rec/req 2.7, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:17.618 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 657 on topic-partition lab-producer-2, retrying (2147483537 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:18.638 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 658 on topic-partition lab-producer-2, retrying (2147483536 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:18   108s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 20802.5 ms, batch 480798 B, rec/req 2.7, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:19.658 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 659 on topic-partition lab-producer-2, retrying (2147483535 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:20.670 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 660 on topic-partition lab-producer-2, retrying (2147483534 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:20   110s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 21483.1 ms, batch 483145 B, rec/req 2.6, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:21.684 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 661 on topic-partition lab-producer-2, retrying (2147483533 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:22   112s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 22168.8 ms, batch 485456 B, rec/req 2.6, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:22.698 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 662 on topic-partition lab-producer-2, retrying (2147483532 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:23.717 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 663 on topic-partition lab-producer-2, retrying (2147483531 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:24   114s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 22513.5 ms, batch 486599 B, rec/req 2.6, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:24.737 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 664 on topic-partition lab-producer-2, retrying (2147483530 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:25.766 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 665 on topic-partition lab-producer-2, retrying (2147483529 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:26   116s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 23206.7 ms, batch 488858 B, rec/req 2.5, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:26.783 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 666 on topic-partition lab-producer-2, retrying (2147483528 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:27.804 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 667 on topic-partition lab-producer-2, retrying (2147483527 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:28   118s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 23904.9 ms, batch 491083 B, rec/req 2.5, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:28.820 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 668 on topic-partition lab-producer-2, retrying (2147483526 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:29.840 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 669 on topic-partition lab-producer-2, retrying (2147483525 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:30   120s sent=136001  (+0) acked=99703    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 24607.7 ms, batch 493275 B, rec/req 2.4, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:30.862 [kafka-producer-network-thread | lab-producer] WARN Sender - [Producer clientId=lab-producer] Got error produce response with correlation id 670 on topic-partition lab-producer-2, retrying (2147483524 attempts left). Error: OUT_OF_ORDER_SEQUENCE_NUMBER
+01:40:31   120s sent=136001  (+0) acked=99703    failed=36298 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 90473.2 ms, batch 785895 B, rec/req 1.1, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+01:40:31.817 [main] INFO AppInfoParser - App info kafka.producer for lab-producer unregistered
+
+summary: sent=136001 acked=99703 failed=36298 thrown=0 in 121.1 s; 255.7 MB uncompressed
+  send() call: max 188.0 ms, 352 call(s) blocked > 5 ms
+  send→ack latency: mean 130.7, p50 41.0, p99 1966.1, max 2184.3 ms
+  errors: {TimeoutException=36298}
+  partition runs: 4 runs; records/run mean 24925.8 (complete runs 35565.0), median 35527, max 35603; ≈ 65301.4 KB/run (complete runs)
+  records per partition: {2=203, 3=35603, 5=28370, 8=35527}

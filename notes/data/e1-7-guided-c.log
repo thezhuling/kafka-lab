@@ -1,0 +1,31 @@
+== 4.2.1：--acks=1
+INFO ProducerConfig - Idempotence will be disabled because acks is set to 1, not set to 'all'.
+  acks = 1
+  enable.idempotence = false
+  summary: sent=3 acked=3
+== 4.2.1：--acks=1 --enable.idempotence=true
+Exception in thread "main" org.apache.kafka.common.config.ConfigException: Must set acks to all in order to use the idempotent producer. Otherwise we cannot guarantee idempotence.
+== 4.2.1：--retries=0
+INFO ProducerConfig - Idempotence will be disabled because retries is set to 0.
+  acks = -1
+  enable.idempotence = false
+  summary: sent=3 acked=3
+== 4.2.1：--max.in.flight.requests.per.connection=6
+Exception in thread "main" org.apache.kafka.common.config.ConfigException: To use the idempotent producer, max.in.flight.requests.per.connection must be set to at most 5. Current value is 6.
+== 3.6.2：--acks=1
+INFO ProducerConfig - Idempotence will be disabled because acks is set to 1, not set to 'all'.
+  acks = 1
+  enable.idempotence = false
+  summary: sent=3 acked=3
+== 3.6.2：--acks=1 --enable.idempotence=true
+Exception in thread "main" org.apache.kafka.common.config.ConfigException: Must set acks to all in order to use the idempotent producer. Otherwise we cannot guarantee idempotence.
+== 3.6.2：--retries=0
+INFO ProducerConfig - Idempotence will be disabled because retries is set to 0.
+  acks = -1
+  enable.idempotence = false
+  summary: sent=3 acked=3
+== 3.6.2：--max.in.flight.requests.per.connection=6
+WARN ProducerConfig - Idempotence will be disabled because max.in.flight.requests.per.connection is set to 6, which is greater than 5. Please note that in v4.0.0 and onward, this will become an error.
+  acks = -1
+  enable.idempotence = false
+  summary: sent=3 acked=3

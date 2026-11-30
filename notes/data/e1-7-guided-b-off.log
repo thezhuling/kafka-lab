@@ -1,0 +1,13 @@
+开始：b-off（--enable.idempotence=false）
+  23:09:29.546 开始：broker 回包加 400 ms
+  23:09:31.922 结束：恢复正常
+发送 12001 条，确认 12001，回调里失败 0，耗时 12.0 秒
+重试 WARN（WARN Sender … Error: XXX），按错误码数：
+     5 REQUEST_TIMED_OUT
+读回来核对（bin/lab check）：
+  磁盘上 12031 条，不同编号 12001 个；重复 30，乱序 0，缺 0（应有 12001）
+    重复例子：offset 3112: seq 3106 第二次出现（第一次在 offset 3106）
+    重复例子：offset 3113: seq 3107 第二次出现（第一次在 offset 3107）
+    重复例子：offset 3114: seq 3108 第二次出现（第一次在 offset 3108）
+    重复例子：offset 3115: seq 3109 第二次出现（第一次在 offset 3109）
+    重复例子：offset 3116: seq 3110 第二次出现（第一次在 offset 3110）

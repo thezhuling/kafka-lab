@@ -1,0 +1,174 @@
+# E1.7 rehearsal, 2026-11-10. kafka-clients 4.2.1, broker 4.3.1. Directions only; counts vary run to run.
+# Order: B (3 rounds), D (rounds 2-3; round 1 was the same as d-* below in the transcript:
+#   off sent 12001 acked 11689 failed 312, disk 11719 distinct, missing 282;
+#   on  sent 11999 acked 11688 failed 311, disk 11722 distinct, missing 277), then E (3 rounds x 3 configs).
+# B: netem delay 400ms for 2s from t=5s, request.timeout.ms=300, 1000/s x 12s, 1 partition, ~385 B/record.
+# D: as B, window 3s, delivery.timeout.ms=1000.
+# E: 3 nodes, RF=3, kafka-3 stopped (ISR 1,2), min.insync.replicas flipped 3/2 every 150 ms (+API time,
+#    ~73 real flips; the "flips:" count below also counts AdminClient config-dump lines) for 14 s,
+#    2000/s x 20 s, linger.ms=0, request.timeout.ms=300.
+# Observed while designing, cause not checked:
+#  - single node, RF=1, topic min.insync.replicas=2: acks=all still acknowledged, no NOT_ENOUGH_REPLICAS.
+#  - flipping min.insync.replicas to 3 while requests are in flight: they hang until request.timeout.ms,
+#    then REQUEST_TIMED_OUT retries (duplicates with idempotence off), even with max.in.flight=1.
+# C (configs, both 4.2.1 and 3.6.2): acks=1 -> INFO "Idempotence will be disabled because acks is set to 1";
+#   acks=1 + enable.idempotence=true -> ConfigException "Must set acks to all"; retries=0 -> INFO disabled;
+#   max.in.flight=6 -> 4.2.1 ConfigException, 3.6.2 WARN "Idempotence will be disabled ... will become an error".
+
+### round 1 idem=false
+on 17:06:56.642 on-done 17:06:56.876 off 17:06:59.153 
+summary: sent=12001 acked=12001 failed=0 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: none
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-b-0: 12031 records on disk, 12001 distinct seq, duplicates 30, out of order 0, missing 0 of 12001
+  dup  offset 4513: seq 4507 第二次出现（第一次在 offset 4507）
+  dup  offset 4514: seq 4508 第二次出现（第一次在 offset 4508）
+  dup  offset 4515: seq 4509 第二次出现（第一次在 offset 4509）
+  dup  offset 4516: seq 4510 第二次出现（第一次在 offset 4510）
+  dup  offset 4517: seq 4511 第二次出现（第一次在 offset 4511）
+### round 1 idem=true
+on 17:07:13.831 on-done 17:07:14.011 off 17:07:16.533 
+summary: sent=12000 acked=12000 failed=0 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: none
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-b-0: 12000 records on disk, 12000 distinct seq, duplicates 0, out of order 0, missing 0 of 12000
+### round 2 idem=false
+on 17:07:30.876 on-done 17:07:31.136 off 17:07:33.378 
+summary: sent=12001 acked=12001 failed=0 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: none
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-b-0: 12032 records on disk, 12001 distinct seq, duplicates 31, out of order 0, missing 0 of 12001
+  dup  offset 4636: seq 4630 第二次出现（第一次在 offset 4630）
+  dup  offset 4637: seq 4631 第二次出现（第一次在 offset 4631）
+  dup  offset 4638: seq 4632 第二次出现（第一次在 offset 4632）
+  dup  offset 4639: seq 4633 第二次出现（第一次在 offset 4633）
+  dup  offset 4640: seq 4634 第二次出现（第一次在 offset 4634）
+### round 2 idem=true
+on 17:07:48.490 on-done 17:07:48.784 off 17:07:51.039 
+summary: sent=12000 acked=12000 failed=0 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: none
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-b-0: 12000 records on disk, 12000 distinct seq, duplicates 0, out of order 0, missing 0 of 12000
+### round 3 idem=false
+on 17:08:05.446 on-done 17:08:05.705 off 17:08:07.929 
+summary: sent=12001 acked=12001 failed=0 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: none
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-b-0: 12045 records on disk, 12001 distinct seq, duplicates 44, out of order 0, missing 0 of 12001
+  dup  offset 4714: seq 4701 第二次出现（第一次在 offset 4701）
+  dup  offset 4715: seq 4702 第二次出现（第一次在 offset 4702）
+  dup  offset 4716: seq 4703 第二次出现（第一次在 offset 4703）
+  dup  offset 4717: seq 4704 第二次出现（第一次在 offset 4704）
+  dup  offset 4718: seq 4705 第二次出现（第一次在 offset 4705）
+### round 3 idem=true
+on 17:08:22.549 on-done 17:08:22.806 off 17:08:25.041 
+summary: sent=11997 acked=11997 failed=0 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: none
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-b-0: 11997 records on disk, 11997 distinct seq, duplicates 0, out of order 0, missing 0 of 11997
+### round 2 idem=false
+on 17:13:42.608 on-done 17:13:42.855 off 17:13:46.183 
+summary: sent=12001 acked=11683 failed=318 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: {TimeoutException=318}
+  first TimeoutException: Expiring 6 record(s) for deep-idem-e-0:1001 ms has passed since batch creation
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-e-0: 11718 records on disk, 11718 distinct seq, duplicates 0, out of order 0, missing 283 of 12001
+### round 2 idem=true
+on 17:13:59.874 on-done 17:14:00.070 off 17:14:03.321 
+summary: sent=12001 acked=11688 failed=313 thrown=0 in 12.0 s; 4.6 MB uncompressed
+  errors: {TimeoutException=313}
+  first TimeoutException: Expiring 7 record(s) for deep-idem-e-0:1001 ms has passed since batch creation
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-e-0: 11718 records on disk, 11718 distinct seq, duplicates 0, out of order 0, missing 283 of 12001
+### round 3 idem=false
+on 17:14:16.936 on-done 17:14:17.891 off 17:14:21.885 
+summary: sent=12001 acked=11116 failed=885 thrown=0 in 12.1 s; 4.6 MB uncompressed
+  errors: {TimeoutException=885}
+  first TimeoutException: Expiring 14 record(s) for deep-idem-e-0:1001 ms has passed since batch creation
+WARN Sender: 15
+  15 REQUEST_TIMED_OUT
+check deep-idem-e-0: 11533 records on disk, 11359 distinct seq, duplicates 174, out of order 0, missing 642 of 12001
+  dup  offset 923: seq 883 第二次出现（第一次在 offset 883）
+  dup  offset 924: seq 884 第二次出现（第一次在 offset 884）
+  dup  offset 925: seq 885 第二次出现（第一次在 offset 885）
+  dup  offset 926: seq 886 第二次出现（第一次在 offset 886）
+  dup  offset 927: seq 887 第二次出现（第一次在 offset 887）
+### round 3 idem=true
+on 17:14:41.112 on-done 17:14:41.799 off 17:14:47.216 
+summary: sent=12001 acked=8886 failed=3115 thrown=0 in 12.1 s; 4.6 MB uncompressed
+  errors: {TimeoutException=3115}
+  first TimeoutException: Expiring 5 record(s) for deep-idem-e-0:1002 ms has passed since batch creation
+WARN Sender: 5
+   5 REQUEST_TIMED_OUT
+check deep-idem-e-0: 9248 records on disk, 9248 distinct seq, duplicates 0, out of order 0, missing 2753 of 12001
+### round 1 --enable.idempotence=false
+flips: 164 17:21:17.577 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+ 102 NOT_ENOUGH_REPLICAS
+  40 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40435 records on disk, 40001 distinct seq, duplicates 434, out of order 875, missing 0 of 40001
+### round 1 --enable.idempotence=false --max.in.flight.requests.per.connection=1
+flips: 164 17:22:11.327 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=39983 acked=39983 failed=0 thrown=0 in 20.2 s; 15.4 MB uncompressed
+  errors: none
+  38 NOT_ENOUGH_REPLICAS
+   9 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40172 records on disk, 39983 distinct seq, duplicates 189, out of order 0, missing 0 of 39983
+### round 1 --enable.idempotence=true
+flips: 159 17:23:05.883 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40000 acked=40000 failed=0 thrown=0 in 20.1 s; 15.4 MB uncompressed
+  errors: none
+  60 NOT_ENOUGH_REPLICAS
+  30 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40000 records on disk, 40000 distinct seq, duplicates 0, out of order 0, missing 0 of 40000
+### round 2 --enable.idempotence=false
+flips: 162 17:23:55.603 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+  77 NOT_ENOUGH_REPLICAS
+  55 REQUEST_TIMED_OUT
+check deep-idem-o-0: 41364 records on disk, 40001 distinct seq, duplicates 1363, out of order 289, missing 0 of 40001
+### round 2 --enable.idempotence=false --max.in.flight.requests.per.connection=1
+flips: 164 17:24:45.841 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+  49 NOT_ENOUGH_REPLICAS
+   9 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40071 records on disk, 40001 distinct seq, duplicates 70, out of order 0, missing 0 of 40001
+### round 2 --enable.idempotence=true
+flips: 164 17:25:37.991 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+  56 NOT_ENOUGH_REPLICAS
+  55 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40001 records on disk, 40001 distinct seq, duplicates 0, out of order 0, missing 0 of 40001
+### round 3 --enable.idempotence=false
+flips: 165 17:26:28.073 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+  87 NOT_ENOUGH_REPLICAS
+  45 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40306 records on disk, 40001 distinct seq, duplicates 305, out of order 533, missing 0 of 40001
+### round 3 --enable.idempotence=false --max.in.flight.requests.per.connection=1
+flips: 165 17:27:17.980 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+  35 NOT_ENOUGH_REPLICAS
+   8 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40064 records on disk, 40001 distinct seq, duplicates 63, out of order 0, missing 0 of 40001
+### round 3 --enable.idempotence=true
+flips: 165 17:28:07.973 [kafka-admin-client-thread | lab-flip] INFO AppInfoParser - App info kafka.admin.client for lab-flip unregistered
+summary: sent=40001 acked=40001 failed=0 thrown=0 in 20.0 s; 15.4 MB uncompressed
+  errors: none
+  27 NOT_ENOUGH_REPLICAS
+  40 REQUEST_TIMED_OUT
+check deep-idem-o-0: 40001 records on disk, 40001 distinct seq, duplicates 0, out of order 0, missing 0 of 40001

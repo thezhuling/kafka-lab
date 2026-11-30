@@ -1,0 +1,100 @@
+
+=== batch64MB: --batch.size=67108864 --max.block.ms=10000 ===
+  02:02:50 +200ms on broker egress
+  02:03:10 latency removed
+  elapsed  sent/2s  send()max  pool-wait  waiting  avail     queue-time  batch       ack-p99
+      6s     6796       5.2      0.000        0   64.0 MB      50.9 ms       335 KB       61 ms
+      8s     5701       1.2      0.000        1    0.0 MB      50.8 ms       323 KB       61 ms
+     10s        0       0.0      0.000        1    0.0 MB      50.7 ms       323 KB        0 ms
+     12s        0       0.0      0.000        1    0.0 MB       0.0 ms         0 KB        0 ms
+     14s    15138    4394.9      1.118        1    0.0 MB      58.0 ms     27965 KB     4495 ms
+     16s    13161    2345.7      1.715        0    0.0 MB      58.0 ms     27965 KB     6848 ms
+     18s     6802       2.0      0.587        0    0.0 MB       0.0 ms         0 KB        0 ms
+     20s     6800       1.6      0.000        0    0.0 MB       0.0 ms         0 KB        0 ms
+     22s     6815       1.3      0.000        0    0.0 MB       0.0 ms         0 KB        0 ms
+     24s     1888       0.2      0.000        1    0.0 MB       0.0 ms         0 KB        0 ms
+     26s        0       0.0      0.000        1    0.0 MB       0.0 ms         0 KB        0 ms
+     28s        0       0.0      0.000        1    0.0 MB       0.0 ms         0 KB        0 ms
+     30s    25298    5796.2      1.493        0    0.0 MB    1175.9 ms      8634 KB    16777 ms
+     32s     6806       3.6      1.636        0   64.0 MB     332.0 ms      2400 KB       57 ms
+     34s     6801       1.5      0.000        0   64.0 MB      50.8 ms      1509 KB       61 ms
+     36s     6797       4.1      0.000        0   64.0 MB      50.9 ms       322 KB       61 ms
+  summary: sent=136002 acked=136002 failed=0 thrown=0 in 40.0 s; 255.7 MB uncompressed
+    send() call: max 5796.2 ms, 9 call(s) blocked > 5 ms
+    send→ack latency: mean 5014.1, p50 1179.6, p99 16777.2, max 20676.1 ms
+    errors: none
+
+=== batch256KB: --batch.size=262144 --max.block.ms=10000 ===
+  02:03:33 +200ms on broker egress
+  02:03:53 latency removed
+  elapsed  sent/2s  send()max  pool-wait  waiting  avail     queue-time  batch       ack-p99
+      6s     6787       4.6      0.000        0  127.8 MB      21.1 ms       137 KB       49 ms
+      8s     6815       4.3      0.000        0  124.5 MB      21.2 ms       134 KB       53 ms
+     10s     6785       0.8      0.000        0  112.3 MB      20.8 ms       132 KB        0 ms
+     12s     6806       5.2      0.000        0  100.5 MB    2592.0 ms       255 KB     3061 ms
+     14s     6809       5.5      0.000        0   88.8 MB    3736.1 ms       255 KB     5439 ms
+     16s     6798       5.9      0.000        0   77.3 MB    5871.5 ms       255 KB     8176 ms
+     18s     6803       5.2      0.000        0   65.5 MB    6862.8 ms       255 KB     9136 ms
+     20s     6802       2.0      0.000        0   53.3 MB   11805.5 ms       255 KB        0 ms
+     22s     6796       6.2      0.000        0   41.8 MB   11805.5 ms       255 KB    12272 ms
+     24s     6802       2.2      0.000        0   30.5 MB       0.0 ms         0 KB    15334 ms
+     26s     6800       6.1      0.000        0   18.3 MB   15357.5 ms       255 KB        0 ms
+     28s     6796       2.5      0.000        0    7.0 MB   16419.5 ms       255 KB    18229 ms
+     30s     6806      13.5      0.000        0  127.8 MB    9261.6 ms       249 KB    20263 ms
+     32s     6787       4.2      0.000        0  127.8 MB    7836.3 ms       232 KB       49 ms
+     34s     6795       1.7      0.000        0  127.8 MB    6816.0 ms       219 KB       49 ms
+     36s     6816       4.9      0.000        0  127.8 MB      21.4 ms       135 KB       49 ms
+  summary: sent=136002 acked=136002 failed=0 thrown=0 in 40.0 s; 255.7 MB uncompressed
+    send() call: max 153.8 ms, 9 call(s) blocked > 5 ms
+    send→ack latency: mean 5445.5, p50 1703.9, p99 20263.1, max 20263.1 ms
+    errors: none
+
+=== batch256KB-sndbuf4MB: --batch.size=262144 --max.block.ms=10000 --send.buffer.bytes=4194304 ===
+  02:04:16 +200ms on broker egress
+  02:04:36 latency removed
+  elapsed  sent/2s  send()max  pool-wait  waiting  avail     queue-time  batch       ack-p99
+      6s     6799       3.2      0.000        0  127.8 MB      20.8 ms       135 KB       49 ms
+      8s     6809       4.0      0.000        0  126.3 MB      21.4 ms       136 KB       49 ms
+     10s     6799       0.9      0.000        0  113.5 MB      21.7 ms       138 KB        0 ms
+     12s     6796       8.1      0.000        0  101.8 MB      90.9 ms       143 KB     3059 ms
+     14s     6806       2.3      0.000        0   90.0 MB    3296.3 ms       255 KB     5434 ms
+     16s     6790       5.0      0.000        0   78.0 MB    5686.3 ms       255 KB     7007 ms
+     18s     6811       4.3      0.000        0   66.8 MB    6698.0 ms       255 KB     9142 ms
+     20s     6786       4.9      0.000        0   54.5 MB    7709.8 ms       255 KB        0 ms
+     22s     6799       5.2      0.000        0   43.3 MB   11753.5 ms       255 KB    11956 ms
+     24s     6802       4.4      0.000        0   31.8 MB   12712.5 ms       255 KB    15336 ms
+     26s     6811       0.9      0.000        0   19.5 MB   13671.5 ms       255 KB        0 ms
+     28s     6804       4.8      0.000        0    8.3 MB   17265.0 ms       255 KB    18432 ms
+     30s     6797       6.3      0.000        0  127.3 MB    9093.5 ms       247 KB    20278 ms
+     32s     6791       3.2      0.000        0  127.8 MB    7772.3 ms       231 KB       45 ms
+     34s     6810       1.7      0.000        0  127.8 MB    5036.2 ms       212 KB       49 ms
+     36s     6793       2.2      0.000        0  127.3 MB      21.2 ms       134 KB       53 ms
+  summary: sent=135999 acked=135999 failed=0 thrown=0 in 40.1 s; 255.7 MB uncompressed
+    send() call: max 164.3 ms, 6 call(s) blocked > 5 ms
+    send→ack latency: mean 5427.8, p50 1572.9, p99 20277.9, max 20277.9 ms
+    errors: none
+
+=== batch64MB-maxblock100ms: --batch.size=67108864 --max.block.ms=100 ===
+  02:04:58 +200ms on broker egress
+  02:05:18 latency removed
+  elapsed  sent/2s  send()max  pool-wait  waiting  avail     queue-time  batch       ack-p99
+      6s     6800       3.2      0.000        0   64.0 MB      51.5 ms       345 KB       74 ms
+      8s     5445     110.1      0.156        1    0.0 MB      51.2 ms       328 KB       61 ms
+     10s       20     108.0      0.593        1    0.0 MB      51.0 ms       326 KB        0 ms
+     12s      495     106.5      1.019        0    0.0 MB       0.0 ms         0 KB     4485 ms
+     14s    14603     107.3      0.984        1    0.0 MB      58.0 ms     27818 KB        0 ms
+     16s    13434     105.3      0.606        0    0.0 MB      58.0 ms     27818 KB     6842 ms
+     18s     6803       2.1      0.399        0    0.0 MB       0.0 ms         0 KB        0 ms
+     20s     6829       1.6      0.000        0    0.0 MB       0.0 ms         0 KB        0 ms
+     22s     6774      10.9      0.000        0    0.0 MB       0.0 ms         0 KB        0 ms
+     24s     1650     107.0      0.362        1    0.0 MB       0.0 ms         0 KB        0 ms
+     26s       19     105.8      0.997        1    0.0 MB       0.0 ms         0 KB        0 ms
+     28s       20     114.6      1.013        1    0.0 MB       0.0 ms         0 KB        0 ms
+     30s    24005     105.2      0.826        1    0.0 MB    4974.3 ms     36615 KB    16484 ms
+     32s     8296     105.3      0.480        0   64.0 MB     439.6 ms      3286 KB      952 ms
+     34s     6802       4.3      0.153        0    0.0 MB     246.3 ms      1812 KB       90 ms
+     36s     6807       7.0      0.000        0   64.0 MB      51.7 ms       328 KB       61 ms
+  summary: sent=136002 acked=113376 failed=22626 thrown=0 in 40.0 s; 255.7 MB uncompressed
+    send() call: max 114.6 ms, 145 call(s) blocked > 5 ms
+    send→ack latency: mean 5893.5, p50 65.5, p99 16483.8, max 16483.8 ms
+    errors: {BufferExhaustedException=127, TimeoutException=1, UnknownServerException=22498}

@@ -1,0 +1,14 @@
+开始：e-off1（--enable.idempotence=false --max.in.flight.requests.per.connection=1）
+  Leader: 1	Replicas: 1,2,3	Isr: 1,2
+  min.insync.replicas 在 3 和 2 之间切了 75 次
+发送 40001 条，确认 40001，回调里失败 0，耗时 20.0 秒
+重试 WARN（WARN Sender … Error: XXX），按错误码数：
+    41 NOT_ENOUGH_REPLICAS
+     6 REQUEST_TIMED_OUT
+读回来核对（bin/lab check）：
+  磁盘上 40059 条，不同编号 40001 个；重复 58，乱序 0，缺 0（应有 40001）
+    重复例子：offset 6378: seq 6372 第二次出现（第一次在 offset 6372）
+    重复例子：offset 6379: seq 6373 第二次出现（第一次在 offset 6373）
+    重复例子：offset 6380: seq 6374 第二次出现（第一次在 offset 6374）
+    重复例子：offset 6381: seq 6375 第二次出现（第一次在 offset 6375）
+    重复例子：offset 6382: seq 6376 第二次出现（第一次在 offset 6376）

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>lab</groupId>
+    <artifactId>kafka-lab</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>kafka-lab</name>
+    <description>Plain kafka-clients experiments: no Spring, every knob visible.</description>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Main line: the client Spring Boot 4.1.1 manages (spring-kafka 4.1.1 -> kafka-clients 4.2.1).
+             -P prod-fidelity swaps in the older client, 3.6.2. -->
+        <kafka.version>4.2.1</kafka.version>
+        <slf4j.version>2.0.17</slf4j.version>
+        <!-- Each profile builds into its own directory so bin/lab can keep both on disk. -->
+        <lab.build.dir>${project.basedir}/target</lab.build.dir>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>${kafka.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <profile>
+            <id>prod-fidelity</id>
+            <properties>
+                <kafka.version>3.6.2</kafka.version>
+                <lab.build.dir>${project.basedir}/target-prod-fidelity</lab.build.dir>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <directory>${lab.build.dir}</directory>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+            </plugin>
+            <plugin>
+                <!-- bin/lab runs java -cp classes:<this file> — sub-second start, no fat jar. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>classpath</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>build-classpath</goal>
+                        </goals>
+                        <configuration>
+                            <outputFile>${project.build.directory}/classpath.txt</outputFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

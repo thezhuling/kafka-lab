@@ -1,0 +1,148 @@
+topic=deep-bufferpool mode=async key=none rate=3400.0/s duration=40s payload≈1880 B (pool 4096) overrides={metrics.sample.window.ms=2000, batch.size=67108864, max.block.ms=10000, buffer.memory=134217728, linger.ms=50}
+23:54:49.398 [main] INFO AbstractConfig - ProducerConfig values: 
+	acks = -1
+	batch.size = 67108864
+	bootstrap.servers = [127.0.0.1:9092]
+	buffer.memory = 134217728
+	client.dns.lookup = use_all_dns_ips
+	client.id = lab-producer
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+	linger.ms = 50
+	max.block.ms = 10000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 2000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+
+23:54:49.579 [main] INFO AppInfoParser - Kafka version: 4.2.1
+23:54:49.579 [main] INFO AppInfoParser - Kafka commitId: 92f61c44867f39dc
+23:54:49.579 [main] INFO AppInfoParser - Kafka startTimeMs: 1793807689578
+23:54:51     2s sent=6815    (+6815) acked=6715     failed=0 thrown=0 | send() max 221.8 ms | ack p50 41.0 p99 147.5 ms | queue-time 51.2 ms, batch 384611 B, rec/req 203.5, compr 1.000 | pool wait 0.010, waiting 0.000, avail 64.0 MB
+23:54:53     4s sent=13552   (+6737) acked=13185    failed=0 thrown=0 | send() max 0.8 ms | ack p50 32.8 p99 61.4 ms | queue-time 51.1 ms, batch 355761 B, rec/req 188.2, compr 1.000 | pool wait 0.010, waiting 1.000, avail 0.0 MB
+23:54:55     6s sent=20405   (+6853) acked=13552    failed=0 thrown=0 | send() max 571.7 ms | ack p50 1179.6 p99 1225.3 ms | queue-time 51.1 ms, batch 405714 B, rec/req 214.6, compr 1.000 | pool wait 0.325, waiting 0.000, avail 0.0 MB
+23:54:57     8s sent=27202   (+6797) acked=13552    failed=0 thrown=0 | send() max 7.7 ms | ack p50 0.0 p99 0.0 ms | queue-time 50.0 ms, batch 4002313 B, rec/req 2116.0, compr 1.000 | pool wait 0.325, waiting 0.000, avail 0.0 MB
+23:54:59    10s sent=27750   (+548) acked=13552    failed=0 thrown=0 | send() max 0.2 ms | ack p50 0.0 p99 0.0 ms | queue-time 3001.0 ms, batch 22853060 B, rec/req 12082.0, compr 1.000 | pool wait 0.000, waiting 1.000, avail 0.0 MB
+23:55:01    12s sent=40809   (+13059) acked=15668    failed=0 thrown=0 | send() max 3061.1 ms | ack p50 6815.7 p99 6815.7 ms | queue-time 3001.0 ms, batch 22853060 B, rec/req 12082.0, compr 1.000 | pool wait 0.766, waiting 0.000, avail 0.0 MB
+23:55:03    14s sent=47617   (+6808) acked=15668    failed=0 thrown=0 | send() max 2.6 ms | ack p50 0.0 p99 0.0 ms | queue-time 0.0 ms, batch 0 B, rec/req 0.0, compr 0.000 | pool wait 0.765, waiting 0.000, avail 0.0 MB
+23:55:05    16s sent=54418   (+6801) acked=15668    failed=0 thrown=0 | send() max 3.3 ms | ack p50 0.0 p99 0.0 ms | queue-time 0.0 ms, batch 0 B, rec/req 0.0, compr 0.000 | pool wait 0.000, waiting 0.000, avail 0.0 MB
+23:55:07    18s sent=61211   (+6793) acked=15668    failed=0 thrown=0 | send() max 1.5 ms | ack p50 0.0 p99 0.0 ms | queue-time 0.0 ms, batch 0 B, rec/req 0.0, compr 0.000 | pool wait 0.000, waiting 0.000, avail 0.0 MB
+23:55:09    20s sent=63216   (+2005) acked=15668    failed=0 thrown=0 | send() max 0.5 ms | ack p50 0.0 p99 0.0 ms | queue-time 0.0 ms, batch 0 B, rec/req 0.0, compr 0.000 | pool wait 0.000, waiting 1.000, avail 0.0 MB
+23:55:11    22s sent=63216   (+0) acked=15668    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 0.0 ms, batch 0 B, rec/req 0.0, compr 0.000 | pool wait 0.000, waiting 1.000, avail 0.0 MB
+23:55:13    24s sent=63216   (+0) acked=15668    failed=0 thrown=0 | send() max 0.0 ms | ack p50 0.0 p99 0.0 ms | queue-time 0.0 ms, batch 0 B, rec/req 0.0, compr 0.000 | pool wait 0.000, waiting 1.000, avail 0.0 MB
+23:55:15    26s sent=87725   (+24509) acked=27750    failed=0 thrown=0 | send() max 6356.4 ms | ack p50 18874.4 p99 20336.5 ms | queue-time 7162.0 ms, batch 56737203 B, rec/req 29987.5, compr 1.000 | pool wait 1.590, waiting 1.000, avail 0.0 MB
+23:55:17    28s sent=95211   (+7486) acked=95100    failed=0 thrown=0 | send() max 655.6 ms | ack p50 8388.6 p99 15728.6 ms | queue-time 745.2 ms, batch 6067556 B, rec/req 3207.1, compr 1.000 | pool wait 2.355, waiting 0.000, avail 64.0 MB
+23:55:19    30s sent=102015  (+6804) acked=101988   failed=0 thrown=0 | send() max 7.7 ms | ack p50 36.9 p99 65.5 ms | queue-time 57.3 ms, batch 464904 B, rec/req 245.9, compr 1.000 | pool wait 1.422, waiting 0.000, avail 64.0 MB
+23:55:21    32s sent=108862  (+6847) acked=108509   failed=0 thrown=0 | send() max 2.2 ms | ack p50 36.9 p99 73.7 ms | queue-time 55.0 ms, batch 412635 B, rec/req 218.3, compr 1.000 | pool wait 0.000, waiting 0.000, avail 0.0 MB
+23:55:23    34s sent=115611  (+6749) acked=115441   failed=0 thrown=0 | send() max 11.0 ms | ack p50 36.9 p99 98.3 ms | queue-time 51.3 ms, batch 334437 B, rec/req 176.9, compr 1.000 | pool wait 0.003, waiting 0.000, avail 64.0 MB
+23:55:25    36s sent=122412  (+6801) acked=122225   failed=0 thrown=0 | send() max 5.9 ms | ack p50 36.9 p99 65.5 ms | queue-time 51.1 ms, batch 332595 B, rec/req 176.0, compr 1.000 | pool wait 0.003, waiting 0.000, avail 0.0 MB
+23:55:27    38s sent=129208  (+6796) acked=129089   failed=0 thrown=0 | send() max 6.9 ms | ack p50 32.8 p99 61.4 ms | queue-time 51.1 ms, batch 331919 B, rec/req 175.6, compr 1.000 | pool wait 0.000, waiting 0.000, avail 64.0 MB
+23:55:29    40s sent=135992  (+6784) acked=135813   failed=0 thrown=0 | send() max 6.4 ms | ack p50 36.9 p99 65.5 ms | queue-time 51.3 ms, batch 332468 B, rec/req 175.9, compr 1.000 | pool wait 0.000, waiting 0.000, avail 0.0 MB
+23:55:29    40s sent=135992  (+0) acked=135992   failed=0 thrown=0 | send() max 0.0 ms | ack p50 57.3 p99 81.6 ms | queue-time 51.0 ms, batch 329168 B, rec/req 174.2, compr 1.000 | pool wait 0.000, waiting 0.000, avail 128.0 MB
+23:55:29.623 [main] INFO AppInfoParser - App info kafka.producer for lab-producer unregistered
+
+summary: sent=135992 acked=135992 failed=0 thrown=0 in 40.0 s; 255.7 MB uncompressed
+  send() call: max 6356.4 ms, 18 call(s) blocked > 5 ms
+  send→ack latency: mean 5430.2, p50 2097.2, p99 20336.5, max 20336.5 ms
+  errors: none
+  partition runs: 4 runs; records/run mean 33998.0 (complete runs 35590.0), median 35592, max 63216; ≈ 65347.3 KB/run (complete runs)
+  records per partition: {3=35588, 5=1596, 8=63216, 9=35592}

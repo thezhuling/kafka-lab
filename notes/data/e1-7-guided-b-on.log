@@ -1,0 +1,8 @@
+开始：b-on（--enable.idempotence=true）
+  23:09:49.191 开始：broker 回包加 400 ms
+  23:09:51.567 结束：恢复正常
+发送 12001 条，确认 12001，回调里失败 0，耗时 12.0 秒
+重试 WARN（WARN Sender … Error: XXX），按错误码数：
+     5 REQUEST_TIMED_OUT
+读回来核对（bin/lab check）：
+  磁盘上 12001 条，不同编号 12001 个；重复 0，乱序 0，缺 0（应有 12001）

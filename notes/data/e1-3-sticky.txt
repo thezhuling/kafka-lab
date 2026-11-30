@@ -1,0 +1,18 @@
+
+=== 6 MB/s (3400 x 1.8 KB/s), linger.ms=50 — a busy single instance ===
+  batch.size=16KB  record 1.8KB       6825 runs; records/run mean 10.0 (complete runs 10.0), median 9, max 57; ≈ 18.3 KB/run (complete runs)  
+      per partition: {0=5645, 1=5416, 2=5566, 3=5826, 4=6195, 5=5757, 6=5784, 7=5479, 8=5699, 9=5699, 10=5403, 11=5532} 
+  batch.size=256KB record 1.8KB       455 runs; records/run mean 149.5 (complete runs 149.3), median 140, max 425; ≈ 274.1 KB/run (complete runs)  
+      per partition: {0=5338, 1=5745, 2=6054, 3=4913, 4=4903, 5=7408, 6=4335, 7=6735, 8=6971, 9=3767, 10=6568, 11=5264} 
+  batch.size=256KB record 18KB (same B/s)  398 runs; records/run mean 17.1 (complete runs 17.1), median 15, max 71; ≈ 299.6 KB/run (complete runs)  
+      per partition: {0=607, 1=405, 2=655, 3=464, 4=519, 5=1009, 6=511, 7=624, 8=569, 9=518, 10=404, 11=516} 
+  batch.size=1MB   record 1.8KB       94 runs; records/run mean 723.4 (complete runs 729.3), median 702, max 1434; ≈ 1339.1 KB/run (complete runs)  
+      per partition: {0=4126, 1=6799, 2=7032, 3=7477, 4=7799, 5=5490, 6=2810, 7=4836, 8=5459, 9=5684, 10=6300, 11=4189} 
+  batch.size=64MB  record 1.8KB       7 runs; records/run mean 36428.9 (complete runs 42705.2), median 35578, max 71218; ≈ 78411.7 KB/run (complete runs)  
+      per partition: {0=35526, 2=5898, 4=71266, 5=35516, 7=35578, 10=71218} 
+
+=== unthrottled: appends outpace drains ===
+  batch.size=16KB  rate=max           17869 runs; records/run mean 17.8 (complete runs 17.8), median 16, max 80; ≈ 32.6 KB/run (complete runs)  
+      per partition: {0=26400, 1=26416, 2=26416, 3=26448, 4=26448, 5=26448, 6=26432, 7=26425, 8=26432, 9=26464, 10=26464, 11=26432} 
+  batch.size=256KB rate=max           1200 runs; records/run mean 299.9 (complete runs 300.0), median 276, max 1104; ≈ 550.9 KB/run (complete runs)  
+      per partition: {0=30084, 1=30360, 2=29808, 3=30084, 4=30084, 5=30084, 6=29395, 7=30084, 8=30084, 9=29451, 10=29953, 11=30360} 

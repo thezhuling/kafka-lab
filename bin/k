@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Run one of Kafka's own command-line tools inside the local broker container.
+#
+#   bin/k kafka-topics --list
+#   bin/k kafka-topics --create --topic hello --partitions 3
+#   bin/k kafka-console-producer --topic hello
+#   bin/k kafka-console-consumer --topic hello --from-beginning
+#
+# The ".sh" is optional, and --bootstrap-server (which broker to connect to) is added for you.
+# The full command is printed first, so you see what really runs.
+set -euo pipefail
+
+if [ $# -lt 1 ]; then
+  echo "usage: bin/k <tool> [args...]     e.g. bin/k kafka-topics --list" >&2
+  exit 2
+fi
+
+# Single node or the three-node cluster, whichever is running. In the cluster any running node
+# will do, so stopping or pausing one node in an experiment does not break this script.
+RUNNING="$(docker ps --filter status=running --format '{{.Names}}')"
+CONTAINER=bootcamp-kafka
+BOOTSTRAP=kafka:19092
+for n in 1 2 3; do
+  if grep -qx "bootcamp-kafka-${n}" <<< "${RUNNING}"; then
+    CONTAINER="bootcamp-kafka-${n}"
+    BOOTSTRAP="kafka-${n}:19092"
+    break
+  fi
+done
+
+TOOL="${1%.sh}.sh"
+shift
+
+# Tools that read files instead of talking to a broker get no --bootstrap-server.
+case "${TOOL}" in
+  kafka-dump-log.sh | kafka-storage.sh) ADD_BOOTSTRAP=no ;;
+  *) ADD_BOOTSTRAP=yes ;;
+esac
+for arg in "$@"; do
+  [ "${arg}" = "--bootstrap-server" ] && ADD_BOOTSTRAP=no
+done
+
+if [ "${ADD_BOOTSTRAP}" = yes ]; then
+  set -- --bootstrap-server "${BOOTSTRAP}" "$@"
+fi
+
+echo "+ /opt/kafka/bin/${TOOL} $*" >&2
+
+# -t only when typing at a terminal (gives the console producer its ">" prompt);
+# plain -i when input is piped in.
+if [ -t 0 ]; then
+  TTY_FLAGS=-it
+else
+  TTY_FLAGS=-i
+fi
+# The container's KAFKA_HEAP_OPTS is the broker's heap; give the tool a small one of its own.
+exec docker exec "${TTY_FLAGS}" -e KAFKA_HEAP_OPTS=-Xmx128m "${CONTAINER}" "/opt/kafka/bin/${TOOL}" "$@"

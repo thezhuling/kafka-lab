@@ -1,0 +1,35 @@
+
+=== topic end offsets ===
+  lab-basics:0:5
+  lab-basics:1:305
+  lab-basics:2:10
+
+=== consume 50 records as group lab-e04-013040; the console consumer commits when it exits ===
+
+=== describe: CURRENT-OFFSET (committed) / LOG-END-OFFSET / LAG ===
+  GROUP      TOPIC      PARTITION CURRENT-OFFSET  LOG-END-OFFSET LAG
+  lab-e04-013040 lab-basics 0         0               5              5
+  lab-e04-013040 lab-basics 1         50              305            255
+  lab-e04-013040 lab-basics 2         0               10             10
+  -> consumed 50, but how much was committed?
+
+=== reset to earliest: --dry-run shows, --execute does (group must have no active members) ===
+  
+  GROUP           TOPIC           PARTITION  NEW-OFFSET
+  lab-e04-013040  lab-basics      1          0
+  lab-e04-013040  lab-basics      2          0
+  lab-e04-013040  lab-basics      0          0
+  GROUP      TOPIC      PARTITION CURRENT-OFFSET  LOG-END-OFFSET LAG
+  lab-e04-013040 lab-basics 0         0               5              5
+  lab-e04-013040 lab-basics 1         0               305            305
+  lab-e04-013040 lab-basics 2         0               10             10
+
+=== the commits themselves are records in __consumer_offsets (key = group, topic, partition) ===
+Topic: __consumer_offsets	TopicId: PBaj3aYxRw2Mm94Y0mYpcg	PartitionCount: 50	ReplicationFactor: 1	Configs: compression.type=producer,min.insync.replicas=1,cleanup.policy=compact,segment.bytes=10485760
+  {"key":{"type":1,"data":{"group":"lab-e04-013040","topic":"lab-basics","partition":1}},"value":{"version":4,"data":{"offset":50,"leaderEpoch":-1,"metadata":"","commitTimestamp":1791567042416,"topicId":"dXDmtEfcTFW2IKo8GSqrAw"}}}
+  {"key":{"type":1,"data":{"group":"lab-e04-013040","topic":"lab-basics","partition":2}},"value":{"version":4,"data":{"offset":0,"leaderEpoch":-1,"metadata":"","commitTimestamp":1791567042416,"topicId":"dXDmtEfcTFW2IKo8GSqrAw"}}}
+  {"key":{"type":1,"data":{"group":"lab-e04-013040","topic":"lab-basics","partition":0}},"value":{"version":4,"data":{"offset":0,"leaderEpoch":-1,"metadata":"","commitTimestamp":1791567042416,"topicId":"dXDmtEfcTFW2IKo8GSqrAw"}}}
+  {"key":{"type":1,"data":{"group":"lab-e04-013040","topic":"lab-basics","partition":1}},"value":{"version":4,"data":{"offset":0,"leaderEpoch":-1,"metadata":"","commitTimestamp":1791567046815,"topicId":"dXDmtEfcTFW2IKo8GSqrAw"}}}
+  {"key":{"type":1,"data":{"group":"lab-e04-013040","topic":"lab-basics","partition":2}},"value":{"version":4,"data":{"offset":0,"leaderEpoch":-1,"metadata":"","commitTimestamp":1791567046815,"topicId":"dXDmtEfcTFW2IKo8GSqrAw"}}}
+  {"key":{"type":1,"data":{"group":"lab-e04-013040","topic":"lab-basics","partition":0}},"value":{"version":4,"data":{"offset":0,"leaderEpoch":-1,"metadata":"","commitTimestamp":1791567046815,"topicId":"dXDmtEfcTFW2IKo8GSqrAw"}}}
+  (one commit record per partition per commit; compaction keeps only the latest per key)
