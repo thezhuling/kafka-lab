@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E2.1 + E2.2 + E2.3: a spring-kafka rebalance storm at 1/10 time scale.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   single node only:
 #   experiments/guided/e2-1-poll-storm.sh a-70 | a-80
@@ -35,7 +35,7 @@
 #            close to the classic 45 s / 3 s used here). b-sleep5's start gate still holds everyone back
 #            until the same instant, but there is no generation to check.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e2-1-poll-storm}"
+OUT="${OUT:-${LAB}/runs/e2-1-poll-storm}"
 mkdir -p "${OUT}"
 
 if [ "${KAFKA_CONTAINER}" != bootcamp-kafka ]; then

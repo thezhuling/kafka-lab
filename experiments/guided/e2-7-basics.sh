@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Guided version of E2.7 basics: what changes when a consumer uses group.protocol=consumer (KIP-848).
 # Output goes to
-# target/guided/e2-7-basics/ (one file per step) and a summary on stdout.
+# runs/e2-7-basics/ (one file per step) and a summary on stdout.
 #
 #   single node only:  experiments/guided/e2-7-basics.sh | clean
 #
@@ -16,7 +16,7 @@
 #   5. the broker log during the run: anything about the classic protocol (KIP-1274 deprecation)?
 . "$(dirname "$0")/../lib.sh"
 set +e  # a step that fails (a refused config, no matching log line) is a result, not a reason to stop
-OUT="${OUT:-${LAB}/target/guided/e2-7-basics}"
+OUT="${OUT:-${LAB}/runs/e2-7-basics}"
 mkdir -p "${OUT}"
 TOPIC=deep-848-basics
 G_CLASSIC=deep-848-basics-classic

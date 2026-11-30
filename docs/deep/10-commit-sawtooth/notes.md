@@ -188,7 +188,7 @@
 
 - 程序：`src/main/java/lab/LabConsumer.java`（`--commit=tick:<ms>|auto`、`--quiet`、`--pos-ms`、`start-pos` / `pos` / `commit tick` 日志）、`GroupProbe.java`（`--csv`，每个样本都写）。
 - 脚本：`experiments/guided/e2-5-commit-sawtooth.sh <运行>|all|clean`，3 轮预演 `e2-5-rehearse.sh`，报告 `e2-5-report.py`（连续下降算一次提交；探针看到的提交间隔；C 组的重放、拿回分区、追平时间、杀前杀后已提交位点什么时候动）。
-- 3 轮报告：`notes/data/e2-5-guided-rehearsal-r{1,2,3}.txt`（11-25 用修过的报告重生成）；结论 `notes/stage-2.md` 的 E2.5 节。原始日志没提交，未纳入仓库；重生成报告：`python3 experiments/guided/e2-5-report.py <日志目录> <运行>`。
+- 3 轮报告：`notes/data/e2-5-guided-rehearsal-r{1,2,3}.txt`（11-25 用修过的报告重生成）；结论 `notes/stage-2.md` 的 E2.5 节。原始日志没提交，在 `runs/e2-5-r{1,2,3}/`（不在 git 里）；重生成报告：`python3 experiments/guided/e2-5-report.py <日志目录> <运行>`。
 - 重跑：单节点下 `caffeinate -is experiments/guided/e2-5-rehearse.sh`（串行 3 轮约 45 分钟）；单跑用运行名；完了跑 `clean`。后台长跑要脱离会话（python `subprocess.Popen(..., start_new_session=True)` + nohup）。
 
 ## 附：追问（2026-11-29）

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Guided version of E1.6: records bigger than batch.size, and records bigger than the size limits.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   experiments/guided/e1-6-large-records.sh small | packed | alone | alone-slow | too-big | client-raised | both-raised | zstd-default | zstd | clean
 #
 # Every run gets its own one-partition topic deep-large-<run>, recreated each time, so the batches
 # kafka-dump-log prints belong to that run only. Compression stays at the default (none) except in zstd-default and zstd.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e1-6-large-records}"
+OUT="${OUT:-${LAB}/runs/e1-6-large-records}"
 mkdir -p "${OUT}"
 
 fresh_topic() {

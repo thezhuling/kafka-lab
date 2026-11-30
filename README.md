@@ -22,7 +22,7 @@ what each experiment actually showed. The notes are in Chinese; scripts and code
 | `bin/learn`, `learn/` | single-file Java programs for the beginner lessons, run without a build step: `bin/learn MyProducer 5`, `bin/learn MyConsumer` (lesson 5, topic `java-demo`), `bin/learn SyncProducer 5 1000` (lesson 6, topic `sync-demo`), `bin/learn AcksProducer replicas all 6` (lesson 7, three-node cluster), `bin/learn SlowConsumer 1500 10` and `bin/learn SilentProducer [callback]` (lesson 8, topics `slow-demo`, `silent-demo`) |
 | `src/main/java/lab/` | `LabProducer` (fixed-rate producer), `MetricsDumper` (client metrics → console + CSV), `SendAccounting` (thrown / failed / acked, send() block time), `PartitionLog` (which partition each record went to), `TopicSetup` (Admin API) |
 | `experiments/` | one script per experiment, `e<stage>-<n>-<name>.sh`; `lib.sh` holds the helpers |
-| `experiments/guided/` | the same experiments split into single runs, for working through them step by step; logs go to `target/guided/` |
+| `experiments/guided/` | the same experiments split into single runs, for working through them step by step; logs go to `runs/` |
 | `docs/` | lessons, deep-dive handouts, exams, glossary and summary (Chinese); start at [`docs/README.md`](docs/README.md) |
 | `notes/stage-<n>.md` | what each experiment showed, in the hypothesis / setup / observation / conclusion form |
 | `notes/data/` | raw output of the runs the notes quote |

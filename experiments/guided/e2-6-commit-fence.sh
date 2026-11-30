@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Guided version of E2.6: why CommitFailedException is not retried. A member that lost its partition
 # commits late (refused?), then "just retries" after rejoining: does that move the new owner's bookmark?
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   single node only:
 #   experiments/guided/e2-6-commit-fence.sh f-classic | r-classic | f-848 | r-848 | all | clean
@@ -22,7 +22,7 @@
 #   classic: session.timeout 6 s, heartbeat 2 s. 848 (group.protocol=consumer): the broker's 45 s / 5 s
 #   (a group cannot go below group.consumer.min.session.timeout.ms), so A takes over ~45 s after the kill.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e2-6-commit-fence}"
+OUT="${OUT:-${LAB}/runs/e2-6-commit-fence}"
 mkdir -p "${OUT}"
 
 if [ "${KAFKA_CONTAINER}" != bootcamp-kafka ]; then

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E1.5: what acks=0/1/all cost, and what one slow follower does to each.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   3-node cluster only:
 #   experiments/guided/e1-5-acks.sh a-0 | a-1 | a-all
@@ -17,7 +17,7 @@
 #   d   the same with 30 ms.
 # The producer talks only to the leader kafka-1, which is not slowed.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e1-5-acks}"
+OUT="${OUT:-${LAB}/runs/e1-5-acks}"
 mkdir -p "${OUT}"
 
 if [ "${KAFKA_CONTAINER}" != bootcamp-kafka-1 ]; then

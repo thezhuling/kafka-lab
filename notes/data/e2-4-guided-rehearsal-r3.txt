@@ -570,7 +570,7 @@ EVENT t=188.8 END
   批量提交失败 8 次：Counter({'FAIL CommitFailedException': 8})
   已提交/末尾：开头 [p0:-/2026,p1:-/1949,p2:-/1983,p3:-/2059,p4:-/2056,p5:-/1932]  →  结尾 [p0:-/2499,p1:-/2365,p2:-/2452,p3:-/2521,p4:-/2510,p5:-/2382]
 # Guided version of E2.4: assignor and static membership during a rolling restart, at 1/10 time scale.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   single node only:
 #   experiments/guided/e2-4-rolling-restart.sh d-range | d-coop | s-range

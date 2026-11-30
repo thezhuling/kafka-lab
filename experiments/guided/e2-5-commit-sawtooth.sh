@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E2.5: the committed-offset sawtooth, at 1/10 time scale.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   single node only:
 #   experiments/guided/e2-5-commit-sawtooth.sh a-batch | a-auto | a-tick | b-12p | b-4m | c-tick | c-auto
@@ -24,7 +24,7 @@
 #            start a new one 6 s later; producer runs 130 s
 #   c-auto   as a-auto, same session; kill -9 at 45 s, new JVM 6 s later
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e2-5-commit-sawtooth}"
+OUT="${OUT:-${LAB}/runs/e2-5-commit-sawtooth}"
 mkdir -p "${OUT}"
 
 if [ "${KAFKA_CONTAINER}" != bootcamp-kafka ]; then

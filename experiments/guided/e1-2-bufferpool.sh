@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Guided version of E1.2 BufferPool slots: one run at a time, with a short table for the learner.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   experiments/guided/e1-2-bufferpool.sh setup | big | small | big-fast | clean
 #
 # Each run: 40 s at 3400 records/s, with 200 ms extra latency on broker egress for 20 s of it.
 . "$(dirname "$0")/../lib.sh"
 TOPIC="${TOPIC:-deep-bufferpool}"
-OUT="${OUT:-${LAB}/target/guided/e1-2-bufferpool}"
+OUT="${OUT:-${LAB}/runs/e1-2-bufferpool}"
 mkdir -p "${OUT}"
 
 run() {

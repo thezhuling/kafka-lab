@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E2.4: assignor and static membership during a rolling restart, at 1/10 time scale.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   single node only:
 #   experiments/guided/e2-4-rolling-restart.sh d-range | d-coop | s-range
@@ -40,7 +40,7 @@
 #             session.timeout.ms and heartbeat.interval.ms cannot be set (ConfigException)
 #   s-848     static members (group.instance.id), steady load
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e2-4-rolling-restart}"
+OUT="${OUT:-${LAB}/runs/e2-4-rolling-restart}"
 mkdir -p "${OUT}"
 
 if [ "${KAFKA_CONTAINER}" != bootcamp-kafka ]; then

@@ -219,7 +219,7 @@
 - 脚本：`experiments/guided/e1-5-acks.sh`（10 个运行，`all` / `clean`）。
 - 正式运行日志：`notes/data/e1-5-guided-*.log`，摘要和 ISR 时间线 `notes/data/e1-5-guided-run.txt`（提交 891ca68）。
 - 预演 3 轮：`notes/data/e1-5-guided-rehearsal.txt`；原型：`notes/data/e1-5-prototype.txt`。
-- 每 5 秒的指标：运行时写在 `target/guided/e1-5-acks/*.csv`（没提交，重跑会被覆盖）。
+- 每 5 秒的指标：运行时写在 `runs/e1-5-acks/*.csv`（不在 git 里，重跑会被覆盖）。
 - 重跑：3 节点集群下 `caffeinate -is bash`，`experiments/guided/e1-5-acks.sh all`（约 8 分钟）后 `clean`；单跑 `a-0 a-1 a-all b-1 b-all b-all-256k d-1 d-all d-all-inf1 d-all-256k`。切换单 / 3 节点：`docker stop bootcamp-kafka bootcamp-kafka-ui && docker start bootcamp-kafka-1 bootcamp-kafka-2 bootcamp-kafka-3`，反过来同理。
 
 ## 附：追问（11-20）

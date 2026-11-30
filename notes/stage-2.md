@@ -1,7 +1,7 @@
 # 阶段 2：消费者与组
 
 日期：2026-11-20/21（E2.1–E2.3）、11-24（E2.4）、11-25（E2.5）、11-29（E2.6–E2.8）　环境：单节点 KRaft（`bootcamp-kafka`，`group.initial.rebalance.delay.ms=0`；11-29 起 broker 4.3.1），客户端 kafka-clients 4.2.1，classic 协议（E2.7 加 KIP-848 `group.protocol=consumer`）
-原始输出：`notes/data/e2-*.txt`、`notes/data/e11-*.txt`（E2.6–E2.8 的逐成员日志未纳入仓库）
+原始输出：`notes/data/e2-*.txt`、`notes/data/e11-*.txt`（逐成员日志在 `runs/`，不进版本库：E2.4 `runs/e2-4-r{1,2,3}/`、E2.5 `runs/e2-5-r{1,2,3}/`、E2.6–E2.8 `runs/e11-r{1,2,3}/`）
 
 ---
 

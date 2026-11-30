@@ -59,7 +59,7 @@
 | `experiments/guided/` | 带着做的版本，一次跑一步，对应 `deep/` 的讲义 |
 | `notes/stage-*.md` | 实验结论，做完再对照 |
 | `notes/data/` | 笔记引用的原始输出，你的 BufferPool 三次运行是 `e1-2-guided-*.log` |
-| `target/guided/` | 重新运行时的日志，不进版本库 |
+| `runs/` | 带着做的脚本和长时间预演的逐成员日志，不进版本库（`mvn clean` 不会清掉） |
 
 ## 环境
 

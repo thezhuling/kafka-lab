@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E1.7: retries, duplicates, order, and what idempotence does about them.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   single node:  experiments/guided/e1-7-idempotence.sh a-off | a-on | b-off | b-on | c | d-off | d-on | clean
 #   3-node:       experiments/guided/e1-7-idempotence.sh e-off5 | e-off1 | e-on | clean
@@ -16,7 +16,7 @@
 #   e      3-node cluster, kafka-3 stopped (ISR = 1,2), and the topic's min.insync.replicas flipped
 #          between 3 (reject: not enough replicas) and 2 (accept) every 150 ms.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e1-7-idempotence}"
+OUT="${OUT:-${LAB}/runs/e1-7-idempotence}"
 mkdir -p "${OUT}"
 
 fresh_topic() {

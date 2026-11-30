@@ -325,5 +325,5 @@ d-848-busy：新进程起来到组稳定 66–122 s（r2 两次都撞脚本 120 
 
 - 程序：`src/main/java/lab/LabConsumer.java`（`--recommit=blind`、`--metrics-ms`、`--e2e-from`、`poll-error`）、`GroupProbe.java`（848 的 `type= epoch= target=`）。
 - 脚本：`experiments/guided/e2-6-commit-fence.sh`、`e2-7-basics.sh`、`e2-1-poll-storm.sh k-*`、`e2-4-rolling-restart.sh *-def | d-848* | s-848`、`e2-8-fetch.sh`；报告 `e2-6-report.py`、`e2-8-report.py`（848 支持加在 `e2-1-report.py`、`e2-4-report.py`）；3 轮预演 `e11-rehearse.sh`（`ROUNDS`、`FETCH_ROUNDS` 选轮次）。
-- 3 轮汇总：`notes/data/e11-{fence,basics,storm,roll,fetch}-rehearsal-r{1,2,3}.txt`；成员日志未纳入仓库。
+- 3 轮汇总：`notes/data/e11-{fence,basics,storm,roll,fetch}-rehearsal-r{1,2,3}.txt`；成员日志：`runs/e11-r{1,2,3}/`（不在 git 里）。
 - 结论：`notes/stage-2.md` 的 E2.6–E2.8 节。

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Guided version of E1.2b: batch.size above the broker's message limit, one run at a time.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   experiments/guided/e1-2b-too-large.sh setup | small | big-new | big-new-idem | big-old | clean
 #
 # Each run: 30 s at 3400 records/s, no fault injection. The topic keeps the default 1 MB limit.
 . "$(dirname "$0")/../lib.sh"
 TOPIC="${TOPIC:-deep-toolarge}"
-OUT="${OUT:-${LAB}/target/guided/e1-2b-too-large}"
+OUT="${OUT:-${LAB}/runs/e1-2b-too-large}"
 mkdir -p "${OUT}"
 
 run() {

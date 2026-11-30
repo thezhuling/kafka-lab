@@ -211,7 +211,7 @@
 
 - 程序：`src/main/java/lab/LabConsumer.java`（`--instance-id` 静态成员、SIGTERM 优雅停、`fenced` 日志、`--commit=batch`、每条 `lag=`）、`GroupProbe.java`。
 - 脚本：`experiments/guided/e2-4-rolling-restart.sh <运行>|all|all-362|clean`，3 轮预演 `e2-4-rehearse.sh`，报告 `e2-4-report.py`（11-24 加了按组停顿、含窗口末尾）。
-- 3 轮报告：`notes/data/e2-4-guided-rehearsal-r{1,2,3}.txt`（旧版报告生成，7 个重跑的运行在段首有标注）；按组停顿重算 `notes/data/e2-4-guided-group-idle.txt`（积压运行以它为准）；结论 `notes/stage-2.md` 的 E2.4 节。原始成员日志没提交，未纳入仓库。
+- 3 轮报告：`notes/data/e2-4-guided-rehearsal-r{1,2,3}.txt`（旧版报告生成，7 个重跑的运行在段首有标注）；按组停顿重算 `notes/data/e2-4-guided-group-idle.txt`（积压运行以它为准）；结论 `notes/stage-2.md` 的 E2.4 节。原始成员日志没提交，在 `runs/e2-4-r{1,2,3}/`（不在 git 里）；当时没提交的重跑脚本、`e2-4-idle.py` 和 `rerun/` 汇总在 `runs/e2-4-extras/`。
 - 重跑：单节点下 `caffeinate -is experiments/guided/e2-4-rehearse.sh`（3 轮约 1.5 小时）；单跑用上表的运行名；完了跑 `clean`。后台长跑要让它脱离会话（macOS 没有 `setsid`，用 `python3 -c 'import os; os.setsid(); os.execvp(...)'`）。
 
 ## 附：追问（2026-11-27～28）

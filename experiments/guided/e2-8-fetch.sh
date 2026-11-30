@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E2.8: what the fetch parameters change, and what max.poll.records does not.
-# Logs go to target/guided/.
+# Logs go to runs/.
 # Runs are serial on purpose (latency and request counts are sensitive to load on the single broker);
 # do not run this next to other experiments.
 #
@@ -20,7 +20,7 @@
 #   h-*   high traffic, 5000 records/s (~5 MB/s) for 60 s: default vs min64k.
 # The first 10 s of the l-* / h-* runs are warm-up and do not count in the delay figures.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e2-8-fetch}"
+OUT="${OUT:-${LAB}/runs/e2-8-fetch}"
 mkdir -p "${OUT}"
 
 if [ "${KAFKA_CONTAINER}" != bootcamp-kafka ]; then

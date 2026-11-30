@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Guided version of E1.4: compression works on whole batches, not on single records.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   experiments/guided/e1-4-compression.sh <run> | clean
 #
@@ -13,7 +13,7 @@
 # -old use kafka-clients 3.6.2 (LAB_PROFILE=prod-fidelity), the older client generation.
 # Payloads are synthetic route JSON (PayloadGenerator): ratios show direction, not real-world values.
 . "$(dirname "$0")/../lib.sh"
-OUT="${OUT:-${LAB}/target/guided/e1-4-compression}"
+OUT="${OUT:-${LAB}/runs/e1-4-compression}"
 mkdir -p "${OUT}"
 
 fresh_topic() {

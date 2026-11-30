@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Guided version of E1.3: how long a producer without keys stays on one partition.
-# Logs go to target/guided/.
+# Logs go to runs/.
 #
 #   experiments/guided/e1-3-sticky.sh setup | small | tiny | large-record | big | flat-out | clean
 #
 # The topic allows 100 MB batches, so that E1.2b's failure does not distort the 64 MB run.
 . "$(dirname "$0")/../lib.sh"
 TOPIC="${TOPIC:-deep-sticky}"
-OUT="${OUT:-${LAB}/target/guided/e1-3-sticky}"
+OUT="${OUT:-${LAB}/runs/e1-3-sticky}"
 mkdir -p "${OUT}"
 
 run() {
