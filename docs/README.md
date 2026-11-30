@@ -1,5 +1,7 @@
 # Kafka 入门笔记
 
+> **关于这份笔记**：这是作者学 Kafka 的完整记录，Claude 担任导师。讲义、讲评和多数参考答案由 Claude 生成；深度实验 8–11 由 Claude 跑，7–11 的预测和自测参考答案由 Claude 代写，作者负责定范围、读结论、核对生产问题。入门 8 课、深度实验 0–6 和考试里的作答是作者本人写的，分数和错题都原样保留。文中的「用户」指作者。
+
 从零开始，一课一课学。每课 30–45 分钟。
 
 ## 怎么上课
@@ -41,7 +43,7 @@
 
 **书签实验**：[00-bookmark-reset](deep/00-bookmark-reset/notes.md)（11-04 完成），验证了「有书签时改 `earliest` 没用，`--reset-offsets` 才有用」。
 
-**深度实验**：[1. 生产者的内存为什么会卡住](deep/01-bufferpool/notes.md)（已完成）；[2. 箱子超过 broker 上限会怎样](deep/02-batch-too-large/notes.md)（已完成）；[3. 不带 key 时，生产者在一个分区上停多久](deep/03-sticky-partitioner/notes.md)（11-09 完成，建议重测自测第 2、3 题）；[4. 一条消息比箱子还大，会怎样](deep/04-large-records/notes.md)（11-09 完成，自测已讲评，建议重测第 2、3、4 题）；[5. 压缩是整箱压，不是一条一条压](deep/05-compression/notes.md)（11-10 完成，6 道自测题已讲评，建议重测第 1 题后半、第 2、3 题）；[6. 重发会造成重复和乱序，幂等都挡得住](deep/06-idempotence/notes.md)（11-19 完成，6 道自测题已讲评，建议重测第 3、4、5、6 题）；[7. acks 的代价，和一个慢副本拖慢了谁](deep/07-acks/notes.md)（11-20 完成；预测、讲评、自测都由 Claude 代答，建议过几天合上答案自己答一遍）；[8. poll 超时和 rebalance 风暴](deep/08-poll-storm/notes.md)（11-21 完成；同样由 Claude 代答，建议过几天自己答一遍）；[9. 分配器和静态成员：滚动发布时谁停、停多久](deep/09-assignor-static/notes.md)（11-24 完成；同样由 Claude 代答，建议过几天自己答一遍）；[10. 位点锯齿：积压告警为什么没积压也天天报](deep/10-commit-sawtooth/notes.md)（11-25 完成；同样由 Claude 代答，建议过几天自己答一遍；11-29 追问 6 个已写进文末「附：追问」，笔记已精简，「上次提交 16.8 s 前」更正为约 17.05 s）；[11. 提交被拒、新版 rebalance 协议、fetch 参数](deep/11-commit-848-fetch/notes.md)（11-29 完成；同样由 Claude 代答，建议过几天自己答一遍；最重要的发现：848 下积压 + 长批时成员会被 FENCED，比 classic 更糟）。
+**深度实验**：[1. 生产者的内存为什么会卡住](deep/01-bufferpool/notes.md)（已完成）；[2. 箱子超过 broker 上限会怎样](deep/02-batch-too-large/notes.md)（已完成）；[3. 不带 key 时，生产者在一个分区上停多久](deep/03-sticky-partitioner/notes.md)（11-09 完成）；[4. 一条消息比箱子还大，会怎样](deep/04-large-records/notes.md)（11-09 完成，自测已讲评）；[5. 压缩是整箱压，不是一条一条压](deep/05-compression/notes.md)（11-10 完成，6 道自测题已讲评）；[6. 重发会造成重复和乱序，幂等都挡得住](deep/06-idempotence/notes.md)（11-19 完成，6 道自测题已讲评）；[7. acks 的代价，和一个慢副本拖慢了谁](deep/07-acks/notes.md)（11-20 完成；预测、讲评、自测由 Claude 代答）；[8. poll 超时和 rebalance 风暴](deep/08-poll-storm/notes.md)（11-21 完成；同样由 Claude 代答）；[9. 分配器和静态成员：滚动发布时谁停、停多久](deep/09-assignor-static/notes.md)（11-24 完成；同样由 Claude 代答）；[10. 位点锯齿：积压告警为什么没积压也天天报](deep/10-commit-sawtooth/notes.md)（11-25 完成；同样由 Claude 代答；11-29 追问 6 个已写进文末「附：追问」，笔记已精简，「上次提交 16.8 s 前」更正为约 17.05 s）；[11. 提交被拒、新版 rebalance 协议、fetch 参数](deep/11-commit-848-fetch/notes.md)（11-29 完成；同样由 Claude 代答；最重要的发现：848 下积压 + 长批时成员会被 FENCED，比 classic 更糟）。
 
 **深度实验复习卡**：[deep/review.md](deep/review.md)，实验 0–11 的结论、64 MB 的四个后果、我错过的点、生产核对清单和 56 道自测题，复习深度实验先看这一份。11-10 起实验 0–5（11-19 加实验 6，11-20 加实验 7，11-21 加实验 8，11-24 加实验 9，11-25 加实验 10，11-29 加实验 11）的讲义和复习卡统一成同一结构（要点、我错过的点、结果速查、连回生产、没测的、自测题与讲评、材料在哪）。
 
